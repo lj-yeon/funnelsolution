@@ -1,0 +1,341 @@
+.vm-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.vm-modal {
+  background: #fff;
+  border-radius: 8px;
+  width: 420px;
+  max-width: 90vw;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+}
+
+.vm-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid #eee;
+}
+
+.vm-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #333;
+  margin: 0;
+}
+
+.vm-close-btn {
+  background: none;
+  border: none;
+  font-size: 20px;
+  color: #999;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+}
+
+.vm-close-btn:hover {
+  color: #333;
+}
+
+.vm-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.vm-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.vm-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #666;
+}
+
+.vm-value {
+  font-size: 13px;
+  color: #333;
+  padding: 8px 10px;
+  background: #f8f8f8;
+  border-radius: 6px;
+  border: 1px solid #eee;
+}
+
+.vm-value-memo {
+  min-height: 60px;
+  white-space: pre-wrap;
+}
+
+.vm-select,
+.vm-input {
+  font-size: 13px;
+  color: #333;
+  padding: 8px 10px;
+  border: 1px solid #eee;
+  border-radius: 6px;
+  background: #fff;
+  outline: none;
+  transition: border-color 0.15s ease;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.vm-select:focus,
+.vm-input:focus {
+  border-color: #4880ff;
+}
+
+.vm-textarea {
+  font-size: 13px;
+  color: #333;
+  padding: 8px 10px;
+  border: 1px solid #eee;
+  border-radius: 6px;
+  background: #fff;
+  outline: none;
+  resize: vertical;
+  width: 100%;
+  box-sizing: border-box;
+  font-family: inherit;
+  transition: border-color 0.15s ease;
+}
+
+.vm-textarea:focus {
+  border-color: #4880ff;
+}
+
+.vm-error {
+  font-size: 12px;
+  color: #e50b0b;
+  background: #fff0f0;
+  border: 1px solid #fcc;
+  border-radius: 6px;
+  padding: 8px 10px;
+}
+
+.vm-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 14px 20px;
+  border-top: 1px solid #eee;
+}
+
+.vm-btn {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 18px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.vm-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.vm-btn-cancel {
+  background: #f0f0f0;
+  color: #555;
+}
+
+.vm-btn-cancel:hover:not(:disabled) {
+  background: #e0e0e0;
+}
+
+.vm-btn-submit {
+  background: #4880ff;
+  color: #fff;
+}
+
+.vm-btn-submit:hover:not(:disabled) {
+  background: #3461ff;
+}
+
+.vm-btn-delete {
+  background: #ff4d4d;
+  color: #fff;
+  margin-right: auto;
+}
+
+.vm-btn-delete:hover:not(:disabled) {
+  background: #e53030;
+}
+
+/* ── Inline Mini Calendar ── */
+.vm-calendar {
+  border: 1px solid #eee;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.vm-cal-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  background: #f8f8f8;
+  border-bottom: 1px solid #eee;
+}
+
+.vm-cal-nav-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #333;
+}
+
+.vm-cal-nav-btn {
+  background: none;
+  border: none;
+  font-size: 13px;
+  color: #555;
+  cursor: pointer;
+  padding: 2px 8px;
+  border-radius: 4px;
+  line-height: 1;
+  transition: background 0.1s;
+}
+
+.vm-cal-nav-btn:hover:not(:disabled) {
+  background: #e8f0ff;
+  color: #4880ff;
+}
+
+.vm-cal-nav-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.vm-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  padding: 6px 4px 8px;
+  gap: 1px 0;
+}
+
+.vm-cal-dow {
+  font-size: 11px;
+  font-weight: 600;
+  color: #888;
+  text-align: center;
+  padding: 4px 0;
+}
+
+.vm-cal-dow.vm-cal-sun {
+  color: #e53030;
+}
+
+.vm-cal-dow.vm-cal-sat {
+  color: #4880ff;
+}
+
+.vm-cal-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  cursor: pointer;
+  position: relative;
+  border-radius: 0;
+}
+
+.vm-cal-cell:not(.vm-cal-empty):not(.vm-cal-disabled):hover {
+  background: #e8f0ff;
+}
+
+.vm-cal-cell.vm-cal-disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.vm-cal-cell.vm-cal-empty {
+  cursor: default;
+}
+
+.vm-cal-day-num {
+  font-size: 12px;
+  color: #333;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  position: relative;
+  z-index: 1;
+}
+
+/* Sunday / Saturday colors */
+.vm-cal-cell.vm-cal-sun .vm-cal-day-num {
+  color: #e53030;
+}
+
+.vm-cal-cell.vm-cal-sat .vm-cal-day-num {
+  color: #4880ff;
+}
+
+/* Single day selected */
+.vm-cal-cell.vm-cal-selected .vm-cal-day-num {
+  background: #4880ff;
+  color: #fff !important;
+}
+
+/* Range start */
+.vm-cal-cell.vm-cal-range-start {
+  background: linear-gradient(to right, transparent 50%, #e8f0ff 50%);
+}
+
+.vm-cal-cell.vm-cal-range-start .vm-cal-day-num {
+  background: #4880ff;
+  color: #fff !important;
+}
+
+/* Range end */
+.vm-cal-cell.vm-cal-range-end {
+  background: linear-gradient(to left, transparent 50%, #e8f0ff 50%);
+}
+
+.vm-cal-cell.vm-cal-range-end .vm-cal-day-num {
+  background: #4880ff;
+  color: #fff !important;
+}
+
+/* Middle of range */
+.vm-cal-cell.vm-cal-in-range {
+  background: #e8f0ff;
+}
+
+.vm-cal-cell.vm-cal-in-range .vm-cal-day-num {
+  color: #333;
+}
+
+/* Selected date text below calendar */
+.vm-cal-selected-text {
+  font-size: 12px;
+  color: #4880ff;
+  font-weight: 600;
+  text-align: center;
+  padding: 4px 0 2px;
+}

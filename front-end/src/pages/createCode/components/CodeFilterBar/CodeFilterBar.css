@@ -1,0 +1,146 @@
+.code-filter-bar {
+  width: 100%;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.code-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+}
+
+.code-filter-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 140px;
+}
+
+.code-filter-item-date {
+  min-width: 260px;
+  flex: 2;
+}
+
+.code-filter-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #6b7280;
+  white-space: nowrap;
+}
+
+.code-filter-input-wrap {
+  height: 38px;
+}
+
+.code-filter-select,
+.code-filter-text-input {
+  width: 100%;
+  height: 38px;
+  padding: 0 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #374151;
+  background: white;
+  outline: none;
+  transition: border-color 0.2s ease;
+  box-sizing: border-box;
+}
+
+.code-filter-select:focus,
+.code-filter-text-input:focus {
+  border-color: #3b82f6;
+}
+
+.code-filter-text-input::placeholder {
+  color: #9ca3af;
+}
+
+.code-filter-date-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+}
+
+.code-filter-date-input {
+  flex: 1;
+  height: 38px;
+  padding: 0 8px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #374151;
+  background: white;
+  outline: none;
+  transition: border-color 0.2s ease;
+  box-sizing: border-box;
+}
+
+.code-filter-date-input:focus {
+  border-color: #3b82f6;
+}
+
+.code-filter-date-sep {
+  font-size: 14px;
+  color: #6b7280;
+  flex-shrink: 0;
+}
+
+.code-filter-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.code-filter-search-btn,
+.code-filter-reset-btn,
+.code-filter-delete-btn {
+  height: 36px;
+  padding: 0 20px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  border: none;
+}
+
+.code-filter-search-btn {
+  background: #4880ff;
+  color: white;
+  border: 1px solid #4880ff;
+}
+
+.code-filter-search-btn:hover {
+  background: #2563eb;
+}
+
+.code-filter-reset-btn {
+  background: white;
+  color: #374151;
+  border: 1px solid #d1d5db;
+}
+
+.code-filter-reset-btn:hover {
+  background: #f3f4f6;
+}
+
+.code-filter-delete-btn {
+  background: #d1d5db;
+  color: #374151;
+  border: none;
+}
+
+.code-filter-delete-btn:hover {
+  background: #9ca3af;
+}

@@ -1,0 +1,1269 @@
+/* Performance Report CSS - 최적화된 구조 */
+
+/* 컨테이너 및 기본 레이아웃 - layout.css 활용 */
+.performanceReport_container.container_flex {
+  min-width: 0; /* flex item이 자식의 min-content로 확장되는 것을 방지 */
+}
+
+/* container_left를 flexbox로 설정하여 totalFixBar를 하단에 고정 */
+
+/* .performanceReport_container .container_left {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  padding-bottom: 70px !important;
+  width: calc(100% - 350px) !important; 
+  max-width: calc(100% - 350px) !important;
+  min-width: 0 !important; 
+  overflow: hidden !important; 
+} */
+
+
+/* 첫번째 필터 영역 - dbList 스타일 적용 */
+.performanceReport_container .searchControls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+  padding: 24px;
+  background: var(--sidebar-background, #ffffff);
+  border: 1px solid var(--sidebar-border, #e5e7eb);
+  border-radius: 12px;
+  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+}
+
+.performanceReport_container .filter-group {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+/* 병원 필터 스타일 - dbList와 동일 */
+.performanceReport_container .hospital-filter {
+  position: relative;
+  width: 400px;
+  height: 44px;
+  border-radius: 8px;
+  border: 1px solid var(--sidebar-border, #e5e7eb);
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  background-color: white;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.performanceReport_container .hospital-filter:hover {
+  border-color: var(--sidebar-ring, #3b82f6);
+}
+
+.performanceReport_container .hospital-custom-select {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: none;
+  font-size: 14px;
+  color: var(--sidebar-foreground, #374151);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.performanceReport_container .hospital-custom-select.disabled {
+  cursor: not-allowed;
+  color: var(--sidebar-muted-foreground, #6b7280);
+}
+
+
+
+.performanceReport_container .date-filter-box {
+  border: 1px solid var(--sidebar-border, #e5e7eb);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  border-radius: 8px;
+  background: var(--sidebar-input, #ffffff);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  height: 44px;
+  min-width: 400px;
+}
+
+.performanceReport_container .date-filter-box:hover {
+  border-color: var(--sidebar-ring, #3b82f6);
+}
+
+.performanceReport_container .date-filter-box:focus-within {
+  border-color: var(--sidebar-ring, #3b82f6);
+  box-shadow: 0 0 0 3px rgb(59 130 246 / 0.1);
+}
+
+.performanceReport_container .date-filter {
+  position: relative;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+  min-width: 120px;
+  flex: 1;
+}
+
+.performanceReport_container .date-display {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  height: 100%;
+  flex: 1;
+}
+
+.performanceReport_container .date-text {
+  font-size: 12px;
+  color: var(--sidebar-foreground, #374151);
+  white-space: nowrap;
+  font-weight: 400;
+  cursor: pointer;
+  transition: color 0.2s ease;
+  display: flex;
+  align-items: center;
+  line-height: 1.2;
+}
+
+.performanceReport_container .date-text:hover {
+  color: var(--sidebar-primary, #3b82f6);
+}
+
+/* custom-select 레이아웃 */
+.performanceReport_container .custom-select {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+/* custom-select 내부 span 글자 크기 조정 */
+.performanceReport_container .custom-select span {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.performanceReport_container .divider.large {
+  width: 1px;
+  height: 28px;
+  background: var(--sidebar-border, #e5e7eb);
+  margin: 0 12px;
+  align-self: center;
+}
+
+.performanceReport_container .calendar-icon {
+  margin: 0 -4px;
+  width: 14px;
+  height: 14px;
+}
+
+.performanceReport_container .lineSeper {
+  font-size: 16px;
+  color: var(--sidebar-muted-foreground, #6b7280);
+  margin: 0 6px;
+  display: flex;
+  align-items: center;
+  line-height: 1;
+}
+
+.performanceReport_container .arrow-group {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 100%;
+  padding: 0 8px;
+}
+
+.performanceReport_container .arrow-icon {
+  color: var(--sidebar-muted-foreground, #6b7280);
+  margin: 0;
+  font-size: 8px;
+  cursor: pointer;
+  padding: 3px;
+  border-radius: 2px;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 16px;
+  height: 16px;
+}
+
+.performanceReport_container .arrow-icon:hover {
+  color: var(--sidebar-primary, #3b82f6);
+  background: var(--sidebar-accent, #f8fafc);
+}
+
+.performanceReport_container .dateRangePicker-box {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+}
+
+/* 공통 드롭다운 스타일 - dbList와 동일 */
+.performanceReport_container .dropdown-icon {
+  color: #707070;
+  font-size: 20px;
+  margin-right: 8px;
+}
+
+.performanceReport_container .dropdown-arrow {
+  color: #999999;
+  font-size: 12px;
+  user-select: none;
+}
+
+.performanceReport_container .custom-options {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  width: 100%;
+  background-color: white;
+  border: 1px solid var(--sidebar-border, #e5e7eb);
+  border-radius: 8px;
+  z-index: 10;
+  overflow-y: auto;
+  max-height: 240px;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
+
+/* 커스텀 스크롤바 - dbList와 동일 */
+.performanceReport_container .custom-options::-webkit-scrollbar {
+  width: 6px;
+}
+
+.performanceReport_container .custom-options::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.performanceReport_container .custom-options::-webkit-scrollbar-thumb {
+  background-color: #d9d9d9;
+  border-radius: 10px;
+}
+
+.performanceReport_container .custom-options::-webkit-scrollbar-thumb:hover {
+  background-color: #b0b0b0;
+}
+
+.performanceReport_container .option-item {
+  padding: 12px 16px;
+  font-size: 14px;
+  color: var(--sidebar-foreground, #374151);
+  cursor: pointer;
+  background: transparent;
+  transition: background 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.performanceReport_container .option-item:hover {
+  background: var(--sidebar-accent, #f8fafc);
+}
+
+.performanceReport_container .option-item.selected {
+  background: var(--sidebar-accent, #eff6ff);
+  color: var(--sidebar-primary, #3b82f6);
+  font-weight: 500;
+}
+
+/* 버튼 그룹 */
+.performanceReport_container .btnGroup {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+}
+
+.performanceReport_container .btnGroup button {
+  width: 101px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 5px;
+  border: none;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 0 16px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.performanceReport_container .btnGroup button:first-child {
+  background: #4880ff;
+  color: #fff;
+}
+
+.performanceReport_container .btnGroup button:first-child:hover {
+  background: #3670e8;
+}
+
+.performanceReport_container .btnGroup button:nth-child(2) {
+  color: #4880ff;
+  background: #fff;
+  border: 1px solid #4880ff;
+  margin-left: 15px;
+  width: 120px;
+}
+
+.performanceReport_container .btnGroup button:nth-child(2):hover {
+  background: #f0f5ff;
+}
+
+/* 두번째 필터 영역 */
+.performanceReport_container .reportFilters {
+  margin: 50px 0 57px;
+  display: flex;
+  gap: 5%;
+}
+
+.performanceReport_container .reportFilters legend {
+  color: #343434;
+  font-size: 16px;
+  font-weight: 500;
+  width: 100%;
+  margin-bottom: 18px;
+}
+
+.performanceReport_container .options {
+  display: flex;
+  gap: 23px;
+  height: 24px;
+}
+
+.performanceReport_container .reportFilters label {
+  color: #202224;
+  font-size: 14px;
+  font-weight: 300;
+  cursor: pointer;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.performanceReport_container .reportFilters input {
+  margin-right: 7px;
+  border: 1px solid #d9d9d9;
+  appearance: none;
+  display: inline-block;
+  position: relative;
+  cursor: pointer;
+}
+
+/* 체크박스 스타일 */
+.performanceReport_container .reportFilters input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+}
+
+.performanceReport_container .reportFilters input[type="checkbox"]:checked {
+  background-color: #4880ff;
+}
+
+.performanceReport_container .reportFilters input[type="checkbox"]:checked::after {
+  content: "✔";
+  color: white;
+  font-size: 12px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -55%);
+}
+
+/* 라디오 버튼 스타일 */
+.performanceReport_container .reportFilters input[type="radio"] {
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+}
+
+.performanceReport_container .reportFilters input[type="radio"]:checked::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 75%;
+  height: 75%;
+  background-color: #4880ff;
+  border-radius: 50%;
+}
+
+/* 행수 선택 select - tm/search 스타일 참고 */
+.performanceReport_container .table-controls select {
+  height: 33px;
+  width: 101px;
+  padding: 0 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #374151;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.performanceReport_container .table-controls select:hover {
+  border-color: #3b82f6;
+}
+
+.performanceReport_container .table-controls select:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* 테이블 스타일 - 가로 스크롤 지원 */
+.performanceReport_container .performanceTable {
+  width: 100%;
+  overflow: visible;
+}
+
+.performanceReport_container .performanceTable .table-container {
+  overflow-x: auto;
+  overflow-y: visible;
+  width: 100%;
+  max-width: 100%;
+}
+
+.performanceReport_container .performanceTable .table-container table {
+  width: 100%;
+
+  border-collapse: collapse;
+  border-spacing: 0;
+  border: none;
+  table-layout: auto;
+}
+
+/* 데이터 없을 때 메시지 - tm/search 스타일 */
+.performanceReport_container .performanceTable .no-data {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 400px;
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 500;
+  color: #6b7280;
+}
+
+.performanceReport_container .performanceTable .no-data svg {
+  font-size: 24px;
+  color: #9ca3af;
+}
+
+/* 모든 셀 기본 스타일 - 모두 중앙 정렬, 100% 내 분배 */
+.performanceReport_container .performanceTable .table-container th,
+.performanceReport_container .performanceTable .table-container td {
+  border: none;
+  text-align: center;
+  word-wrap: break-word;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* 헤더 구분선 */
+.performanceReport_container .performanceTable .table-container thead {
+  background: #3b82f6;
+  height:40px;
+}
+
+.performanceReport_container .performanceTable .table-container thead tr {
+  height: 100%;
+  border-bottom: 2px solid #cfcfcf;
+}
+
+/* 헤더 스타일 - 100% 내에서 균등 분배 */
+.performanceReport_container .performanceTable .table-container th {
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: center;
+  position: relative;
+  word-wrap: break-word;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+.performanceReport_container .performanceTable .table-container th button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  height: 100%;
+  transform: translate(5px, 1.7px);
+}
+
+/* 데이터 행 스타일 */
+.performanceReport_container .performanceTable .table-container tbody tr {
+  height: 40px;
+  min-height: 40px;
+  vertical-align: middle;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+
+/* 데이터 행 호버 효과 */
+.performanceReport_container .performanceTable .table-container tbody tr:hover {
+  background-color: #f8f9fa;
+}
+
+/* 데이터 셀 스타일 */
+.performanceReport_container .performanceTable .table-container td {
+  color: #646464;
+  font-size: 12px;
+  font-weight: 500;
+  position: relative;
+  letter-spacing: -0.2px;
+}
+
+/* 기간단위 컬럼 - 기간전체일 때만 고정 너비 및 텍스트 잘림 방지 */
+.performanceReport_container .performanceTable .table-container table.date-all td:first-child,
+.performanceReport_container .performanceTable .table-container table.date-all th:first-child {
+  width: 170px;
+  overflow: visible;
+  text-overflow: clip;
+}
+
+/* 광고제목 컬럼 - 최소 너비 보장으로 텍스트 잘림 방지 */
+.performanceReport_container .performanceTable .table-container .ad-title-column {
+  min-width: 200px;
+  max-width: 400px;
+}
+
+
+/* 숫자 컬럼 우측 정렬 */
+.performanceReport_container .performanceTable .table-container .number-column {
+  text-align: right;
+}
+
+/* 숫자 컬럼 헤더 우측 정렬 */
+.performanceReport_container .performanceTable .table-container .number-header {
+  text-align: right;
+}
+
+/* 페이지네이션 - tm/notice 완전 동일 */
+.performanceReport_container .pagination-modern {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 20px 0;
+  gap: 8px;
+  padding: 16px;
+  background: white
+}
+
+.performanceReport_container .pagination-btn {
+  height: 36px;
+  min-width: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  background: white;
+  border: 1px solid #dee2e6;
+  color: #495057;
+  cursor: pointer;
+}
+
+.performanceReport_container .pagination-btn-icon {
+  width: 36px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.performanceReport_container .pagination-btn-number {
+  min-width: 36px;
+  padding: 0 8px;
+  font-size: 14px;
+}
+
+.performanceReport_container .pagination-btn-active {
+  background: #3b82f6;
+  border: 1px solid #3b82f6;
+  color: white;
+  font-weight: 600;
+}
+
+.performanceReport_container .pagination-btn:not(.pagination-btn-active):hover:not(:disabled) {
+  background: #f8f9fa;
+  border-color: #adb5bd;
+}
+
+.performanceReport_container .pagination-btn:not(.pagination-btn-active):active:not(:disabled) {
+  background: #e9ecef;
+}
+
+.performanceReport_container .pagination-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: #f8f9fa;
+  border-color: #e9ecef;
+  color: #6c757d;
+}
+
+.performanceReport_container .pagination-btn:disabled:hover {
+  background: #f8f9fa;
+  border-color: #e9ecef;
+}
+
+
+@media (max-width: 768px) {
+  .performanceReport_container .pagination-modern {
+    padding: 12px;
+    gap: 4px;
+  }
+
+  .performanceReport_container .pagination-btn {
+    height: 32px;
+    min-width: 32px;
+    font-size: 13px;
+  }
+
+  .performanceReport_container .pagination-btn-icon {
+    width: 32px;
+    font-size: 14px;
+  }
+
+  .performanceReport_container .pagination-btn-number {
+    min-width: 32px;
+    font-size: 13px;
+  }
+}
+
+/* 합계 바 - 모던 스타일, fixed로 table 너비에 맞춤 */
+.performanceReport_container .totalFixBar {
+  width: calc(100vw - 250px - 60px - 400px - 27px - 140px);
+  height: 70px;
+  border-top: 3px solid #4880ff;
+  background: #ffffff;
+  position: fixed;
+  bottom: 30px;
+  left: 350px;
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.08);
+  z-index: 9;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 사이드바 축소 시 totalFixBar 위치 조정 */
+nav.sidebar-collapsed ~ .main .performanceReport_container .totalFixBar {
+  width: calc(100vw - 60px - 60px - 400px - 27px - 140px);
+  left: 160px;
+}
+
+.performanceReport_container .totalFixBar ul {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 32px;
+  gap: 48px;
+}
+
+.performanceReport_container .totalFixBar li {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  color: #1e40af;
+}
+
+.performanceReport_container .totalFixBar li:first-child {
+  color: #111827;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+.performanceReport_container .totalFixBar label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #6b7280;
+  letter-spacing: -0.2px;
+}
+
+.performanceReport_container .totalFixBar span {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+/* tm/workStatus 스타일 기반 엑셀 다운로드 버튼 */
+.performanceReport_container .action-buttons {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: flex-end;
+  margin-bottom: 20px;
+  padding: 0 20px;
+}
+
+.performanceReport_container .excel-download-button {
+  height: 40px;
+  background: #d1d5db;
+  color: #374151;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 16px;
+  transition: background-color 0.2s ease;
+  white-space: nowrap;
+}
+
+.performanceReport_container .excel-download-button:hover:not(:disabled) {
+  background: #9ca3af;
+}
+
+.performanceReport_container .excel-download-button:active:not(:disabled) {
+  background: #6b7280;
+}
+
+.performanceReport_container .excel-download-button:disabled {
+  background: #f3f4f6;
+  color: #9ca3af;
+  cursor: not-allowed;
+}
+
+.performanceReport_container .excel-download-button svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* 정렬 가능한 헤더 스타일 */
+.performanceReport_container .sortable-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.2s;
+}
+
+.performanceReport_container .sortable-header:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.performanceReport_container .sort-arrows {
+  display: flex;
+  flex-direction: column;
+  font-size: 8px;
+  line-height: 1;
+  gap: 1px;
+}
+
+.performanceReport_container .sort-arrow {
+  color: rgba(255, 255, 255, 0.5);
+  transition: color 0.2s;
+}
+
+.performanceReport_container .sort-arrow.active {
+  color: #ffffff;
+  font-weight: bold;
+}
+
+/* 지표 선택 - tm/search 스타일 참고 */
+.performanceReport_container .metrics-selector {
+  margin-bottom: 30px;
+}
+
+.performanceReport_container .metrics-selector .metrics-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  row-gap: 12px;
+}
+
+.performanceReport_container .metrics-selector .metrics-options label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  color: #202224;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.performanceReport_container .metrics-selector .metrics-options input[type="checkbox"] {
+  cursor: pointer;
+}
+
+/* 테이블 컨트롤 (행수 선택 + 엑셀 다운로드) */
+.performanceReport_container .table-controls {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+/* 오른쪽 필터 패널 - tm/search 스타일 참고 */
+.performanceReport_container .filter-panel {
+  width: 100%;
+  padding: 5% 7%;
+  background: #fff;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* 필터 라디오 그룹 (tm/search 스타일) */
+.performanceReport_container .filter-panel .filter-radio-group {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 33px;
+}
+
+.performanceReport_container .filter-panel .filter-radio-group legend {
+  width: 40%;
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+  letter-spacing: -0.3px;
+}
+
+.performanceReport_container .filter-panel .radio-options {
+  width: 60%;
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
+}
+
+.performanceReport_container .filter-panel .radio-options label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  color: #374151;
+  font-size: 13px;
+  font-weight: 400;
+  transition: color 0.2s ease;
+}
+
+.performanceReport_container .filter-panel .radio-options label:hover {
+  color: #3b82f6;
+}
+
+.performanceReport_container .filter-panel .radio-options input[type="radio"] {
+  width: 16px;
+  height: 16px;
+  border: 1px solid #d1d5db;
+  appearance: none;
+  border-radius: 50%;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.performanceReport_container .filter-panel .radio-options input[type="radio"]:checked {
+  border-color: #4880ff;
+}
+
+.performanceReport_container .filter-panel .radio-options input[type="radio"]:checked::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60%;
+  height: 60%;
+  background-color: #4880ff;
+  border-radius: 50%;
+}
+
+/* 병원 필터 - 오른쪽 패널용 (tm/search 스타일) */
+.performanceReport_container .filter-panel .filter-hospital-group {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 33px;
+}
+
+.performanceReport_container .filter-panel .filter-hospital-group label {
+  width: 40%;
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+  letter-spacing: -0.3px;
+}
+
+.performanceReport_container .filter-panel .hospital-filter {
+  position: relative;
+  width: 60%;
+  height: 100%;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  background-color: white;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.performanceReport_container .filter-panel .hospital-filter:hover {
+  border-color: #3b82f6;
+}
+
+.performanceReport_container .filter-panel .hospital-filter .hospital-custom-select {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: none;
+  font-size: 13px;
+  color: #374151;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.performanceReport_container .filter-panel .hospital-filter .hospital-custom-select.disabled {
+  cursor: not-allowed;
+  color: #6b7280;
+}
+
+.performanceReport_container .filter-panel .hospital-filter .custom-options {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  width: 100%;
+  background-color: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  z-index: 10;
+  overflow-y: auto;
+  max-height: 240px;
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+.performanceReport_container .filter-panel .hospital-filter .custom-options::-webkit-scrollbar {
+  width: 6px;
+}
+
+.performanceReport_container .filter-panel .hospital-filter .custom-options::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.performanceReport_container .filter-panel .hospital-filter .custom-options::-webkit-scrollbar-thumb {
+  background-color: #d9d9d9;
+  border-radius: 10px;
+}
+
+.performanceReport_container .filter-panel .hospital-filter .custom-options::-webkit-scrollbar-thumb:hover {
+  background-color: #b0b0b0;
+}
+
+.performanceReport_container .filter-panel .hospital-filter .option-item {
+  padding: 12px 16px;
+  font-size: 14px;
+  color: #374151;
+  cursor: pointer;
+  background: transparent;
+  transition: background 0.2s ease;
+  display: flex;
+  align-items: center;
+}
+
+.performanceReport_container .filter-panel .hospital-filter .option-item:hover {
+  background: #f8fafc;
+}
+
+.performanceReport_container .filter-panel .hospital-filter .option-item.selected {
+  background: #eff6ff;
+  color: #3b82f6;
+  font-weight: 500;
+}
+
+/* 날짜 필터 그룹 - 3행 구조 */
+.performanceReport_container .filter-panel .filter-date-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.performanceReport_container .filter-panel .filter-date-group .date-filter-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  position: relative;
+}
+
+/* 첫 번째 행: 빠른 날짜 선택 라벨 + 화살표 + 드롭다운 + 화살표 */
+.performanceReport_container .filter-panel .date-quick-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 33px;
+}
+
+.performanceReport_container .filter-panel .date-quick-label {
+  width: 40%;
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+  letter-spacing: -0.3px;
+}
+
+.performanceReport_container .filter-panel .date-quick-controls {
+  width: 60%;
+  height: 33px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #ffffff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.performanceReport_container .filter-panel .date-quick-controls:hover {
+  border-color: #3b82f6;
+}
+
+.performanceReport_container .filter-panel .date-quick-controls:focus-within {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.performanceReport_container .filter-panel .date-quick-controls .arrow-icon {
+  color: #6b7280;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.performanceReport_container .filter-panel .date-quick-controls .arrow-icon:hover {
+  color: #3b82f6;
+  background: #f8fafc;
+}
+
+.performanceReport_container .filter-panel .date-quick-controls select {
+  flex: 1;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #374151;
+  font-size: 13px;
+  cursor: pointer;
+  outline: none;
+  text-decoration: underline;
+  text-align: center;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
+
+.performanceReport_container .filter-panel .date-quick-controls select:hover {
+  color: #3b82f6;
+}
+
+/* 두 번째/세 번째 행: 날짜선택 ▸ 시작일/종료일 (tm/search 스타일) */
+.performanceReport_container .filter-panel .date-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 33px;
+}
+
+.performanceReport_container .filter-panel .date-row-label {
+  width: 40%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+  letter-spacing: -0.3px;
+}
+
+
+
+.performanceReport_container .filter-panel .date-row-label-second {
+  padding-left: 56px;
+}
+
+.performanceReport_container .filter-panel .date-sublabel {
+  font-size: 12px;
+  font-weight: 500;
+  color: #6b7280;
+  white-space: nowrap;
+  letter-spacing: -0.2px;
+}
+
+.performanceReport_container .filter-panel .date-row input[type="date"] {
+  width: 60%;
+  height: 33px;
+  font-size: 13px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  padding: 0 12px;
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  color: #374151;
+  outline: none;
+}
+
+.performanceReport_container .filter-panel .date-row input[type="date"]:hover {
+  border-color: #3b82f6;
+}
+
+.performanceReport_container .filter-panel .date-row input[type="date"]:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  background: #ffffff;
+}
+
+/* DateRangePicker */
+.performanceReport_container .filter-panel .dateRangePicker-box {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 20;
+}
+
+/* 행 수 선택 그룹 - 오른쪽 패널용 (tm/search 스타일) */
+.performanceReport_container .filter-panel .filter-select-group {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 33px;
+}
+
+.performanceReport_container .filter-panel .filter-select-group legend {
+  width: 40%;
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+  letter-spacing: -0.3px;
+}
+
+.performanceReport_container .filter-panel .filter-select-group select {
+  width: 60%;
+  height: 100%;
+  font-size: 13px;
+  padding: 0 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #374151;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.2s ease;
+  text-align: right;
+}
+
+.performanceReport_container .filter-panel .filter-select-group select:hover {
+  border-color: #3b82f6;
+}
+
+.performanceReport_container .filter-panel .filter-select-group select:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* 버튼 그룹 - tm/search 스타일 */
+.performanceReport_container .filter-panel .form-actions {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  margin-top: 10px;
+  justify-content: space-between;
+}
+
+.performanceReport_container .filter-panel .form-actions button {
+  width: calc(50% - 6px);
+  height: 48px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+}
+
+.performanceReport_container .filter-panel .form-actions .searchBtn {
+  background: #3b82f6;
+  color: #ffffff;
+  border: 1px solid #3b82f6;
+}
+
+.performanceReport_container .filter-panel .form-actions .searchBtn:hover {
+  background: #2563eb;
+  border-color: #2563eb;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.performanceReport_container .filter-panel .form-actions .searchBtn:active {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+  transform: translateY(1px);
+}
+
+.performanceReport_container .filter-panel .form-actions .saveBtn {
+  color: #3b82f6;
+  border: 1px solid #3b82f6;
+  background: #ffffff;
+}
+
+.performanceReport_container .filter-panel .form-actions .saveBtn:hover {
+  background: #eff6ff;
+  border-color: #2563eb;
+  color: #2563eb;
+}
+
+.performanceReport_container .filter-panel .form-actions .saveBtn:active {
+  background: #dbeafe;
+  transform: translateY(1px);
+}
+
+/* 전화 클릭 통계 버튼 */
+.performanceReport_container .call-stats-btn {
+  width: 100%;
+  margin-top: 16px;
+  padding: 12px 20px;
+  background: #10b981;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.performanceReport_container .call-stats-btn:hover {
+  background: #059669;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.performanceReport_container .call-stats-btn:active {
+  background: #047857;
+  transform: translateY(1px);
+}

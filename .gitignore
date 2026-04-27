@@ -1,0 +1,26 @@
+# Node modules
+ad-performance/**/node_modules/
+
+# Python
+ad-performance/**/__pycache__/
+ad-performance/**/*.pyc
+ad-performance/**/.venv/
+
+# Logs
+ad-performance/**/logs/*.log
+
+# Build
+ad-performance/**/dist/
+ad-performance/**/.vite/
+
+# Env
+ad-performance/**/.env
+
+# Vacation data (서버에서 직접 관리)
+back-end/data/vacations.json
+
+# Supabase 캐시 (피봇 전용, warmup API로 생성)
+cache/
+
+# Claude Code
+.claude/

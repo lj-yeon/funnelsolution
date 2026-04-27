@@ -1,0 +1,61 @@
+.tm-calendar .calendar {
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.tm-calendar .calendar-header {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  background: #f8f9fa;
+}
+
+.tm-calendar .calendar-day {
+  text-align: center;
+  font-weight: 600;
+  font-size: 13px;
+  color: #495057;
+  border-right: 1px solid #dee2e6;
+}
+
+.tm-calendar .calendar-day:last-child {
+  border-right: none;
+}
+
+.tm-calendar .calendar-day.sunday {
+  color: #dc3545;
+}
+
+.tm-calendar .calendar-day.saturday {
+  color: #007bff;
+}
+
+.tm-calendar .calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  min-height: 600px;
+}
+
+.tm-calendar .calendar-cell {
+  border-right: 1px solid #dee2e6;
+  border-bottom: 1px solid #dee2e6;
+  padding: 8px 6px;
+  min-height: 120px;
+  position: relative;
+  background: white;
+}
+
+.tm-calendar .calendar-cell:nth-child(7n) {
+  border-right: none;
+}
+
+.tm-calendar .calendar-cell.today {
+  background-color: #fff3cd;
+}
+
+.tm-calendar .calendar-date {
+  font-weight: 600;
+  font-size: 12px;
+  color: #495057;
+  margin-bottom: 4px;
+}

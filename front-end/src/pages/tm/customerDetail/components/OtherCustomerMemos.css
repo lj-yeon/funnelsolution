@@ -1,0 +1,209 @@
+.customerDetail-container .container-right .other-tm-memos {
+  width: 100%;
+  max-height: 320px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  border-top: 1px solid #d9d9d9;
+  border-bottom: 1px solid #d9d9d9;
+  padding: 20px 0;
+  background-color: rgb(240, 249, 255);
+}
+
+.customerDetail-container .container-right .other-tm-memos h3 {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 5px;
+  padding: 0 20px;
+}
+
+.customerDetail-container .container-right .other-tm-memos li {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  line-height: 35px;
+  padding: 0 20px;
+}
+
+.customerDetail-container .container-right .other-tm-memos li:not(:last-of-type) {
+  border-bottom: 1px solid #d9d9d9;
+}
+
+.customerDetail-container .container-right .other-tm-memos li.none {
+  color: #858585;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.customerDetail-container .container-right .other-tm-memos li button {
+  border: none;
+  background: none;
+  color: #646464;
+}
+
+.customerDetail-container .container-right .other-tm-memos li .memo {
+  padding: 10px;
+  width: 100%;
+  font-size: 14px;
+  line-height: 1.6;
+  background-color: rgb(248, 253, 255);
+  color: #252525;
+  pointer-events: none;
+  user-select: none;
+}
+
+.customerDetail-container .container-right .other-tm-memos li .memo span {
+  color: rgb(255, 123, 0);
+}
+
+/* 새로운 JSON 형태 스타일 */
+.customerDetail-container .container-right .other-customer-section {
+  padding: 12px 20px;
+}
+
+.customerDetail-container .container-right .other-customer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.customerDetail-container .container-right .customer-info {
+  font-weight: 500;
+  color: #1f2937;
+}
+
+.customerDetail-container .container-right .customer-date {
+  font-size: 11px;
+  color: #9ca3af;
+}
+
+.customerDetail-container .container-right .call-memos-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.customerDetail-container .container-right .call-memo-item {
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 12px;
+  background-color: #f9fafb;
+  width: 100%;
+}
+
+.customerDetail-container .container-right .memo-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.customerDetail-container .container-right .memo-number {
+  font-weight: 400;
+  font-size: 11px;
+  color: #6b7280;
+  white-space: nowrap;
+  min-width: 30px;
+}
+
+.customerDetail-container .container-right .memo-author {
+  font-size: 11px;
+  font-weight: 400;
+  color: #6b7280;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.customerDetail-container .container-right .memo-datetime {
+  font-size: 11px;
+  font-weight: 400;
+  color: #6b7280;
+  white-space: nowrap;
+  flex: 1;
+}
+
+.customerDetail-container .container-right .memo-toggle {
+  font-size: 12px;
+  color: #9ca3af;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.customerDetail-container .container-right .memo-body {
+  background-color: transparent;
+  font-size: 12px;
+  color: #2c3e50;
+  margin-top: 8px;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+
+.customerDetail-container .container-right .memo-body-header {
+  font-weight: 600;
+  color: #1f2937;
+  font-size: 12px;
+}
+
+.customerDetail-container .container-right .memo-body-content {
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: #2c3e50;
+}
+
+.customerDetail-container .container-right .memo-item {
+  padding: 8px 0;
+  font-size: 12px;
+  cursor: pointer;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.customerDetail-container .container-right .toggle-icon {
+  color: #6b7280;
+  white-space: nowrap;
+}
+
+.customerDetail-container .container-right .memo-item .memo {
+  flex: 1;
+  padding: 8px;
+  background-color: rgb(248, 253, 255);
+  border-radius: 4px;
+  color: #2c3e50;
+  margin: 0;
+  width: auto;
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.customerDetail-container .container-right .none {
+  color: #858585;
+  font-size: 12px;
+  padding: 20px;
+  text-align: center;
+}
+
+/* 그룹화된 메모 아이템 스타일 */
+.customerDetail-container .container-right .memo-item-in-group {
+}
+
+.customerDetail-container .container-right .memo-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+  font-size: 11px;
+  color: #6b7280;
+}
+
+.customerDetail-container .container-right .memo-divider {
+  border: none;
+  border-top: 1px solid #e5e7eb;
+  margin: 12px 0;
+}

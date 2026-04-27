@@ -1,0 +1,258 @@
+.editable-dropdown {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  font-family: Arial, sans-serif;
+}
+
+.editable-dropdown-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+  padding: 0 12px;
+  border: 1px solid #e5e7eb;
+  background-color: white;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  min-height: 36px;
+}
+
+.editable-dropdown-header:hover {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 1px #3b82f6;
+}
+
+.editable-dropdown-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 90%;
+  font-size: 14px;
+  color: #374151;
+  text-align: left;
+}
+
+.editable-dropdown-arrow {
+  border: solid #9ca3af;
+  border-width: 0 1.5px 1.5px 0;
+  display: inline-block;
+  padding: 3px;
+  transform: rotate(45deg);
+  margin: 0px 0px 3px 8px;
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.editable-dropdown-arrow.open {
+  transform: rotate(-135deg);
+  margin: 3px 0px 0px 8px;
+}
+
+.editable-dropdown-options {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  min-width: 160px;
+  background-color: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  z-index: 200;
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  overflow: hidden;
+}
+
+.editable-dropdown-options-list {
+  max-height: 240px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.editable-dropdown-options-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.editable-dropdown-options-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.editable-dropdown-options-list::-webkit-scrollbar-thumb {
+  background-color: #d9d9d9;
+  border-radius: 10px;
+}
+
+.editable-dropdown-options-list::-webkit-scrollbar-thumb:hover {
+  background-color: #b0b0b0;
+}
+
+.editable-dropdown-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  gap: 8px;
+}
+
+.editable-dropdown-option:hover {
+  background: #f8fafc;
+}
+
+.editable-dropdown-option.selected {
+  background: #eff6ff;
+  color: #3b82f6;
+  font-weight: 500;
+}
+
+/* [FIX 3] selected 항목에 hover 시 일반 hover 배경(#f8fafc)이 selected 배경(#eff6ff)을
+   덮어씌워 선택 상태가 시각적으로 사라지는 버그 수정.
+   selected:hover에 selected 배경색을 명시해서 hover해도 파란 배경이 유지되도록 한다. */
+.editable-dropdown-option.selected:hover {
+  background: #dbeafe;
+}
+
+.editable-dropdown-option-label {
+  flex: 1;
+  font-size: 14px;
+  color: #374151;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* selected 상태의 label 색상을 명시적으로 지정한다.
+   .editable-dropdown-option.selected의 color: #3b82f6이
+   자식 .editable-dropdown-option-label의 color: #374151에 의해 재정의되므로
+   더 구체적인 선택자로 색상을 강제한다. */
+.editable-dropdown-option.selected .editable-dropdown-option-label {
+  color: #3b82f6;
+}
+
+.editable-dropdown-option-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.editable-dropdown-action-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-size: 11px;
+  line-height: 1;
+  transition: background 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: unset;
+  height: auto;
+  margin: 0;
+  box-shadow: none;
+}
+
+.editable-dropdown-action-btn:hover {
+  background: #e5e7eb;
+  transform: none;
+  box-shadow: none;
+  color: inherit;
+}
+
+.editable-dropdown-action-btn.delete:hover {
+  background: #fee2e2;
+  color: #ef4444;
+}
+
+.editable-dropdown-action-btn.save {
+  color: #22c55e;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.editable-dropdown-action-btn.save:hover {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+.editable-dropdown-edit-input {
+  flex: 1;
+  border: 1px solid #3b82f6;
+  border-radius: 4px;
+  padding: 3px 6px;
+  font-size: 13px;
+  outline: none;
+  background: #eff6ff;
+  min-width: 0;
+}
+
+.editable-dropdown-no-options {
+  padding: 12px 16px;
+  font-size: 14px;
+  color: #9ca3af;
+  text-align: center;
+}
+
+.editable-dropdown-error {
+  padding: 6px 12px;
+  font-size: 12px;
+  color: #ef4444;
+  background: #fee2e2;
+  border-top: 1px solid #fecaca;
+  text-align: center;
+}
+
+.editable-dropdown-add-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-top: 1px solid #f3f4f6;
+}
+
+.editable-dropdown-add-input {
+  flex: 1;
+  height: 30px;
+  padding: 0 8px;
+  border: 1px solid #d1d5db;
+  border-radius: 5px;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s ease;
+  background: #f9fafb;
+}
+
+.editable-dropdown-add-input:focus {
+  border-color: #3b82f6;
+  background: white;
+}
+
+.editable-dropdown-add-btn {
+  height: 30px;
+  padding: 0 10px;
+  background: #4880ff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s ease;
+  flex-shrink: 0;
+  min-width: unset;
+  margin: 0;
+  box-shadow: none;
+}
+
+.editable-dropdown-add-btn:hover {
+  background: #2563eb;
+  transform: none;
+  box-shadow: none;
+  color: white;
+}

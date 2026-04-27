@@ -1,0 +1,10 @@
+#adExpenseStatusPrint > h3 {
+  margin-bottom: 100px;
+  color: gold;
+}
+#adExpenseStatusPrint .no-print {
+  display: none;
+}
+#adExpenseStatusPrint thead {
+  background-color: red !important;
+}

@@ -1,0 +1,77 @@
+.notice-board-container .titleBox{
+margin-bottom: 40px !important;
+}
+
+.notice-board-container {
+  width: 100%;
+}
+
+/* 컨테이너 레이아웃 */
+.notice-board-container .content {
+  flex-grow: 1;
+  margin: 47px 27px;
+  border: 1px #efefef;
+}
+
+.notice-board-container .container-flex {
+  display: flex;
+  flex-direction: row;
+  gap: 27px;
+  height: 100%;
+}
+
+.notice-board-container .container-left {
+  width: calc(100% - 400px);
+}
+
+.notice-board-container .container,
+.notice-board-container .container-left {
+  padding: 57px 70px;
+  border-radius: 10px;
+  background-color: #fff;
+  border: 1px solid #efefef;
+  height: 100%;
+  overflow: auto;
+}
+
+.notice-board-container .container-left::-webkit-scrollbar,
+.notice-board-container .container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.notice-board-container .container-left::-webkit-scrollbar-track,
+.notice-board-container .container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.notice-board-container .container-left::-webkit-scrollbar-thumb,
+.notice-board-container .container::-webkit-scrollbar-thumb {
+  background-color: #d9d9d9;
+  border-radius: 10px;
+}
+
+.notice-board-container .container-left::-webkit-scrollbar-thumb:hover,
+.notice-board-container .container::-webkit-scrollbar-thumb:hover {
+  background-color: #b0b0b0;
+}
+
+.notice-board-container .container-right {
+  width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.notice-board-container .container-right-top {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.notice-board-container .container-right-bottom {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+}
+
+

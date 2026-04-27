@@ -1,0 +1,372 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model ad_spending {
+  id                    Int              @id @default(autoincrement())
+  user_id               Int
+  url_code_setting_id   Int
+  ad_spend              Int
+  spend_date            DateTime         @db.Date
+  hospital_name_id      Int?
+  hospital_display_name String?          @db.VarChar(255)
+  created_at            DateTime?        @default(now()) @db.Timestamp(0)
+  updated_at            DateTime?        @default(now()) @db.Timestamp(0)
+  user                  user             @relation(fields: [user_id], references: [user_id], onDelete: NoAction, onUpdate: NoAction, map: "ad_spending_ibfk_1")
+  url_code_setting      url_code_setting @relation(fields: [url_code_setting_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "ad_spending_ibfk_2")
+  hospital_name         hospital_name?   @relation(fields: [hospital_name_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "ad_spending_ibfk_3")
+
+  @@index([hospital_name_id], map: "hospital_name_id")
+  @@index([url_code_setting_id], map: "url_code_setting_id")
+  @@index([user_id], map: "user_id")
+}
+
+model advertising_company {
+  id                                                                            Int                @id @default(autoincrement())
+  name                                                                          String             @db.VarChar(255)
+  status                                                                        Int?               @default(1)
+  url_code_setting_id                                                           Int?
+  url_code_setting_advertising_company_url_code_setting_idTourl_code_setting    url_code_setting?  @relation("advertising_company_url_code_setting_idTourl_code_setting", fields: [url_code_setting_id], references: [id], map: "advertising_company_ibfk_1")
+  url_code_setting_url_code_setting_advertising_company_idToadvertising_company url_code_setting[] @relation("url_code_setting_advertising_company_idToadvertising_company")
+
+  @@index([url_code_setting_id], map: "url_code_setting_id")
+}
+
+model click {
+  id       Int     @id @default(autoincrement())
+  url_code String? @db.VarChar(255)
+  ip       String? @db.VarChar(255)
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model customer_db {
+  id                                                                 Int               @id @default(autoincrement())
+  dividend_status                                                    String?           @db.VarChar(5)
+  date                                                               DateTime?         @db.Timestamp(0)
+  name                                                               String?           @db.VarChar(50)
+  phone                                                              String            @db.VarChar(20)
+  ip                                                                 String?           @db.VarChar(255)
+  initial_status                                                     String?           @db.VarChar(50)
+  no_answer_count                                                    Int?              @default(0)
+  recall_request_at                                                  DateTime?         @db.Timestamp(0)
+  events_option                                                      Int?
+  visit_status                                                       String?           @db.VarChar(50)
+  url_code                                                           String?           @db.VarChar(255)
+  data_status                                                        Int?              @default(1) @db.TinyInt
+  url_code_setting_id                                                Int?
+  customer_option                                                    String?           @db.VarChar(255)
+  url_code_setting_customer_db_url_code_setting_idTourl_code_setting url_code_setting? @relation("customer_db_url_code_setting_idTourl_code_setting", fields: [url_code_setting_id], references: [id], onDelete: Cascade, map: "fk_customer_url_code_setting")
+  url_code_setting_customer_db_url_codeTourl_code_setting            url_code_setting? @relation("customer_db_url_codeTourl_code_setting", fields: [url_code], references: [url_code], onDelete: NoAction, onUpdate: NoAction, map: "fk_url_code")
+  tm                                                                 tm[]
+
+  @@index([url_code_setting_id], map: "fk_customor_url_code_setting")
+  @@index([url_code], map: "fk_url_code")
+}
+
+model event_name {
+  id                                                                Int               @id @default(autoincrement())
+  name                                                              String            @db.VarChar(255)
+  status                                                            Int               @default(1)
+  url_code_setting_id                                               Int?
+  url_code_setting_event_name_url_code_setting_idTourl_code_setting url_code_setting? @relation("event_name_url_code_setting_idTourl_code_setting", fields: [url_code_setting_id], references: [id], map: "event_name_ibfk_1")
+
+  @@index([url_code_setting_id], map: "url_code_setting_id")
+}
+
+model funnels_db {
+  id         Int       @id @default(autoincrement())
+  apply      String?   @db.VarChar(30)
+  region     String?   @db.VarChar(10)
+  name       String?   @db.VarChar(20)
+  phone      String?   @db.VarChar(20)
+  revenue    String?   @db.VarChar(20)
+  memo       String?   @db.Text
+  privacy    String?   @default("0") @db.VarChar(5)
+  created_at DateTime? @default(now()) @db.Timestamp(0)
+  service    String?   @db.VarChar(30)
+}
+
+model hospital_name {
+  id                                                                   Int                       @id @default(autoincrement())
+  name                                                                 String                    @db.VarChar(255)
+  status                                                               Int?                      @default(1)
+  url_code_setting_id                                                  Int?
+  manager                                                              String?                   @db.VarChar(60)
+  hospital_code                                                        String                    @db.VarChar(10)
+  public_name                                                          String?                   @db.VarChar(255)
+  cohort                                                               Int?
+  main_media                                                           String?                   @db.VarChar(255)
+  sub_media                                                            String?                   @db.VarChar(255)
+  ad_spending                                                          ad_spending[]
+  hospital_finance                                                     hospital_finance[]
+  hospital_finance_cohort                                              hospital_finance_cohort[]
+  url_code_setting_hospital_name_url_code_setting_idTourl_code_setting url_code_setting?         @relation("hospital_name_url_code_setting_idTourl_code_setting", fields: [url_code_setting_id], references: [id], map: "hospital_name_ibfk_1")
+  hospital_target_db_cost                                              hospital_target_db_cost?
+  url_code_setting_url_code_setting_hospital_name_idTohospital_name    url_code_setting[]        @relation("url_code_setting_hospital_name_idTohospital_name")
+  user                                                                 user[]
+
+  @@index([url_code_setting_id], map: "url_code_setting_id")
+}
+
+model notice_board {
+  id         Int               @id @default(autoincrement())
+  title      String            @db.VarChar(255)
+  content    String            @db.Text
+  author_id  Int
+  created_at DateTime          @default(now()) @db.DateTime(0)
+  type       notice_board_type
+  updated_at DateTime?         @default(now()) @db.Timestamp(0)
+  user       user              @relation(fields: [author_id], references: [user_id], onDelete: NoAction, onUpdate: NoAction, map: "notice_board_ibfk_1")
+
+  @@index([author_id], map: "author_id")
+}
+
+model url_code_metrics {
+  id                    Int              @id @default(autoincrement())
+  url_code_setting_id   Int
+  db_request_count      Int?             @default(0)
+  db_click_count        Int?             @default(0)
+  endpage_mount_count   Int?             @default(0)
+  endpage_date          String?          @db.Char(10)
+  db_request_count_date String?          @db.Char(10)
+  url_code_setting      url_code_setting @relation(fields: [url_code_setting_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_url_code_setting_metrics")
+
+  @@index([url_code_setting_id], map: "fk_url_code_setting_metrics")
+}
+
+model url_code_setting {
+  id                                                                               Int                   @id @default(autoincrement())
+  user_id                                                                          Int
+  url_code                                                                         String                @unique(map: "url_code_unique") @db.VarChar(255)
+  db_request_count                                                                 Int?                  @default(0)
+  db_click_count                                                                   Int?                  @default(0)
+  created_at                                                                       DateTime?             @default(now()) @db.Timestamp(0)
+  updated_at                                                                       DateTime?             @default(now()) @db.Timestamp(0)
+  ad_title                                                                         String                @db.VarChar(255)
+  ad_number                                                                        String                @db.VarChar(50)
+  event_name_id                                                                    String?               @db.VarChar(255)
+  hospital_name_id                                                                 Int?
+  advertising_company_id                                                           Int?
+  endpage_mount_count                                                              Int?                  @default(0)
+  region                                                                           String?               @db.VarChar(100)
+  content_type                                                                     String?               @db.VarChar(100)
+  marketer                                                                         String?               @db.VarChar(100)
+  creator                                                                          String?               @db.VarChar(100)
+  domain                                                                           String?               @db.VarChar(100)
+  notes                                                                            String?               @db.VarChar(500)
+  source_link                                                                      String?               @db.VarChar(500)
+  ad_spending                                                                      ad_spending[]
+  advertising_company_advertising_company_url_code_setting_idTourl_code_setting    advertising_company[] @relation("advertising_company_url_code_setting_idTourl_code_setting")
+  customer_db_customer_db_url_code_setting_idTourl_code_setting                    customer_db[]         @relation("customer_db_url_code_setting_idTourl_code_setting")
+  customer_db_customer_db_url_codeTourl_code_setting                               customer_db[]         @relation("customer_db_url_codeTourl_code_setting")
+  daily_call_count                                                                 daily_call_count[]
+  event_name_event_name_url_code_setting_idTourl_code_setting                      event_name[]          @relation("event_name_url_code_setting_idTourl_code_setting")
+  hospital_name_hospital_name_url_code_setting_idTourl_code_setting                hospital_name[]       @relation("hospital_name_url_code_setting_idTourl_code_setting")
+  incall_click_logs                                                                incall_click_logs[]
+  url_code_metrics                                                                 url_code_metrics[]
+  advertising_company_url_code_setting_advertising_company_idToadvertising_company advertising_company?  @relation("url_code_setting_advertising_company_idToadvertising_company", fields: [advertising_company_id], references: [id], map: "fk_url_code_setting_advertising_company")
+  hospital_name_url_code_setting_hospital_name_idTohospital_name                   hospital_name?        @relation("url_code_setting_hospital_name_idTohospital_name", fields: [hospital_name_id], references: [id], map: "fk_url_code_setting_hospital_name")
+
+  @@index([advertising_company_id], map: "fk_url_code_setting_advertising_company")
+  @@index([hospital_name_id], map: "fk_url_code_setting_hospital_name")
+}
+
+model user {
+  user_id           Int            @id @default(autoincrement())
+  username          String         @unique(map: "username") @db.VarChar(255)
+  password          String         @db.VarChar(255)
+  name              String         @db.VarChar(255)
+  role              Int?
+  is_active         Boolean?       @default(true)
+  created_at        DateTime?      @default(now()) @db.Timestamp(0)
+  updated_at        DateTime?      @default(now()) @db.Timestamp(0)
+  hospital_name_id  Int?
+  hospital_name_ids Json?
+  initial           String?        @db.VarChar(50)
+  ad_spending       ad_spending[]
+  notice_board      notice_board[]
+  pivot_preset      pivot_preset[]
+  tm                tm[]
+  hospital_name     hospital_name? @relation(fields: [hospital_name_id], references: [id], onUpdate: NoAction, map: "fk_hospital_name")
+  user_settings     user_settings?
+
+  @@index([hospital_name_id], map: "fk_hospital_name")
+}
+
+model user_settings {
+  user_id                   Int     @id
+  customer_data_settings    String? @db.VarChar(255)
+  advertising_data_settings Json?
+  user                      user    @relation(fields: [user_id], references: [user_id], onDelete: Cascade, onUpdate: NoAction, map: "fk_user_settings_user")
+}
+
+model hospital_finance {
+  id                   Int            @id @default(autoincrement())
+  hospital_name_id     Int?
+  targetRevenue        Int?
+  depositAmount        Int?
+  targetActual         Int?
+  dbAdBudget           Int?
+  displayAdBudget      Int?
+  directorCardSpending Int?
+  created_at           DateTime?      @default(now()) @db.Timestamp(0)
+  updated_at           DateTime?      @default(now()) @db.Timestamp(0)
+  creation_date        String?        @db.Char(7)
+  hospital_name        hospital_name? @relation(fields: [hospital_name_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "hospital_finance_ibfk_1")
+
+  @@index([hospital_name_id], map: "hospital_name_id")
+}
+
+model blacklist {
+  id         Int      @id @default(autoincrement())
+  name       String?  @db.VarChar(50)
+  phone      String?  @db.VarChar(20)
+  ip         String?  @db.VarChar(255)
+  created_at DateTime @default(now()) @db.Timestamp(0)
+}
+
+model tm {
+  id                   Int         @id @default(autoincrement())
+  customer_id          Int
+  call_history         String?     @db.Text
+  call_count           Int?
+  reservation_date     DateTime?   @db.DateTime(0)
+  reserver_name        String?     @db.VarChar(50)
+  reserver_phone       String?     @db.VarChar(20)
+  payment_date         DateTime?   @db.DateTime(0)
+  visit_status         String?     @db.VarChar(50)
+  event_memo           String?     @db.Text
+  call_memo            String?     @db.Text
+  call_memo_updated_at DateTime?   @db.DateTime(0)
+  created_at           DateTime?   @default(now()) @db.DateTime(0)
+  updated_at           DateTime?   @default(now()) @db.DateTime(0)
+  follow_up_time       DateTime?   @db.DateTime(0)
+  total_payment        Decimal?    @db.Decimal(10, 2)
+  consultation_fee     Decimal?    @db.Decimal(10, 2)
+  user_id              Int?
+  distribution_time    DateTime?   @db.DateTime(0)
+  distribution_count   Int?
+  customer_db          customer_db @relation(fields: [customer_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_tm_customer_db")
+  user                 user?       @relation(fields: [user_id], references: [user_id], onDelete: NoAction, onUpdate: NoAction, map: "fk_user_id")
+
+  @@index([customer_id], map: "fk_tm_customer_db")
+  @@index([user_id], map: "fk_user_id")
+}
+
+model hospital_finance_cohort {
+  id                   Int            @id @default(autoincrement())
+  hospital_name_id     Int?
+  targetRevenue        Int?
+  depositAmount        Int?
+  targetActual         Int?
+  dbAdBudget           Int?
+  displayAdBudget      Int?
+  directorCardSpending Int?
+  created_at           DateTime?      @default(now()) @db.Timestamp(0)
+  updated_at           DateTime?      @default(now()) @db.Timestamp(0)
+  start_date           DateTime?      @db.Date
+  end_date             DateTime?      @db.Date
+  cohort               Int?
+  hospital_name        hospital_name? @relation(fields: [hospital_name_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "hospital_finance_cohort_ibfk_1")
+
+  @@index([hospital_name_id], map: "hospital_name_id")
+}
+
+model tm_notifications {
+  id             Int      @id @default(autoincrement())
+  customer_id    Int      @unique(map: "unique_customer_notification")
+  user_id        Int
+  follow_up_time DateTime @db.DateTime(0)
+  status         Int      @default(0) @db.TinyInt
+  created_at     DateTime @default(now()) @db.DateTime(0)
+  updated_at     DateTime @default(now()) @db.DateTime(0)
+
+  @@index([follow_up_time, status], map: "idx_time_status")
+  @@index([user_id, status], map: "idx_user_status")
+}
+
+model ad_sync_unmapped {
+  id         Int      @id @default(autoincrement())
+  ad_code    String   @db.VarChar(255)
+  spend      Decimal  @default(0.00) @db.Decimal(15, 2)
+  platform   String   @db.VarChar(50)
+  date       DateTime @db.Date
+  created_at DateTime @default(now()) @db.DateTime(0)
+}
+
+model code_option {
+  id         Int       @id @default(autoincrement())
+  type       String    @db.VarChar(50)
+  name       String    @db.VarChar(100)
+  created_at DateTime? @default(now()) @db.DateTime(0)
+
+  @@unique([type, name], map: "uq_type_name")
+}
+
+model pivot_preset {
+  id           Int       @id @default(autoincrement())
+  user_id      Int
+  name         String    @db.VarChar(100)
+  row_fields   Json
+  col_fields   Json
+  value_fields Json
+  created_at   DateTime? @default(now()) @db.Timestamp(0)
+  user         user      @relation(fields: [user_id], references: [user_id], onDelete: Cascade, onUpdate: NoAction, map: "fk_pivot_preset_user")
+
+  @@index([user_id], map: "fk_pivot_preset_user")
+}
+
+model assignment_notifications {
+  id                Int       @id @default(autoincrement())
+  customer_id       Int
+  user_id           Int
+  distribution_time DateTime  @db.DateTime(0)
+  status            Int?      @default(1) @db.TinyInt
+  created_at        DateTime? @default(now()) @db.DateTime(0)
+  updated_at        DateTime? @default(now()) @db.DateTime(0)
+
+  @@index([customer_id, status], map: "idx_customer_status")
+  @@index([distribution_time], map: "idx_distribution_time")
+  @@index([user_id, status], map: "idx_user_status")
+}
+
+model daily_call_count {
+  id                  Int              @id @default(autoincrement())
+  url_code_setting_id Int
+  click_date          DateTime         @db.Date
+  click_count         Int?             @default(0)
+  created_at          DateTime?        @default(now()) @db.Timestamp(0)
+  url_code_setting    url_code_setting @relation(fields: [url_code_setting_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "daily_call_count_ibfk_1")
+
+  @@unique([url_code_setting_id, click_date], map: "unique_code_date")
+  @@index([click_date], map: "idx_click_date")
+  @@index([url_code_setting_id], map: "idx_url_code_setting")
+}
+
+model hospital_target_db_cost {
+  id               Int           @id @default(autoincrement())
+  hospital_name_id Int           @unique(map: "hospital_name_id")
+  target_db_cost   Int
+  updated_at       DateTime?     @default(now()) @db.Timestamp(0)
+  hospital_name    hospital_name @relation(fields: [hospital_name_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "hospital_target_db_cost_ibfk_1")
+}
+
+model incall_click_logs {
+  id                  Int              @id @default(autoincrement())
+  url_code_setting_id Int
+  clicked_at          DateTime?        @default(now()) @db.Timestamp(0)
+  url_code_setting    url_code_setting @relation(fields: [url_code_setting_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "incall_click_logs_ibfk_1")
+
+  @@index([clicked_at], map: "idx_incall_clicked_at")
+  @@index([url_code_setting_id], map: "idx_incall_url_code_setting")
+}
+
+enum notice_board_type {
+  NOTICE
+  GENERAL
+}

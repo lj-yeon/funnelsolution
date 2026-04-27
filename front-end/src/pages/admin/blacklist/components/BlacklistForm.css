@@ -1,0 +1,64 @@
+.blacklist-container .blacklist-form {
+  margin-bottom: 50px;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.blacklist-container .blacklist-form .form-group {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 50px;
+}
+
+.blacklist-container .blacklist-form .form-group label {
+  width: 7%;
+}
+
+.blacklist-container .blacklist-form .form-group input[type="text"],
+.blacklist-container .blacklist-form .form-group input[type="number"] {
+  width: 100%;
+  height: 50px;
+  font-size: 16px;
+  font-weight: 300;
+  color: #202224;
+  border-radius: 10px;
+  border: 1px solid #d9d9d9;
+  padding: 15px 20px;
+  margin-right: 18px;
+  margin-left: 11px;
+}
+
+.blacklist-container .blacklist-form .form-group input[type="text"]:focus,
+.blacklist-container .blacklist-form .form-group input[type="number"]:focus {
+  border: 1px solid #4880ff;
+  outline: none;
+}
+
+.blacklist-container .blacklist-form .form-group button {
+  width: 101px;
+  height: 100%;
+  font-size: 16px;
+  font-weight: 500;
+  border-radius: 5px;
+  background: #4880ff;
+  color: white;
+  border: none;
+}
+
+.blacklist-container .blacklist-form .form-group button:hover {
+  background-color: #3672d9;
+}
+
+.input-guide {
+  font-size: 12px;
+  color: #999;
+  margin-top: 5px;
+  margin-left: 11px;
+  align-self: flex-start;
+}

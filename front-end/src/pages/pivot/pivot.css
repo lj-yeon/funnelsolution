@@ -1,0 +1,1107 @@
+/* pivot.css - 피봇 분석 페이지 전체 레이아웃 + 컴포넌트 스타일 */
+
+/* =========================================================================
+   페이지 전체 컨테이너
+   ========================================================================= */
+.pivot-page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background-color: #f9fafb;
+}
+
+/* =========================================================================
+   타이틀 바
+   ========================================================================= */
+.pivot-page .titleBox {
+  width: 100%;
+  padding: 14px 20px 14px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #e2e8f0;
+  flex-shrink: 0;
+  background-color: #fff;
+}
+
+.pivot-page .titleBox p {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1a1a2e;
+  margin: 0;
+}
+
+.pivot-title-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* =========================================================================
+   본문 (body) - 메인 + 오른쪽 패널
+   ========================================================================= */
+.pivot-body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* =========================================================================
+   왼쪽 메인 콘텐츠 (필터 + 테이블)
+   ========================================================================= */
+.pivot-main-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-width: 0;
+}
+
+/* =========================================================================
+   오른쪽 필드 구성 패널
+   ========================================================================= */
+.pivot-panel-reopen-tab {
+  flex-shrink: 0;
+  align-self: flex-start;
+  margin-top: 14px;
+  width: 20px;
+  height: 48px;
+  border: 1px solid #e2e8f0;
+  border-right: none;
+  border-radius: 6px 0 0 6px;
+  background-color: #fff;
+  color: #718096;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s;
+}
+
+.pivot-panel-reopen-tab:hover {
+  background-color: #f0f5ff;
+  color: #4C61CC;
+}
+
+.pivot-right-panel {
+  width: 0;
+  overflow: hidden;
+  border-left: none;
+  background-color: #fff;
+  flex-shrink: 0;
+  transition: width 0.25s ease;
+}
+
+.pivot-right-panel--open {
+  width: 300px;
+  min-width: 300px;
+  border-left: 1px solid #e2e8f0;
+}
+
+.pivot-right-panel-inner {
+  width: 300px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.pivot-right-panel-header {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  border-bottom: 1px solid #e2e8f0;
+  background-color: #fff;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+.pivot-right-panel-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.pivot-right-panel-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: #9ca3af;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.pivot-right-panel-close:hover {
+  background: #f3f4f6;
+  color: #374151;
+}
+
+.pivot-right-panel-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+}
+
+/* =========================================================================
+   필터바 영역
+   ========================================================================= */
+.pivot-filter-area {
+  height: 52px;
+  padding: 0 16px;
+  border-bottom: 1px solid #e2e8f0;
+  background-color: #fff;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: nowrap;
+  box-sizing: border-box;
+}
+
+/* =========================================================================
+   테이블 스크롤 영역
+   ========================================================================= */
+.pivot-content {
+  flex: 1;
+  overflow: hidden;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  background-color: #f9fafb;
+}
+
+/* =========================================================================
+   검색 전 안내 메시지 (empty state)
+   ========================================================================= */
+.pivot-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #9ca3af;
+  font-size: 15px;
+  gap: 10px;
+}
+
+.pivot-empty-state-icon {
+  font-size: 44px;
+  opacity: 0.4;
+}
+
+/* =========================================================================
+   공통 버튼
+   ========================================================================= */
+.pivot-btn {
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+  background-color: #fff;
+  color: #374151;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+}
+
+.pivot-btn:hover {
+  background-color: #f3f4f6;
+  border-color: #9ca3af;
+}
+
+.pivot-btn--primary {
+  background-color: #4C61CC;
+  border-color: #4C61CC;
+  color: #fff;
+}
+
+.pivot-btn--primary:hover {
+  background-color: #3a4fa0;
+  border-color: #3a4fa0;
+}
+
+/* =========================================================================
+   반응형
+   ========================================================================= */
+@media (max-width: 768px) {
+  .pivot-right-panel--open {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 100%;
+    z-index: 100;
+    box-shadow: -2px 0 8px rgba(0, 0, 0, 0.15);
+    width: 280px;
+    min-width: 280px;
+  }
+
+  .pivot-body {
+    position: relative;
+  }
+}
+
+/* =========================================================================
+   PivotFieldConfig (pfc-) 스타일
+   ========================================================================= */
+
+/* 컨테이너 */
+.pfc-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  font-size: 13px;
+}
+
+/* 헤더 */
+.pfc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #4a5568;
+  background-color: #f7fafc;
+  flex-shrink: 0;
+}
+
+/* 바디 (필드목록 + 구성영역) */
+.pfc-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* 필드 목록 (왼쪽) */
+.pfc-field-list {
+  flex: 0 0 auto;
+  overflow-y: auto;
+  border-bottom: 1px solid #e2e8f0;
+  background-color: #fff;
+  max-height: 45%;
+}
+
+/* 구성 영역 (행/열/값 드롭존) */
+.pfc-config-area {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 0;
+  background-color: #fff;
+}
+
+/* =========================================================================
+   pfc 필드 그룹 (차원/지표/REF)
+   ========================================================================= */
+.pfc-group {
+  padding: 4px 0;
+}
+
+.pfc-group-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #718096;
+  padding: 6px 14px 4px;
+}
+
+.pfc-group-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pfc-group-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  font-size: 12px;
+  cursor: pointer;
+  color: #1a202c;
+  transition: background-color 0.1s;
+  user-select: none;
+}
+
+.pfc-group-item:hover:not(.pfc-group-item--selected) {
+  background-color: #f0f5ff;
+  color: #4C61CC;
+}
+
+.pfc-group-item--selected {
+  color: #a0aec0;
+  cursor: default;
+  text-decoration: line-through;
+}
+
+.pfc-check-icon {
+  color: #4C61CC;
+  font-size: 10px;
+  flex-shrink: 0;
+}
+
+/* =========================================================================
+   pfc 드롭 존 (행/열/값)
+   ========================================================================= */
+.pfc-zone {
+  padding: 4px 10px 8px;
+  border-bottom: 1px solid #edf2f7;
+}
+
+.pfc-zone-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #718096;
+  padding: 6px 4px 4px;
+  cursor: pointer;
+  border-radius: 4px;
+  user-select: none;
+}
+
+.pfc-zone-title:hover {
+  background-color: rgba(243, 244, 246, 0.5);
+}
+
+/* 드롭 타겟 영역 */
+.pfc-zone-tags {
+  min-height: 38px;
+  padding: 2px 0 2px 10px;
+  border-radius: 6px;
+  border: 1px dashed #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 2px;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.pfc-zone-tags:hover {
+  border-color: #cbd5e0;
+}
+
+/* 드래그 오버 시 강조 */
+.pfc-zone--row .pfc-zone-tags {
+  border-color: rgba(76, 97, 204, 0.3);
+}
+
+.pfc-zone--col .pfc-zone-tags {
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+.pfc-zone--val .pfc-zone-tags {
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+.pfc-zone-empty {
+  font-size: 11px;
+  color: #a0aec0;
+  font-style: italic;
+  padding: 8px 4px;
+}
+
+/* =========================================================================
+   pfc 태그 (필드 칩)
+   ========================================================================= */
+.pfc-tag {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 6px;
+  border-radius: 4px;
+  background-color: transparent;
+  font-size: 12px;
+  color: #1a202c;
+  transition: background-color 0.1s;
+  user-select: none;
+}
+
+.pfc-tag:hover {
+  background-color: #f0f5ff;
+}
+
+.pfc-tag-label {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pfc-tag-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.pfc-tag-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: 3px;
+  color: #a0aec0;
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  transition: color 0.1s, background-color 0.1s;
+}
+
+.pfc-tag-btn:hover {
+  color: #4C61CC;
+  background-color: rgba(76, 97, 204, 0.08);
+}
+
+.pfc-tag-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.pfc-tag-remove {
+  color: #cbd5e0;
+}
+
+.pfc-tag-remove:hover {
+  color: #e53e3e;
+  background-color: rgba(229, 62, 62, 0.08);
+}
+
+/* 드래그 핸들 */
+.pfc-drag-handle {
+  color: #cbd5e0;
+  cursor: grab;
+  display: flex;
+  align-items: center;
+  padding: 0 2px;
+  flex-shrink: 0;
+}
+
+.pfc-drag-handle:active {
+  cursor: grabbing;
+}
+
+.pfc-drag-handle:hover {
+  color: #718096;
+}
+
+/* 구분선 */
+.pfc-separator {
+  height: 1px;
+  background-color: #edf2f7;
+  margin: 4px 0;
+}
+
+/* =========================================================================
+   PivotFilterBar (pfb-) 스타일
+   ========================================================================= */
+
+.pfb-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* 날짜 범위 picker 래퍼 */
+.pfb-date-range {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 4px 10px;
+  background-color: #fff;
+}
+
+.pfb-datepicker-input {
+  border: none;
+  outline: none;
+  font-size: 13px;
+  color: #1a202c;
+  width: 100px;
+  background: transparent;
+  font-family: inherit;
+}
+
+.pfb-datepicker-input::placeholder {
+  color: #a0aec0;
+}
+
+.pfb-date-sep {
+  color: #a0aec0;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+/* 단축 버튼 그룹 */
+.pfb-shortcuts {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.pfb-shortcut-btn {
+  padding: 4px 10px;
+  border-radius: 5px;
+  border: 1px solid #e2e8f0;
+  background-color: #fff;
+  color: #374151;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.12s, border-color 0.12s, color 0.12s;
+}
+
+.pfb-shortcut-btn:hover:not(:disabled) {
+  background-color: #f0f5ff;
+  border-color: #4C61CC;
+  color: #4C61CC;
+}
+
+.pfb-shortcut-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pfb-shortcut-btn.active {
+  background-color: #4C61CC;
+  border-color: #4C61CC;
+  color: #fff;
+}
+
+/* 검색 버튼 */
+.pfb-search-btn {
+  padding: 6px 18px;
+  border-radius: 6px;
+  border: none;
+  background-color: #4C61CC;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s;
+  flex-shrink: 0;
+}
+
+.pfb-search-btn:hover:not(:disabled) {
+  background-color: #3a4fa0;
+}
+
+.pfb-search-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* =========================================================================
+   excludeZero 체크박스 라벨
+   ========================================================================= */
+.pivot-exclude-zero-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #374151;
+  cursor: pointer;
+  white-space: nowrap;
+  margin-left: 4px;
+  user-select: none;
+}
+
+.pivot-checkbox-input {
+  width: 14px;
+  height: 14px;
+  accent-color: #4C61CC;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* =========================================================================
+   ConditionalFormatPanel (cf-) 스타일
+   ========================================================================= */
+.cf-panel {
+  padding: 8px 0;
+}
+
+.cf-panel-header {
+  display: flex;
+  align-items: center;
+  padding: 4px 14px 8px;
+}
+
+.cf-add-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 12px;
+  border-radius: 5px;
+  border: 1px solid #4C61CC;
+  background-color: transparent;
+  color: #4C61CC;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.12s, color 0.12s;
+}
+
+.cf-add-btn:hover {
+  background-color: #4C61CC;
+  color: #fff;
+}
+
+.cf-empty {
+  font-size: 12px;
+  color: #a0aec0;
+  font-style: italic;
+  padding: 8px 14px;
+  text-align: center;
+}
+
+.cf-rules {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0 10px 8px;
+}
+
+.cf-rule-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+  background-color: #fafafa;
+}
+
+/* 색상 스와치 버튼 */
+.cf-color-swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  border: 1px solid #d1d5db;
+  cursor: pointer;
+  flex-shrink: 0;
+  padding: 0;
+  transition: box-shadow 0.12s;
+}
+
+.cf-color-swatch:hover {
+  box-shadow: 0 0 0 2px #4C61CC44;
+}
+
+/* 색상 팔레트 팝오버 */
+.cf-color-popover {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 200;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 8px;
+  background-color: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+  width: 160px;
+}
+
+.cf-color-option {
+  width: 26px;
+  height: 26px;
+  border-radius: 4px;
+  border: 1px solid #e2e8f0;
+  cursor: pointer;
+  padding: 0;
+  transition: box-shadow 0.1s, transform 0.1s;
+}
+
+.cf-color-option:hover {
+  transform: scale(1.15);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+.cf-color-option--active {
+  box-shadow: 0 0 0 2px #4C61CC;
+}
+
+/* =========================================================================
+   PivotFieldConfig 필드 할당 팝오버
+   ========================================================================= */
+.pfc-assign-popover {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 200;
+  background-color: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+  padding: 4px;
+  min-width: 130px;
+}
+
+.pfc-assign-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 5px;
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+  font-size: 13px;
+  color: #374151;
+  cursor: pointer;
+  transition: background-color 0.1s;
+}
+
+.pfc-assign-option:hover {
+  background-color: #f0f5ff;
+  color: #4C61CC;
+}
+
+.pfc-assign-option--disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  color: #a0aec0;
+}
+
+.pfc-assign-option--disabled:hover {
+  background-color: transparent;
+  color: #a0aec0;
+}
+
+/* =========================================================================
+   react-datepicker 커스텀 오버라이드
+   ========================================================================= */
+.react-datepicker-wrapper {
+  display: inline-block;
+}
+
+.react-datepicker__input-container {
+  display: inline-block;
+}
+
+.pfb-datepicker-input.react-datepicker-ignore-onclickoutside {
+  outline: none;
+}
+
+.react-datepicker {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.react-datepicker__header {
+  background-color: #f7fafc;
+  border-bottom: 1px solid #e2e8f0;
+  border-radius: 8px 8px 0 0;
+}
+
+.react-datepicker__current-month {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1a202c;
+}
+
+.react-datepicker__day--selected,
+.react-datepicker__day--in-selecting-range,
+.react-datepicker__day--in-range {
+  background-color: #4C61CC;
+  color: #fff;
+  border-radius: 4px;
+}
+
+.react-datepicker__day--selected:hover,
+.react-datepicker__day--in-range:hover {
+  background-color: #3a4fa0;
+}
+
+.react-datepicker__day:hover {
+  background-color: #f0f5ff;
+  border-radius: 4px;
+}
+
+.react-datepicker__day--keyboard-selected {
+  background-color: rgba(76, 97, 204, 0.15);
+  color: #4C61CC;
+  border-radius: 4px;
+}
+
+/* =========================================================================
+   DatePicker z-index (피봇 테이블에 가려지지 않도록)
+   ========================================================================= */
+.react-datepicker-popper {
+  z-index: 30 !important;
+}
+
+/* =========================================================================
+   프리셋 / 목표단가 모달 (ppm-)
+   ========================================================================= */
+.ppm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ppm-modal {
+  background: #fff;
+  border-radius: 12px;
+  width: 480px;
+  max-width: 90vw;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+}
+.ppm-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px 12px;
+  border-bottom: 1px solid #e2e8f0;
+}
+.ppm-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1a202c;
+}
+.ppm-close-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  color: #a0aec0;
+  border-radius: 4px;
+}
+.ppm-close-btn:hover { color: #4a5568; background: #f7fafc; }
+.ppm-error {
+  margin: 8px 20px 0;
+  padding: 8px 12px;
+  background: #fff5f5;
+  color: #e53e3e;
+  border-radius: 6px;
+  font-size: 13px;
+}
+.ppm-save-section {
+  padding: 12px 20px;
+  border-bottom: 1px solid #f1f5f9;
+}
+.ppm-save-label, .ppm-list-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #718096;
+  margin-bottom: 8px;
+}
+.ppm-save-row {
+  display: flex;
+  gap: 8px;
+}
+.ppm-name-input {
+  flex: 1;
+  padding: 6px 10px;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  font-size: 13px;
+  outline: none;
+}
+.ppm-name-input:focus { border-color: #4C61CC; }
+.ppm-save-btn {
+  padding: 6px 14px;
+  background: #4C61CC;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ppm-save-btn:hover { background: #3d4fad; }
+.ppm-save-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.ppm-list-section {
+  padding: 12px 20px;
+  overflow-y: auto;
+  flex: 1;
+}
+.ppm-loading, .ppm-empty {
+  font-size: 13px;
+  color: #a0aec0;
+  text-align: center;
+  padding: 20px 0;
+}
+.ppm-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.ppm-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid #f7fafc;
+  gap: 8px;
+}
+.ppm-item:last-child { border-bottom: none; }
+.ppm-item-info {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  gap: 4px;
+}
+.ppm-item-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: #1a202c;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ppm-item-meta {
+  font-size: 11px;
+  color: #a0aec0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ppm-item-actions {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.ppm-apply-btn {
+  padding: 4px 10px;
+  background: #edf2f7;
+  border: none;
+  border-radius: 4px;
+  font-size: 12px;
+  cursor: pointer;
+  color: #4a5568;
+}
+.ppm-apply-btn:hover { background: #e2e8f0; }
+.ppm-delete-btn {
+  padding: 4px 6px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #a0aec0;
+  border-radius: 4px;
+}
+.ppm-delete-btn:hover { color: #e53e3e; background: #fff5f5; }
+
+/* =========================================================================
+   계산식 모달 (fm-)
+   ========================================================================= */
+.fm-modal {
+  background: #fff;
+  border-radius: 12px;
+  width: 600px;
+  max-width: 92vw;
+  max-height: 82vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+}
+
+.fm-body {
+  overflow-y: auto;
+  padding: 16px 20px 20px;
+  flex: 1;
+}
+
+.fm-section-title {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #4C61CC;
+  margin-bottom: 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.fm-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.fm-th {
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  color: #718096;
+  padding: 5px 8px;
+  background-color: #f7fafc;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.fm-tr:hover {
+  background-color: #f9fafb;
+}
+
+.fm-td {
+  padding: 5px 8px;
+  color: #374151;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: top;
+  line-height: 1.5;
+}
+
+.fm-td--name {
+  font-weight: 500;
+  color: #1a202c;
+  white-space: nowrap;
+  min-width: 130px;
+}
+
+.fm-notes {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fm-note-item {
+  font-size: 13px;
+  color: #4a5568;
+  padding-left: 14px;
+  position: relative;
+  line-height: 1.55;
+}
+
+.fm-note-item::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: #4C61CC;
+  font-weight: 700;
+}

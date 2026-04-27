@@ -1,0 +1,798 @@
+/* CustomDropdown.jsx */
+
+/* 드롭다운 컴포넌트 스타일 */
+.user-container .dropdown {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  font-family: Arial, sans-serif;
+}
+
+.user-container .dropdown .dropdown-header,
+.user-container .container-left .dropdown .dropdown-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+  line-height: 100%;
+  padding: 0 12px;
+  border: 1px solid #e1e5e9;
+  background: #ffffff;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  outline: none;
+  font-size: 12px;
+  color: #2c3e50;
+  box-sizing: border-box;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.user-container .dropdown .dropdown-header:hover,
+.user-container .container-left .dropdown .dropdown-header:hover {
+  border-color: #94a3b8;
+  background: #f8fafc;
+}
+
+.user-container .dropdown .dropdown-header:focus,
+.user-container .container-left .dropdown .dropdown-header:focus {
+  border-color: #3b82f6;
+  background: #f8fafc;
+}
+
+.user-container .dropdown .dropdown-arrow {
+  border: solid #9ca3af;
+  border-width: 0 1.5px 1.5px 0;
+  display: inline-block;
+  padding: 3px;
+  transform: rotate(45deg);
+  margin: 0px 0px 3px 8px;
+  transition: transform 0.2s ease;
+}
+
+.user-container .dropdown .dropdown-arrow.open {
+  transform: rotate(-135deg);
+  margin: 3px 0px 0px 8px;
+}
+
+.user-container .dropdown .dropdown-options {
+  max-height: 348px;
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  width: 100%;
+  background-color: white;
+  border: 1px solid var(--sidebar-border, #e5e7eb);
+  border-radius: 8px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  z-index: 100;
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+.user-container .dropdown .dropdown-options::-webkit-scrollbar {
+  width: 6px;
+}
+
+.user-container .dropdown .dropdown-options::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.user-container .dropdown .dropdown-options::-webkit-scrollbar-thumb {
+  background-color: #d9d9d9;
+  border-radius: 10px;
+}
+
+.user-container .dropdown .dropdown-options::-webkit-scrollbar-thumb:hover {
+  background-color: #b0b0b0;
+}
+
+.user-container .dropdown .dropdownCheckBox {
+  margin: 0 10px;
+}
+
+.user-container .dropdown .ellipsis {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 90%;
+  text-align: left;
+}
+
+.user-container .dropdown .dropdown-search {
+  width: calc(100% - 32px);
+  margin: 8px 16px;
+  padding: 8px 12px;
+  border: 1px solid var(--sidebar-border, #e5e7eb);
+  border-radius: 6px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.user-container .dropdown .dropdown-search:focus {
+  border-color: var(--sidebar-primary, #3b82f6);
+}
+
+.user-container .dropdown .dropdown-option {
+  padding: 12px 16px;
+  cursor: pointer;
+  text-align: left;
+  color: var(--sidebar-foreground, #374151);
+  font-size: 12px;
+  background: transparent;
+  transition: background 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+.user-container .dropdown .dropdown-option:hover {
+  background: var(--sidebar-accent, #f8fafc);
+}
+
+.user-container .dropdown .dropdown-option.selected {
+  background: var(--sidebar-accent, #eff6ff);
+  color: var(--sidebar-primary, #3b82f6);
+  font-weight: 500;
+}
+
+.user-container .dropdown .dropdown-option-set {
+  padding: 16px;
+  text-align: start;
+  cursor: pointer;
+  color: var(--sidebar-foreground, #374151);
+  font-size: 14px;
+  margin: 4px 8px;
+  border-radius: 6px;
+  background: transparent;
+  transition: background 0.2s ease, color 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.user-container .dropdown .dropdown-option-set:hover {
+  background: var(--sidebar-accent, #f8fafc);
+  color: var(--sidebar-primary, #3b82f6);
+}
+
+.user-container .dropdown.big-dropdown .dropdown-header {
+  border-radius: 8px;
+}
+
+.user-container .dropdown.big-dropdown .dropdown-search {
+  font-size: 16px;
+  height: auto;
+  line-height: 1.5;
+}
+
+/* CustomDropdown.jsx 왜 공유 되징.. */
+
+/* UserManagement.jsx */
+.user-container {
+}
+
+.container-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 40px;
+  height: 100%;
+}
+
+.user-container .container-left {
+  background-color: #ffff;
+  border: 1px solid #efefef;
+  border-radius: 10px;
+  height: 100%;
+  overflow: auto;
+  padding: 57px 70px;
+}
+
+.user-container .container-left::-webkit-scrollbar {
+  width: 6px;
+}
+
+.user-container .container-left::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.user-container .container-left::-webkit-scrollbar-thumb {
+  background-color: #d9d9d9;
+  border-radius: 10px;
+}
+
+.user-container .container-left::-webkit-scrollbar-thumb:hover {
+  background-color: #b0b0b0;
+}
+
+.user-container .container-left .user-form {
+  margin-bottom: 50px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 20px 4%;
+}
+
+.user-container .container-left .user-form .btn-box {
+  width: 100%;
+  text-align: center;
+}
+
+.user-container .container-left .user-form button {
+  width: 240px;
+  height: 50px;
+  font-size: 16px;
+  font-weight: 500;
+  border-radius: 5px;
+  background: #4880ff;
+  color: white;
+  border: none;
+}
+
+.user-container .container-left .user-form button:hover {
+  background-color: #3672d9;
+}
+
+.user-container .container-left .form-group {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  width: 48%;
+}
+
+.user-container .container-left .form-group input[type="text"],
+.user-container .container-left .form-group input[type="password"],
+.user-container .container-left .form-group select {
+  width: 380px;
+  height: 50px;
+  font-size: 16px;
+  font-weight: 300;
+  color: #202224;
+  border-radius: 10px;
+  border: 1px solid #d9d9d9;
+  padding: 15px 20px;
+}
+
+.user-container .container-left .form-group input[type="text"]:focus,
+.user-container .container-left .form-group input[type="password"]:focus,
+.user-container .container-left .form-group select:focus {
+  border: 1px solid #4880ff;
+  outline: none;
+}
+
+.user-container .container-left .form-group input[type="text"].editing,
+.user-container .container-left .form-group input[type="password"].editing,
+.user-container .container-left .form-group select.editing {
+  border: 1px solid #979797;
+  background: rgba(208, 234, 255, 1);
+}
+
+/* 등록 폼의 드롭다운 헤더는 원래 크기 유지 */
+.user-container .container-left .form-group .dropdown .dropdown-header {
+  font-size: 16px;
+}
+
+/* 등록 폼의 드롭다운 옵션도 원래 크기 유지 */
+.user-container .container-left .form-group .dropdown .dropdown-option {
+  font-size: 14px;
+}
+
+.user-container .container-left .form-group .dropdown .dropdown-option-set {
+  font-size: 16px;
+}
+
+.user-container .container-left > h2.table-title {
+  color: #343434;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 50px;
+  float: left;
+  margin-bottom: 50px;
+}
+
+.user-management-delete-btn,
+.user-container .container-left button.table-delete-btn,
+.user-container button.table-delete-btn {
+  height: 40px;
+  background: #d1d5db;
+  color: #374151;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 16px;
+  transition: background-color 0.2s ease;
+  white-space: nowrap;
+  margin: 6px 2px 20px 2px;
+  float: right;
+}
+
+.user-management-delete-btn:hover,
+.user-container .container-left button.table-delete-btn:hover,
+.user-container button.table-delete-btn:hover {
+  background: #9ca3af;
+}
+
+.user-management-delete-btn:active,
+.user-container .container-left button.table-delete-btn:active,
+.user-container button.table-delete-btn:active {
+  background: #6b7280;
+}
+
+.user-management-delete-btn:disabled,
+.user-container .container-left button.table-delete-btn:disabled,
+.user-container button.table-delete-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: #d1d5db;
+}
+
+.user-management-delete-btn:disabled:hover,
+.user-container .container-left button.table-delete-btn:disabled:hover,
+.user-container button.table-delete-btn:disabled:hover {
+  background: #d1d5db;
+}
+
+.user-management-delete-btn svg,
+.user-container .container-left button.table-delete-btn svg,
+.user-container button.table-delete-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* 사용자 관리 테이블 스타일 - branchList와 동일하게 수정 */
+.user-management-table,
+.user-container .container-left .user-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.user-management-table th,
+.user-management-table td,
+.user-container .container-left .user-table th,
+.user-container .container-left .user-table td {
+  border-bottom: 1px solid #e0e0e0;
+  text-align: center;
+  height: 40px;
+}
+
+.user-management-table th,
+.user-container .container-left .user-table th {
+  background: #3b82f6;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.user-management-table td,
+.user-container .container-left .user-table td {
+  font-size: 12px;
+  color: #646464;
+  letter-spacing: -0.48px;
+  font-weight: 500;
+  word-break: break-word;
+}
+
+.user-management-table td:first-of-type,
+.user-container .container-left .user-table td:first-of-type {
+  font-weight: 700;
+}
+
+.user-management-table tr.selected,
+.user-container .container-left .user-table tr.selected {
+  background: #d0eaff;
+}
+
+.user-management-table tbody tr.totalRow,
+.user-container .container-left .user-table tbody tr.totalRow {
+  background-color: #d0eaff;
+}
+
+.user-management-table tbody tr.totalRow td,
+.user-container .container-left .user-table tbody tr.totalRow td {
+  font-weight: bold;
+}
+
+.user-container .container-left .user-table td input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+}
+
+.user-container .container-left .user-table td select {
+  padding: 4px;
+  font-size: 14px;
+  border-radius: 2px;
+  height: 32px;
+  box-sizing: border-box;
+}
+
+.user-container .container-left .user-table td input[type="checkbox"] {
+  padding: 0;
+}
+
+.user-container .container-left .user-table td input[type="text"],
+.user-container .container-left .user-table td input[type="password"] {
+  border: 1px solid #e1e5e9;
+  background: #ffffff;
+  height: 80%;
+  width: 70%;
+  color: #2c3e50;
+  font-size: 12px;
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 0 12px;
+  text-align: center;
+  outline: none;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+.user-container .container-left .user-table td input[type="text"]:focus,
+.user-container .container-left .user-table td input[type="password"]:focus {
+  border-color: #3b82f6;
+  background: #f8fafc;
+}
+
+.user-container .container-left .user-table td input[type="text"]:hover,
+.user-container .container-left .user-table td input[type="password"]:hover {
+  border-color: #94a3b8;
+  background: #f8fafc;
+}
+
+.user-container .container-left .user-table td input[type="text"]::placeholder,
+.user-container .container-left .user-table td input[type="password"]::placeholder {
+  color: #94a3b8;
+}
+
+.user-container .container-left .user-table td input[type="text"]:disabled,
+.user-container .container-left .user-table td input[type="password"]:disabled {
+  border: 1px solid transparent;
+  background: transparent;
+  color: #6b7280;
+}
+
+.user-management-save-btn,
+.user-container .container-left .user-table td button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  background: #fff;
+  color: #4880ff;
+  border: 1px solid #4880ff;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 60px;
+  justify-content: center;
+}
+
+.user-management-save-btn:hover,
+.user-container .container-left .user-table td button:hover {
+  background: #4880ff;
+  color: white;
+  transform: translateY(-1px);
+}
+
+.user-management-save-btn:active,
+.user-container .container-left .user-table td button:active {
+  transform: translateY(0);
+}
+
+.user-container .container-left .user-table th:nth-of-type(1),
+.user-container .container-left .user-table td:nth-of-type(1) {
+  text-align: center;
+}
+
+.user-container .container-left .no-options {
+  width: 90%;
+  border-radius: 5px;
+  font-size: 16px;
+  height: 56px;
+  line-height: 56px;
+  margin: 4px 7px;
+  text-align: start;
+}
+
+/* 페이지네이션 */
+.user-container .pagination-modern {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 20px 0;
+  gap: 8px;
+  padding: 16px;
+  background: white
+}
+
+.user-container .pagination-btn {
+  height: 36px;
+  min-width: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  background: white;
+  border: 1px solid #dee2e6;
+  color: #495057;
+  cursor: pointer;
+}
+
+.user-container .pagination-btn-icon {
+  width: 36px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.user-container .pagination-btn-number {
+  min-width: 36px;
+  padding: 0 8px;
+  font-size: 14px;
+}
+
+.user-container .pagination-btn-active {
+  background: #3b82f6;
+  border: 1px solid #3b82f6;
+  color: white;
+  font-weight: 600;
+}
+
+.user-container .pagination-btn:not(.pagination-btn-active):hover:not(:disabled) {
+  background: #f8f9fa;
+  border-color: #adb5bd;
+}
+
+.user-container .pagination-btn:not(.pagination-btn-active):active:not(:disabled) {
+  background: #e9ecef;
+}
+
+.user-container .pagination-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: #f8f9fa;
+  border-color: #e9ecef;
+  color: #6c757d;
+}
+
+.user-container .pagination-btn:disabled:hover {
+  background: #f8f9fa;
+  border-color: #e9ecef;
+}
+
+
+@media (max-width: 768px) {
+  .user-container .pagination-modern {
+    padding: 12px;
+    gap: 4px;
+  }
+
+  .user-container .pagination-btn {
+    height: 32px;
+    min-width: 32px;
+    font-size: 13px;
+  }
+
+  .user-container .pagination-btn-icon {
+    width: 32px;
+    font-size: 14px;
+  }
+
+  .user-container .pagination-btn-number {
+    min-width: 32px;
+    font-size: 13px;
+  }
+}
+
+.user-container .container-right {
+  flex: 0 0 350px;
+  max-width: 350px;
+}
+
+.user-container .container-right > div {
+  width: 100%;
+  font-size: 13px;
+  padding: 8%;
+  background-color: #fff;
+  border: 1px solid #efefef;
+}
+
+.user-container .container-right > div ul {
+  width: 100%;
+  display: flex;
+  gap: 8px;
+  flex-direction: column;
+  margin-top: 10px;
+}
+
+.user-container .container-right > div ul li {
+  width: 100%;
+}
+
+.user-container .container-right > div ul li span {
+  display: block;
+  width: 100%;
+  margin-bottom: 2px;
+}
+
+.user-container .container-right > div p {
+  margin-top: 12px;
+  color: #ea0234;
+  font-size: 12px;
+}
+
+.user-container .container-right > div p span {
+  display: block;
+  width: 100%;
+}
+
+/* 정렬 가능한 헤더 스타일 */
+.user-management-sortable-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.2s;
+}
+
+.user-management-sortable-header:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.user-management-sort-arrows {
+  display: flex;
+  flex-direction: column;
+  font-size: 8px;
+  line-height: 1;
+  gap: 1px;
+}
+
+.user-management-sort-arrow {
+  color: rgba(255, 255, 255, 0.5);
+  transition: color 0.2s;
+}
+
+.user-management-sort-arrow.active {
+  color: #ffffff;
+  font-weight: bold;
+}
+
+/* 에러 메시지 스타일 */
+.user-management-error-message {
+  padding: 20px;
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+  border-radius: 8px;
+  margin: 20px 0;
+  text-align: center;
+}
+
+/* 로딩 스타일 */
+.user-management-loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  text-align: center;
+}
+
+.user-management-loading-spinner {
+  width: 24px;
+  height: 24px;
+  border: 3px solid #f3f3f3;
+  border-top: 3px solid #003181;
+  border-radius: 50%;
+  animation: user-management-spin 1s linear infinite;
+  margin-right: 10px;
+}
+
+@keyframes user-management-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* DeleteBox 스타일 - AlertModal 참고 */
+.delete-box-overlay {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(0, 0, 0, 0.4);
+  z-index: 1000;
+}
+
+.delete-box {
+  min-width: 378px;
+  padding: 25px 50px;
+  border-radius: 10px;
+  background-color: white;
+  border: 1px solid #efefef;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.delete-box-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: #ff4444;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.delete-box-icon span {
+  color: white;
+  font-size: 32px;
+  font-weight: bold;
+}
+
+.delete-box p {
+  color: #202224;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 500;
+  margin: 25px 0 20px 0;
+  white-space: pre-line;
+  line-height: 22px;
+}
+
+.delete-box-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.delete-box-buttons button {
+  border: none;
+  outline: none;
+  font-size: 14px;
+  width: 80px !important;
+  height: 30px !important;
+  line-height: 30px !important;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.delete-box-buttons button:hover {
+  opacity: 0.8;
+}
+
+.delete-box-buttons .confirm-button {
+  background-color: #4880ff;
+  color: #f1f1f1;
+}
+
+.delete-box-buttons .cancel-button {
+  background-color: #f1f1f1;
+  color: #979797;
+}

@@ -1,0 +1,110 @@
+/* AdExcelUpload 스타일 */
+.advertising-expenses .adexcel-container {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.advertising-expenses .adexcel-input-hidden {
+  display: none;
+}
+
+.advertising-expenses .adexcel-drag-drop {
+  border: 2px dashed #ddd;
+  border-radius: 8px;
+  padding: 20px;
+  text-align: center;
+  background-color: #fafafa;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.advertising-expenses .adexcel-drag-drop:hover {
+  border-color: #4880ff;
+  background-color: #f0f6ff;
+}
+
+.advertising-expenses .adexcel-drag-drop.adexcel-drag-over {
+  border-color: #4880ff;
+  background-color: #e6f3ff;
+  transform: scale(1.02);
+}
+
+.advertising-expenses .adexcel-text {
+  margin: 0;
+  color: #666;
+  font-size: 14px;
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.advertising-expenses .adexcel-title {
+  color: #4880ff;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.advertising-expenses .success-message {
+  color: green;
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 4px;
+  background-color: #f0fff4;
+  border: 1px solid #86efac;
+  white-space: pre-line;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.advertising-expenses .success-message::-webkit-scrollbar {
+  width: 6px;
+}
+
+.advertising-expenses .success-message::-webkit-scrollbar-track {
+  background: #e0e0e0;
+  border-radius: 3px;
+}
+
+.advertising-expenses .success-message::-webkit-scrollbar-thumb {
+  background: #86efac;
+  border-radius: 3px;
+}
+
+.advertising-expenses .success-message::-webkit-scrollbar-thumb:hover {
+  background: #4ade80;
+}
+
+.advertising-expenses .error-message {
+  color: red;
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 4px;
+  background-color: #fef2f2;
+  border: 1px solid #fca5a5;
+  white-space: pre-line;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.advertising-expenses .error-message::-webkit-scrollbar {
+  width: 6px;
+}
+
+.advertising-expenses .error-message::-webkit-scrollbar-track {
+  background: #e0e0e0;
+  border-radius: 3px;
+}
+
+.advertising-expenses .error-message::-webkit-scrollbar-thumb {
+  background: #fca5a5;
+  border-radius: 3px;
+}
+
+.advertising-expenses .error-message::-webkit-scrollbar-thumb:hover {
+  background: #f87171;
+}

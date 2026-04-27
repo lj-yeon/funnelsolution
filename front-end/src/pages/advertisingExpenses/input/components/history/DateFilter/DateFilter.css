@@ -1,0 +1,167 @@
+/* 날짜 필터 스타일 - DB리스트와 동일하게 */
+.advertising-expenses .date-filter-container {
+  position: relative;
+  height: 45px;
+}
+
+.advertising-expenses .date-filter-box {
+  height: 100%;
+  border: 1px solid var(--sidebar-border, #e5e7eb);
+  display: flex;
+  flex-direction: row;
+  border-radius: 8px;
+  padding: 0 20px;
+  background: var(--sidebar-input, #ffffff);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.advertising-expenses .date-filter-box:hover {
+  border-color: var(--sidebar-ring, #3b82f6);
+}
+
+.advertising-expenses .date-filter-box:focus-within {
+  border-color: var(--sidebar-ring, #3b82f6);
+  box-shadow: 0 0 0 3px rgb(59 130 246 / 0.1);
+}
+
+.advertising-expenses .date-filter {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+}
+
+.advertising-expenses .custom-select {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.advertising-expenses .date-display {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.advertising-expenses .date-text {
+  font-size: 14px;
+  color: var(--sidebar-foreground, #374151);
+  white-space: nowrap;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.2s ease;
+  margin: 0 10px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+}
+
+.advertising-expenses .date-text:hover {
+  color: var(--sidebar-primary, #3b82f6);
+}
+
+.advertising-expenses .date-text > div {
+  margin: 0 16px;
+  z-index: 2;
+  position: relative;
+}
+
+.advertising-expenses .divider.large {
+  width: 1px;
+  height: 32px;
+  background: var(--sidebar-border, #e5e7eb);
+  margin: 0;
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+}
+
+.advertising-expenses .calendar-icon {
+  margin-right: 4px;
+  font-size: 16px;
+}
+
+.advertising-expenses .lineSeper {
+  font-size: 18px;
+  color: var(--sidebar-muted-foreground, #6b7280);
+  margin: 0;
+  position: absolute;
+  left: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 20px;
+  display: flex;
+  align-items: center;
+  z-index: 1;
+}
+
+.advertising-expenses .arrow-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.advertising-expenses .arrow-icon {
+  color: var(--sidebar-muted-foreground, #6b7280);
+  margin: 0;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 12px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.advertising-expenses .arrow-icon:hover {
+  color: var(--sidebar-primary, #3b82f6);
+  background: var(--sidebar-accent, #f8fafc);
+}
+
+.advertising-expenses .dateRangePicker-box {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+}
+
+.advertising-expenses .custom-options {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  z-index: 1000;
+  min-width: 150px;
+}
+
+.advertising-expenses .option-item {
+  padding: 10px 12px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #333;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.advertising-expenses .option-item:hover {
+  background-color: #f5f5f5;
+}
+
+.advertising-expenses .option-item:last-child {
+  border-bottom: none;
+}
+
+.advertising-expenses .option-item.selected {
+  background-color: #e6f3ff;
+  color: #4880ff;
+}

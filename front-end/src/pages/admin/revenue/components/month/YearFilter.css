@@ -1,0 +1,18 @@
+.revenue-container .year-filter {
+    position: relative;
+    width: 131px;
+    height: 50px;
+    border-radius: 10px;
+    border: 1px solid #d9d9d9;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    padding: 0 15px;
+    margin-right: 8px;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+  }
+  
+  .revenue-container .year-filter:hover {
+    border-color: #4880ff;
+  }

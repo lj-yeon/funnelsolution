@@ -1,0 +1,442 @@
+.branch-list .period-box {
+  width: 100%;
+  text-align: right;
+  margin-bottom: 10px;
+}
+
+.branch-list .period-box select {
+  font-size: 15px;
+  cursor: pointer;
+  padding: 5px;
+}
+
+/* 병원 필터 스타일 */
+.branch-list .hospital-filter {
+  position: relative;
+  width: 200px;
+  height: 50px;
+  border-radius: 10px;
+  border: 1px solid #d9d9d9;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  padding: 0 15px;
+  margin-bottom: 13px;
+}
+
+.branch-list .hospital-filter .dropdown-icon {
+  color: #707070;
+  font-size: 20px;
+}
+
+.branch-list .hospital-filter .custom-select {
+  width: 121px;
+  height: 100%;
+  border: none;
+  background: none;
+  font-size: 16px;
+  color: #333;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  cursor: pointer;
+}
+
+.branch-list .hospital-filter .custom-select span {
+  width: 75px;
+}
+
+.branch-list .hospital-filter .custom-options {
+  position: absolute;
+  top: 55px;
+  left: 0;
+  width: 100%;
+  background: white;
+  border: 1px solid #d9d9d9;
+  border-radius: 10px;
+  z-index: 10;
+  overflow-y: auto;
+  max-height: 200px;
+  overflow-y: scroll;
+}
+
+.branch-list .hospital-filter .custom-options::-webkit-scrollbar {
+  width: 6px;
+}
+
+.branch-list .hospital-filter .custom-options::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.branch-list .hospital-filter .custom-options::-webkit-scrollbar-thumb {
+  background-color: #d9d9d9;
+  border-radius: 10px;
+}
+
+.branch-list .hospital-filter .custom-options::-webkit-scrollbar-thumb:hover {
+  background-color: #b0b0b0;
+}
+
+.branch-list .hospital-filter .option-item {
+  font-size: 16px;
+  color: #333;
+  cursor: pointer;
+  background: #fff;
+}
+
+.branch-list .hospital-filter .option-item:hover,
+.branch-list .hospital-filter .option-item.selected {
+  background-color: #f0f0f0;
+}
+
+/* 체크박스 스타일 */
+.branch-list .hospital-filter .checkbox-label {
+  padding: 15px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 500;
+  color: #202224;
+  position: relative;
+  width: 100%;
+}
+
+.branch-list .hospital-filter .checkbox-label input[type="checkbox"] {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.branch-list .hospital-filter .checkmark {
+  height: 18px;
+  width: 18px;
+  background-color: #fff;
+  border: 2px solid #ddd;
+  border-radius: 3px;
+  margin-right: 10px;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.branch-list .hospital-filter .checkbox-label:hover input ~ .checkmark {
+  border-color: #4880ff;
+}
+
+.branch-list .hospital-filter .checkbox-label input:checked ~ .checkmark {
+  background-color: #4880ff;
+  border-color: #4880ff;
+}
+
+.branch-list .hospital-filter .checkbox-label input:checked ~ .checkmark:after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 0px;
+  width: 4px;
+  height: 8px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.branch-list .hospital-filter .select-all-option {
+  border-bottom: 1px solid #eee;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+}
+
+.branch-list .hospital-filter .select-all-option .checkbox-label {
+  font-weight: 600;
+  color: #4880ff;
+}
+
+.branch-list .hospital-custom-select {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: none;
+  font-size: 16px;
+  color: #333;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.branch-list .button-group {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.branch-list .button-group .tab-button {
+  width: 100%;
+  height: 60px;
+  flex-shrink: 0;
+  cursor: pointer;
+  border: 1px solid #003181;
+  font-size: 16px;
+  font-weight: 500;
+  background: white;
+  color: #003181;
+}
+
+.branch-list .button-group .tab-button.active {
+  background: #003181;
+  color: white;
+}
+
+/* 이미지 저장 섹션 */
+.branch-list .image-save-section {
+  margin-top: 20px;
+}
+
+.branch-list .image-save-button {
+  width: 100%;
+  height: 50px;
+  background: #28a745;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color 0.2s ease;
+}
+
+.branch-list .image-save-button:hover {
+  background: #218838;
+}
+
+.branch-list .image-save-button:active {
+  background: #1e7e34;
+  transform: translateY(1px);
+}
+
+/* 컨테이너 레이아웃 */
+.branch-list .content {
+  flex-grow: 1;
+  margin: 47px 27px;
+  border: 1px #efefef;
+}
+
+.branch-list .container-flex {
+  display: flex;
+  flex-direction: row;
+  gap: 27px;
+  height: 100%;
+}
+
+.branch-list .container-left {
+  width: calc(100% - 400px);
+}
+.branch-list .container-right {
+  width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.branch-list .container-right-top {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.branch-list .container-right-bottom {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+}
+
+/* 탭 버튼 스타일 */
+.branch-list .tab-buttons {
+  display: flex;
+  gap: 8px;
+  background: #f1f5f9;
+  padding: 4px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+}
+
+.branch-list .tab-buttons button {
+  flex: 1;
+  height: 44px;
+  border: none;
+  background: transparent;
+  color: #64748b;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.branch-list .tab-buttons button:hover {
+  background: rgba(255, 255, 255, 0.7);
+  color: #475569;
+  transform: translateY(-1px);
+}
+
+.branch-list .tab-buttons button.active {
+  background: #3b82f6;
+  color: white;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+  transform: translateY(-1px);
+}
+
+.branch-list .tab-buttons button.active:hover {
+  background: #2563eb;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+}
+
+/* 버튼 그룹 스타일 */
+.branch-list .button-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.branch-list .action-button {
+  width: 100%;
+  height: 52px;
+  background: #10b981;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.branch-list .action-button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transition: left 0.5s ease;
+}
+
+.branch-list .action-button:hover {
+  background: #059669;
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+  transform: translateY(-2px);
+}
+
+.branch-list .action-button:hover::before {
+  left: 100%;
+}
+
+.branch-list .action-button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+}
+
+.branch-list .icon-download {
+  width: 16px;
+  height: 16px;
+}
+
+/* DB 탭 스타일 */
+.branch-list .db-tab {
+  background: white;
+}
+
+/* TM 탭 스타일 */
+.branch-list .tm-tab {
+  background: white;
+}
+
+/* 필터 컨테이너 스타일 */
+.branch-list .filters-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  gap: 20px;
+}
+
+/* Period Box 컨테이너 스타일 */
+.branch-list .period-box {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 20px;
+}
+
+.branch-list .container {
+  width: 100%;
+}
+
+.branch-list .container,
+.branch-list .container-left {
+  padding: 57px 70px;
+  border-radius: 10px;
+  background-color: #fff;
+  border: 1px solid #efefef;
+  height: 100%;
+  overflow: auto;
+}
+
+.branch-list .container-left::-webkit-scrollbar,
+.branch-list .container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.branch-list .container-left::-webkit-scrollbar-track,
+.branch-list .container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.branch-list .container-left::-webkit-scrollbar-thumb,
+.branch-list .container::-webkit-scrollbar-thumb {
+  background-color: #d9d9d9;
+  border-radius: 10px;
+}
+
+.branch-list .container-left::-webkit-scrollbar-thumb:hover,
+.branch-list .container::-webkit-scrollbar-thumb:hover {
+  background-color: #b0b0b0;
+}
+
+/* 로딩 상태 스타일 */
+.branch-list .dashboard-loading,
+.branch-list .table-loading {
+  position: relative;
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.branch-list .dashboard-loading {
+  min-height: 250px;
+}
+
+.branch-list .table-loading {
+  min-height: 400px;
+}

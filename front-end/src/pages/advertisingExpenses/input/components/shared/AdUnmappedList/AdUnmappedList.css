@@ -1,0 +1,118 @@
+.advertising-expenses .unmapped-container {
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  padding: 22px 16px;
+  margin-top: 16px;
+}
+
+.advertising-expenses .unmapped-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #4880ff;
+  margin: 0;
+}
+
+.advertising-expenses .unmapped-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+  table-layout: fixed;
+}
+
+.advertising-expenses .unmapped-table th:nth-child(1),
+.advertising-expenses .unmapped-table td:nth-child(1) { width: 50%; }
+
+.advertising-expenses .unmapped-table th:nth-child(2),
+.advertising-expenses .unmapped-table td:nth-child(2) { width: 23%; }
+
+.advertising-expenses .unmapped-table th:nth-child(3),
+.advertising-expenses .unmapped-table td:nth-child(3) { width: 27%; }
+
+.advertising-expenses .unmapped-table th {
+  background: #f8f9fa;
+  padding: 6px 8px;
+  text-align: left;
+  font-weight: 600;
+  color: #444;
+  border-bottom: 1px solid #eee;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.advertising-expenses .unmapped-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid #f3f3f3;
+  color: #333;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 0;
+}
+
+.advertising-expenses .unmapped-table tr:last-child td {
+  border-bottom: none;
+}
+
+.advertising-expenses .unmapped-empty {
+  text-align: center;
+  color: #aaa;
+  font-size: 11px;
+  padding: 14px 0;
+}
+
+.advertising-expenses .unmapped-count {
+  font-size: 11px;
+  color: #888;
+  margin: 0;
+}
+
+/* 검색 */
+.advertising-expenses .unmapped-search {
+  width: 100%;
+  padding: 5px 8px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 11px;
+  margin-bottom: 8px;
+  box-sizing: border-box;
+  outline: none;
+}
+.advertising-expenses .unmapped-search:focus {
+  border-color: #4880ff;
+}
+
+/* 헤더 행 (타이틀 + 총건수) */
+.advertising-expenses .unmapped-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+/* 페이지네이션 */
+.advertising-expenses .unmapped-pagination {
+  display: flex;
+  justify-content: center;
+  gap: 3px;
+  margin-top: 8px;
+}
+.advertising-expenses .unmapped-pagination button {
+  padding: 3px 7px;
+  border: 1px solid #ddd;
+  background: #fff;
+  border-radius: 4px;
+  font-size: 11px;
+  cursor: pointer;
+  color: #555;
+}
+.advertising-expenses .unmapped-pagination button.active {
+  background: #4880ff;
+  color: #fff;
+  border-color: #4880ff;
+}
+.advertising-expenses .unmapped-pagination button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}

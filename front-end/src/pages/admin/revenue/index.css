@@ -1,0 +1,549 @@
+/* admin/revenue 전체 스타일 - revenue-container 네임스페이스 적용 */
+
+.revenue-container .container-left {
+  background-color: #ffff;
+  border: 1px solid #efefef;
+  border-radius: 10px;
+  height: 100%;
+  overflow: auto;
+  padding: 57px 70px;
+  width: calc(100% - 400px);
+}
+
+.revenue-container .container-left::-webkit-scrollbar {
+  width: 6px;
+}
+
+.revenue-container .container-left::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.revenue-container .container-left::-webkit-scrollbar-thumb {
+  background-color: #d9d9d9;
+  border-radius: 10px;
+}
+
+.revenue-container .container-left::-webkit-scrollbar-thumb:hover {
+  background-color: #b0b0b0;
+}
+
+.revenue-container .container-right {
+  width: 400px;
+  gap:20px;
+}
+
+
+/* 매출 관리 테이블 스타일 */
+.revenue-container .revenue-table,
+.revenue-container table.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.revenue-container .revenue-table th,
+.revenue-container .revenue-table td,
+.revenue-container table.data-table th,
+.revenue-container table.data-table td {
+  border-bottom: 1px solid #e0e0e0;
+  text-align: center;
+  height: 40px;
+}
+
+.revenue-container .revenue-table th:first-child,
+.revenue-container .revenue-table td:first-child,
+.revenue-container table.data-table th:first-child,
+.revenue-container table.data-table td:first-child {
+  text-align: center;
+}
+
+.revenue-container .revenue-table td,
+.revenue-container table.data-table td {
+  font-size: 12px;
+  color: #646464;
+  letter-spacing: -0.48px;
+  height: 40px;
+  font-weight: 500;
+  word-break: break-word;
+}
+
+.revenue-container .revenue-table th,
+.revenue-container table.data-table th {
+  background: #3b82f6;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  height: 40px;
+}
+
+.revenue-container .revenue-table td:first-of-type,
+.revenue-container table.data-table td:first-of-type {
+  font-weight: 700;
+}
+
+.revenue-container .revenue-table tbody tr.totalRow,
+.revenue-container table.data-table tbody tr.totalRow {
+  background-color: #d0eaff;
+}
+
+.revenue-container .revenue-table tbody tr.totalRow td,
+.revenue-container table.data-table tbody tr.totalRow td {
+  font-weight: bold;
+}
+
+
+.revenue-container .hospital-filter-temp {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.revenue-container .filter-flex-row {
+  display: flex;
+  flex-direction: row;
+}
+
+.revenue-container .hospital-filter {
+  position: relative;
+  width: 300px;
+  height: 44px;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  margin: 0 10px 0 0;
+  cursor: pointer;
+}
+
+.revenue-container .hospital-custom-select {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: none;
+  font-size: 14px;
+  color: #374151;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 500;
+}
+
+.revenue-container .cohort-filter {
+  position: relative;
+  width: 450px;
+  border: 1px solid #e5e7eb;
+  background: #fff;
+  border-radius: 8px;
+  padding: 0 16px;
+  height: 44px;
+  color: #374151;
+  cursor: pointer;
+}
+
+.revenue-container .cohort-custom-select {
+  height: 100%;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.revenue-container .cohort-custom-select > div:nth-of-type(1) {
+  width: 150px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+}
+
+.revenue-container .cohort-custom-select > div:nth-of-type(1) span {
+  width: 100px;
+}
+
+.revenue-container .cohort-custom-select > div:nth-of-type(1) svg {
+  margin: 0 10px;
+}
+
+.revenue-container .cohort-custom-select > div:nth-of-type(2) {
+  width: 100%;
+  text-align: center;
+}
+
+.revenue-container .cohort-filter .custom-options {
+  width: 150px;
+  z-index: 1000;
+}
+
+.revenue-container .custom-select {
+  cursor: pointer;
+  width: 121px;
+  height: 100%;
+  border: none;
+  background: none;
+  font-size: 16px;
+  color: #333;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+}
+
+.revenue-container .custom-select span {
+  width: 55px;
+}
+
+.revenue-container .dropdown-icon {
+  color: #707070;
+  font-size: 20px;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.revenue-container .dropdown-icon.open {
+  transform: rotate(180deg);
+}
+
+.revenue-container .hospital-filter:hover .dropdown-icon,
+.revenue-container .cohort-filter:hover .dropdown-icon,
+.revenue-container .year-filter:hover .dropdown-icon,
+.revenue-container .month-filter:hover .dropdown-icon {
+  color: #4880ff;
+}
+
+.revenue-container .custom-options {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  width: 100%;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  z-index: 10;
+  overflow-y: auto;
+  max-height: 240px;
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+.revenue-container .custom-options::-webkit-scrollbar {
+  width: 6px;
+}
+
+.revenue-container .custom-options::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.revenue-container .custom-options::-webkit-scrollbar-thumb {
+  background-color: #d9d9d9;
+  border-radius: 10px;
+}
+
+.revenue-container .custom-options::-webkit-scrollbar-thumb:hover {
+  background-color: #b0b0b0;
+}
+
+.revenue-container .option-item {
+  padding: 12px 16px;
+  font-size: 14px;
+  color: #374151;
+  cursor: pointer;
+  background: transparent;
+  transition: background 0.2s ease;
+}
+
+.revenue-container .option-item:hover {
+  background: #f8fafc;
+}
+
+.revenue-container .option-item.selected {
+  background: #eff6ff;
+  color: #3b82f6;
+  font-weight: 500;
+}
+
+/* 병원 필터 검색 입력 스타일 */
+.revenue-container .search-input-wrapper {
+  padding: 0;
+  cursor: default;
+}
+
+.revenue-container .search-input-wrapper:hover {
+  background-color: transparent;
+}
+
+.revenue-container .hospital-search-input {
+  width: 100%;
+  padding: 12px 16px;
+  border: none;
+  border-bottom: 1px solid #eee;
+  outline: none;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.revenue-container .search-btn {
+  text-align: center;
+  width: 100px;
+  height: 50px;
+  color: white;
+  background-color: rgba(72, 128, 255, 1);
+  border: none;
+  border-radius: 3px;
+}
+
+.revenue-container .revenue-save-btn,
+.revenue-container .list-save-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  background-color: #fff;
+  color: #4880ff;
+  border: 1px solid #4880ff;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 50px;
+  justify-content: center;
+  margin: 6px 2px;
+}
+
+.revenue-container .revenue-save-btn:hover,
+.revenue-container .list-save-btn:hover {
+  background-color: #4880ff;
+  color: white;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(72, 128, 255, 0.3);
+}
+
+.revenue-container .revenue-save-btn:active,
+.revenue-container .list-save-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 2px rgba(72, 128, 255, 0.3);
+}
+
+.revenue-container .revenue-delete-btn,
+.revenue-container .rev-list-delete-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px 8px;
+  height: 27px;
+  font-size: 11px;
+  background-color: #fff;
+  border: 1px solid #dc3545;
+  border-radius: 6px;
+  color: #dc3545;
+  margin: 6px 2px;
+  min-width: 50px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.revenue-container .revenue-delete-btn:hover,
+.revenue-container .rev-list-delete-btn:hover {
+  background-color: #dc3545;
+  color: white;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(220, 53, 69, 0.3);
+}
+
+.revenue-container .revenue-delete-btn:active,
+.revenue-container .rev-list-delete-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 2px rgba(220, 53, 69, 0.3);
+}
+
+.revenue-container .rev-edited-mode {
+  color: #000000 !important;
+}
+
+.revenue-container .container-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+
+
+.revenue-container .month-or-cohort {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.revenue-container button.cohort-based-btn,
+.revenue-container button.month-based-btn {
+  color: #003181;
+  background-color: #fff;
+  border: 1px solid #003181;
+  height: 60px;
+}
+
+.revenue-container button.cohort-based-btn.active,
+.revenue-container button.month-based-btn.active {
+  background: #003181;
+  color: #fff;
+  border: 1px solid #003181;
+  height: 60px;
+}
+
+/* 정렬 가능한 헤더 스타일 */
+.revenue-container .revenue-sortable-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.2s;
+}
+
+.revenue-container .revenue-sortable-header:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.revenue-container .revenue-sort-arrows {
+  display: flex;
+  flex-direction: column;
+  font-size: 8px;
+  line-height: 1;
+  gap: 1px;
+}
+
+.revenue-container .revenue-sort-arrow {
+  color: rgba(255, 255, 255, 0.5);
+  transition: color 0.2s;
+}
+
+.revenue-container .revenue-sort-arrow.active {
+  color: #ffffff;
+  font-weight: bold;
+}
+
+/* 에러 메시지 스타일 */
+.revenue-container .revenue-error-message {
+  padding: 20px;
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+  border-radius: 8px;
+  margin: 20px 0;
+  text-align: center;
+}
+
+/* 로딩 스타일 */
+.revenue-container .revenue-loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  text-align: center;
+}
+
+.revenue-container .revenue-loading-spinner {
+  width: 24px;
+  height: 24px;
+  border: 3px solid #f3f3f3;
+  border-top: 3px solid #3b82f6;
+  border-radius: 50%;
+  animation: revenue-spin 1s linear infinite;
+  margin-right: 10px;
+}
+
+@keyframes revenue-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* branchList와 동일한 레이아웃 구조 추가 */
+.revenue-container .container-right-top {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.revenue-container .container-right-bottom {
+  flex: 1;
+  display: flex;
+  align-items: stretch;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* branchList 스타일 복사 - 탭 버튼 스타일 */
+.revenue-container .tab-buttons {
+  display: flex;
+  gap: 8px;
+  background: #f1f5f9;
+  padding: 4px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+}
+
+.revenue-container .tab-buttons button {
+  flex: 1;
+  height: 44px;
+  border: none;
+  background: transparent;
+  color: #64748b;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.revenue-container .tab-buttons button:hover {
+  background: rgba(255, 255, 255, 0.7);
+  color: #475569;
+  transform: translateY(-1px);
+}
+
+.revenue-container .tab-buttons button.active {
+  background: #3b82f6;
+  color: white;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+  transform: translateY(-1px);
+}
+
+.revenue-container .tab-buttons button.active:hover {
+  background: #2563eb;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+}
+
+/* 기수 입력 버튼 - 검색 및 분배의 DB수동기입 버튼과 동일한 스타일 */
+.revenue-container .cohort-add-btn {
+  width: 100%;
+  margin-top: 25px;
+  height: 55px;
+  background: #10b981;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.revenue-container .cohort-add-btn:hover {
+  background: #059669;
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+  transform: translateY(-2px);
+}
+
+.revenue-container .cohort-add-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+}

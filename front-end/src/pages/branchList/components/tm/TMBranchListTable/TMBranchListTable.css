@@ -1,0 +1,107 @@
+.tm-branch-list-table {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 40px;
+}
+
+.tm-branch-list-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tm-branch-list-table table th,
+.tm-branch-list-table table td {
+  text-align: center;
+  height: 40px;
+}
+
+/* 테이블 헤더 */
+.tm-branch-list-table thead {
+  background: #3b82f6;
+}
+
+.tm-branch-list-table thead th {
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* 컬럼 너비 설정 */
+.tm-branch-list-table table th:nth-child(1) {
+  width: calc(100% / 6); /* 병원코드 */
+}
+
+.tm-branch-list-table table th:nth-child(2) {
+  width: calc(100% / 6); /* 병원명 */
+}
+
+.tm-branch-list-table table th:nth-child(3) {
+  width: calc(100% / 6); /* 에약자 */
+}
+
+.tm-branch-list-table table th:nth-child(4) {
+  width: calc(100% / 6); /* 내원자자 */
+}
+
+.tm-branch-list-table table th:nth-child(5) {
+  width: calc(100% / 6); /* 결제자자 */
+}
+
+.tm-branch-list-table table th:nth-child(6) {
+  width: calc(100% / 6); /* 결제금액 */
+}
+
+/* 테이블 바디 */
+.tm-branch-list-table tbody tr td {
+  font-size: 12px;
+  color: #646464;
+  letter-spacing: -0.48px;
+  font-weight: 500;
+  word-break: break-word;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+
+.tm-branch-list-table .no-data {
+  text-align: center;
+  padding: 40px 20px;
+  color: #646464;
+  font-size: 14px;
+  background: #f8f9fa;
+  border: 1px solid #cfcfcf;
+  font-weight: 500;
+}
+
+/* 정렬 헤더 스타일 */
+.tm-branch-list-table .sortable-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.2s;
+}
+
+.tm-branch-list-table .sortable-header:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.tm-branch-list-table .sort-arrows {
+  display: flex;
+  flex-direction: column;
+  font-size: 8px;
+  line-height: 1;
+  gap: 1px;
+}
+
+.tm-branch-list-table .sort-arrow {
+  color: rgba(255, 255, 255, 0.5);
+  transition: color 0.2s;
+}
+
+.tm-branch-list-table .sort-arrow.active {
+  color: #ffffff;
+  font-weight: bold;
+}
+

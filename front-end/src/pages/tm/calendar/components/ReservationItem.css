@@ -1,0 +1,35 @@
+.tm-calendar .calendar-reservation-item {
+  padding: 4%;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 11px;
+  line-height: 1.2;
+  transition: all 0.2s ease;
+}
+
+.tm-calendar .calendar-reservation-item:hover {
+  opacity: 0.8;
+  transform: translateY(-1px);
+}
+
+.tm-calendar .calendar-reservation-item.visit_status {
+  background-color: #d4edda;
+  border: 1px solid #c3e6cb;
+  color: #155724;
+}
+
+.tm-calendar .calendar-reservation-item.not_visit_status {
+  background-color: #f8d7da;
+  border: 1px solid #f5c6cb;
+  color: #721c24;
+}
+
+.tm-calendar .calendar-reservation-time {
+  font-weight: bold;
+  margin-bottom: 3px;
+}
+
+.tm-calendar .calendar-reservation-details {
+  font-size: 10px;
+  word-break: break-all;
+}

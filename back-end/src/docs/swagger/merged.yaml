@@ -1,0 +1,1526 @@
+components: {}
+info:
+  description: 퍼널스 백엔드의 모든 서비스 API를 통합한 Swagger 문서입니다.
+  title: Funnelmance 통합 API 문서
+  version: 1.0.0
+openapi: 3.0.0
+paths:
+  /adexpense/cohort-ads:
+    get:
+      responses:
+        "200":
+          description: 기수별 광고비
+        "500":
+          description: 에러
+      summary: 기수별 광고비 소진
+      tags:
+        - AdExpense
+  /adexpense/cohort-ads/cohort:
+    get:
+      responses:
+        "200":
+          description: 특정 기수 광고비
+        "500":
+          description: 에러
+      summary: 특정 기수 광고비 소진
+      tags:
+        - AdExpense
+  /adexpense/delete:
+    delete:
+      responses:
+        "200":
+          description: 삭제 성공
+        "500":
+          description: 에러
+      summary: 광고비 데이터 삭제
+      tags:
+        - AdExpense
+  /adexpense/getMinMaxDates:
+    get:
+      responses:
+        "200":
+          description: 날짜 정보 반환
+        "500":
+          description: 실패
+      summary: 광고비 입력 가능한 날짜 범위 조회
+      tags:
+        - AdExpense
+  /adexpense/hospital-finances:
+    get:
+      responses:
+        "200":
+          description: 재정 데이터
+        "500":
+          description: 에러
+      summary: 병원 재정 데이터(광고비 기준)
+      tags:
+        - AdExpense
+  /adexpense/list:
+    get:
+      parameters:
+        - in: query
+          name: page
+          schema:
+            type: integer
+        - in: query
+          name: limit
+          schema:
+            type: integer
+        - in: query
+          name: search_title
+          schema:
+            type: string
+        - in: query
+          name: search_hospital_name_id
+          schema:
+            type: string
+      responses:
+        "200":
+          description: 광고비 데이터 반환
+        "500":
+          description: 서버 에러
+      summary: 광고비 입력 리스트 조회
+      tags:
+        - AdExpense
+  /adexpense/list-adexpense:
+    get:
+      parameters:
+        - in: query
+          name: page
+          schema:
+            type: integer
+        - in: query
+          name: limit
+          schema:
+            type: integer
+        - in: query
+          name: search_title
+          schema:
+            type: string
+        - in: query
+          name: search_hospital_name_id
+          schema:
+            type: string
+        - in: query
+          name: start_date
+          schema:
+            type: string
+        - in: query
+          name: end_date
+          schema:
+            type: string
+      responses:
+        "200":
+          description: 광고비 히스토리 반환
+        "500":
+          description: 에러
+      summary: 광고비 히스토리 조회
+      tags:
+        - AdExpense
+  /adexpense/new:
+    post:
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+        required: true
+      responses:
+        "201":
+          description: 생성 완료
+        "500":
+          description: 에러
+      summary: 광고비 데이터 추가
+      tags:
+        - AdExpense
+  /adexpense/update:
+    put:
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+        required: true
+      responses:
+        "200":
+          description: 수정 완료
+        "500":
+          description: 에러
+      summary: 광고비 데이터 수정
+      tags:
+        - AdExpense
+  /adexpense/weekly-spending:
+    get:
+      responses:
+        "200":
+          description: 주간 데이터
+        "500":
+          description: 에러
+      summary: 주간 광고비 소진 현황
+      tags:
+        - AdExpense
+  /admin/black/list:
+    get:
+      responses:
+        "200":
+          description: 블랙 데이터 리스트
+        "500":
+          description: 에러
+      summary: 블랙리스트 전체 조회
+      tags:
+        - Admin
+  /admin/black/new:
+    post:
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                ip:
+                  type: string
+              required:
+                - ip
+              type: object
+        required: true
+      responses:
+        "201":
+          description: 등록 성공
+        "500":
+          description: 에러
+      summary: 블랙리스트 등록
+      tags:
+        - Admin
+  /admin/black/{id}:
+    delete:
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 삭제 성공
+        "500":
+          description: 에러
+      summary: 블랙리스트 삭제
+      tags:
+        - Admin
+  /admin/metrics:
+    post:
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                endDate:
+                  type: string
+                startDate:
+                  type: string
+              type: object
+        required: true
+      responses:
+        "200":
+          description: 메트릭 데이터 반환
+        "500":
+          description: 에러
+      summary: URL 코드 메트릭 통계 조회
+      tags:
+        - Admin
+  /advertise:
+    get:
+      responses:
+        "200":
+          description: 광고 회사 리스트
+        "500":
+          description: 에러
+      summary: 전체 광고 회사 목록 조회
+      tags:
+        - Advertise
+  /advertise/settings/{userId}:
+    get:
+      parameters:
+        - in: path
+          name: userId
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 광고 설정 데이터
+        "404":
+          description: 설정 없음
+        "500":
+          description: 서버 에러
+      summary: 유저 광고 설정 조회
+      tags:
+        - Advertise
+    put:
+      parameters:
+        - in: path
+          name: userId
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                advertisingCompanyIds:
+                  items:
+                    type: integer
+                  type: array
+              required:
+                - advertisingCompanyIds
+              type: object
+        required: true
+      responses:
+        "200":
+          description: 업데이트 성공
+        "400":
+          description: 잘못된 요청
+        "500":
+          description: 서버 에러
+      summary: 유저의 광고 회사 설정 업데이트
+      tags:
+        - Advertise
+  /customer:
+    post:
+      responses:
+        "201":
+          description: 생성됨
+        "500":
+          description: 실패
+      summary: 고객 데이터 생성
+      tags:
+        - Customer
+  /customer/delete:
+    delete:
+      responses:
+        "200":
+          description: 삭제 완료
+        "500":
+          description: 에러
+      summary: 고객 데이터 삭제
+      tags:
+        - Customer
+  /customer/duplicate:
+    post:
+      responses:
+        "200":
+          description: 중복 데이터 반환
+        "500":
+          description: 에러
+      summary: 고객 중복 조회 (IP 또는 전화번호)
+      tags:
+        - Customer
+  /customer/excel:
+    post:
+      responses:
+        "200":
+          description: 엑셀 데이터 반환
+        "500":
+          description: 실패
+      summary: 엑셀 다운로드용 고객 데이터
+      tags:
+        - Customer
+  /customer/getMinMaxDates:
+    get:
+      responses:
+        "200":
+          description: 날짜 반환
+        "500":
+          description: 실패
+      summary: 등록된 고객 데이터의 날짜 범위 조회
+      tags:
+        - Customer
+  /customer/metrics:
+    post:
+      responses:
+        "200":
+          description: 메트릭 반환
+        "500":
+          description: 에러
+      summary: URL 코드 기반 메트릭 데이터
+      tags:
+        - Customer
+  /customer/search:
+    post:
+      requestBody:
+        content:
+          application/json:
+            schema:
+              additionalProperties: true
+              type: object
+        required: true
+      responses:
+        "200":
+          description: 고객 리스트
+        "500":
+          description: 에러
+      summary: 고객 필터 검색
+      tags:
+        - Customer
+  /customer/searchtax:
+    post:
+      responses:
+        "200":
+          description: 검색 결과
+        "500":
+          description: 에러
+      summary: 세금계산서용 고객 필터 검색
+      tags:
+        - Customer
+  /customer/update-status:
+    put:
+      responses:
+        "200":
+          description: 업데이트 완료
+        "500":
+          description: 실패
+      summary: 고객 상태 업데이트 (복원 등)
+      tags:
+        - Customer
+  /customer/{id}:
+    put:
+      parameters:
+        - in: path
+          name: id
+          schema:
+            required: true
+            type: integer
+      responses:
+        "200":
+          description: 수정 완료
+        "500":
+          description: 에러
+      summary: 고객 데이터 수정
+      tags:
+        - Customer
+  /excel/adspends:
+    post:
+      requestBody:
+        content:
+          application/json:
+            schema:
+              items:
+                properties:
+                  ad_spend:
+                    type: number
+                  ad_title:
+                    type: string
+                  spend_date:
+                    type: number
+                type: object
+              type: array
+        required: true
+      responses:
+        "200":
+          description: 광고비 업로드 성공
+        "400":
+          description: 유효하지 않은 데이터
+        "500":
+          description: 서버 에러
+      security:
+        - bearerAuth: []
+      summary: 광고비 데이터 업로드
+      tags:
+        - Excel
+  /excel/tm:
+    post:
+      responses:
+        "200":
+          description: 업로드 성공
+        "500":
+          description: 실패
+      summary: TM 데이터 업로드
+      tags:
+        - Excel
+  /excel/tm-fetch:
+    post:
+      responses:
+        "200":
+          description: 데이터 반환
+        "500":
+          description: 실패
+      summary: 엑셀 고객 데이터 가져오기
+      tags:
+        - Excel
+  /list/advertising_companies:
+    post:
+      responses:
+        "201":
+          description: 생성됨
+      summary: 광고주 추가
+      tags:
+        - List
+  /list/advertising_companies/{id}:
+    delete:
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 삭제 완료
+      summary: 광고주 삭제
+      tags:
+        - List
+    put:
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 수정 완료
+      summary: 광고주 수정
+      tags:
+        - List
+  /list/advertising_companiesPage:
+    get:
+      responses:
+        "200":
+          description: 광고주 목록
+      summary: 광고주 리스트 (페이징)
+      tags:
+        - List
+  /list/events:
+    post:
+      responses:
+        "201":
+          description: 생성됨
+      summary: 이벤트 추가
+      tags:
+        - List
+  /list/events/{id}:
+    delete:
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 삭제 완료
+      summary: 이벤트 삭제
+      tags:
+        - List
+    put:
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 수정 완료
+      summary: 이벤트 수정
+      tags:
+        - List
+  /list/eventsPage:
+    get:
+      responses:
+        "200":
+          description: 이벤트 목록
+      summary: 이벤트 리스트 (페이징)
+      tags:
+        - List
+  /list/hospitals:
+    get:
+      responses:
+        "200":
+          description: 병원 목록
+        "500":
+          description: 에러
+      summary: 병원 리스트 (활성 상태만)
+      tags:
+        - List
+    post:
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                hospital_code:
+                  type: string
+                name:
+                  type: string
+                status:
+                  type: integer
+              required:
+                - name
+              type: object
+        required: true
+      responses:
+        "201":
+          description: 추가 완료
+        "500":
+          description: 에러
+      summary: 병원 추가
+      tags:
+        - List
+  /list/hospitals/{id}:
+    delete:
+      parameters:
+        - in: path
+          name: id
+          schema:
+            required: true
+            type: integer
+      responses:
+        "200":
+          description: 삭제 완료
+      summary: 병원 삭제
+      tags:
+        - List
+    put:
+      parameters:
+        - in: path
+          name: id
+          schema:
+            required: true
+            type: integer
+      responses:
+        "200":
+          description: 수정 완료
+      summary: 병원 정보 수정
+      tags:
+        - List
+  /list/hospitalsPage:
+    get:
+      responses:
+        "200":
+          description: 병원 목록
+        "500":
+          description: 에러
+      summary: 병원 리스트 (페이징)
+      tags:
+        - List
+  /mainreport/compare:
+    post:
+      responses:
+        "200":
+          description: 비교 리포트
+        "500":
+          description: 서버 에러
+      summary: 기수 간 리포트 비교
+      tags:
+        - MainReport
+  /mainreport/media:
+    post:
+      responses:
+        "200":
+          description: 매체 리포트
+        "500":
+          description: 서버 에러
+      summary: 단일 매체 리포트 조회
+      tags:
+        - MainReport
+  /mainreport/search:
+    post:
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                cohort:
+                  type: integer
+                date_field:
+                  type: integer
+                endDate:
+                  type: string
+                hospital_name_id:
+                  type: integer
+                main_media:
+                  type: string
+                startDate:
+                  type: string
+                sub_media:
+                  type: string
+              required:
+                - hospital_name_id
+                - startDate
+                - endDate
+                - date_field
+              type: object
+        required: true
+      responses:
+        "200":
+          description: 통합 리포트 데이터
+        "400":
+          description: 필수 파라미터 누락
+        "500":
+          description: 서버 에러
+      summary: 메인 리포트 통합 조회
+      tags:
+        - MainReport
+  /report:
+    post:
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                analysisLevel:
+                  type: integer
+                dateUnit:
+                  type: string
+                endDate:
+                  type: string
+                hospital_name_id:
+                  type: integer
+                limit:
+                  type: integer
+                page:
+                  type: integer
+                sortField:
+                  type: string
+                sortOrder:
+                  type: string
+                startDate:
+                  type: string
+              required:
+                - hospital_name_id
+                - startDate
+                - endDate
+                - dateUnit
+              type: object
+        required: true
+      responses:
+        "200":
+          description: 리포트 데이터 반환
+        "400":
+          description: 필수 파라미터 누락
+        "500":
+          description: 에러
+      summary: 성과 리포트 조회
+      tags:
+        - PerformanceReport
+  /report/excel:
+    post:
+      requestBody:
+        content:
+          application/json:
+            schema:
+              additionalProperties: true
+              type: object
+        required: true
+      responses:
+        "200":
+          description: 엑셀 데이터 반환
+        "500":
+          description: 에러
+      summary: 성과 리포트 엑셀 다운로드
+      tags:
+        - PerformanceReport
+  /revenue/cohort/add:
+    post:
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+        required: true
+      responses:
+        "201":
+          description: 추가 완료
+        "500":
+          description: 에러
+      summary: 병원 재정 데이터(기수 기준) 추가
+      tags:
+        - Revenue
+  /revenue/cohort/by-hospital:
+    get:
+      parameters:
+        - in: query
+          name: hospital_name_id
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 기수 목록
+        "500":
+          description: 에러
+      summary: 병원별 기수 조회
+      tags:
+        - Revenue
+  /revenue/cohort/list:
+    get:
+      responses:
+        "200":
+          description: 재정 데이터 반환
+        "500":
+          description: 에러
+      summary: 병원 재정 데이터(기수 기준) 조회
+      tags:
+        - Revenue
+  /revenue/cohort/list/{id}:
+    put:
+      parameters:
+        - in: path
+          name: id
+          schema:
+            required: true
+            type: integer
+      responses:
+        "200":
+          description: 수정 완료
+        "500":
+          description: 에러
+      summary: 병원 재정 데이터(기수 기준) 수정
+      tags:
+        - Revenue
+  /revenue/hospital/info/{id}:
+    get:
+      parameters:
+        - in: path
+          name: id
+          schema:
+            required: true
+            type: integer
+      responses:
+        "200":
+          description: 병원 정보
+        "500":
+          description: 에러
+      summary: 병원 정보 조회
+      tags:
+        - Revenue
+    put:
+      parameters:
+        - in: path
+          name: id
+          schema:
+            required: true
+            type: integer
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+        required: true
+      responses:
+        "200":
+          description: 수정 완료
+        "500":
+          description: 에러
+      summary: 병원 정보 수정
+      tags:
+        - Revenue
+  /revenue/list:
+    get:
+      parameters:
+        - in: query
+          name: hospital_name_id
+          schema:
+            type: integer
+        - in: query
+          name: year
+          schema:
+            type: string
+        - in: query
+          name: month
+          schema:
+            type: string
+      responses:
+        "200":
+          description: 재정 리스트
+        "500":
+          description: 에러
+      summary: 병원 재정 목록 조회
+      tags:
+        - Revenue
+    post:
+      requestBody:
+        content:
+          application/json:
+            schema:
+              additionalProperties: true
+              type: object
+        required: true
+      responses:
+        "201":
+          description: 생성 완료
+        "500":
+          description: 에러
+      summary: 병원 재정 데이터 생성
+      tags:
+        - Revenue
+  /revenue/list/{id}:
+    delete:
+      parameters:
+        - in: path
+          name: id
+          schema:
+            required: true
+            type: integer
+      responses:
+        "200":
+          description: 삭제 완료
+        "500":
+          description: 에러
+      summary: 병원 재정 데이터 삭제
+      tags:
+        - Revenue
+    put:
+      parameters:
+        - in: path
+          name: id
+          schema:
+            required: true
+            type: integer
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+        required: true
+      responses:
+        "200":
+          description: 수정 완료
+        "500":
+          description: 에러
+      summary: 병원 재정 데이터 수정
+      tags:
+        - Revenue
+  /tm-Call/reservations:
+    get:
+      responses:
+        "200":
+          description: 예약 목록
+        "500":
+          description: 에러
+      summary: 예약 목록 조회
+      tags:
+        - TmCall
+  /tm-Call/upload:
+    post:
+      responses:
+        "200":
+          description: 업로드 성공
+        "500":
+          description: 업로드 실패
+      summary: Excel 업로드 (임시 개발용)
+      tags:
+        - TmCall
+  /tm-Call/{customerId}:
+    post:
+      parameters:
+        - in: path
+          name: customerId
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+        required: true
+      responses:
+        "200":
+          description: 저장 성공
+        "500":
+          description: 에러 발생
+      summary: 고객 TM 데이터 등록/수정
+      tags:
+        - TmCall
+  /tm-Call/{id}:
+    get:
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 고객 데이터
+        "404":
+          description: 없음
+      summary: 특정 고객 ID로 조회
+      tags:
+        - TmCall
+  /tm-Main/delete:
+    put:
+      responses:
+        "200":
+          description: 삭제 처리
+        "500":
+          description: 실패
+      summary: TM 데이터 상태 삭제로 업데이트
+      tags:
+        - TmMain
+  /tm-Main/duplicate:
+    post:
+      responses:
+        "200":
+          description: 중복 항목
+        "500":
+          description: 실패
+      summary: 중복 메모 검색
+      tags:
+        - TmMain
+  /tm-Main/main:
+    post:
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+        required: true
+      responses:
+        "200":
+          description: 검색 결과
+        "500":
+          description: 에러
+      security:
+        - bearerAuth: []
+      summary: TM 메인 데이터 검색
+      tags:
+        - TmMain
+  /tm-Main/main-all:
+    post:
+      responses:
+        "200":
+          description: 전체 검색 결과
+        "500":
+          description: 에러
+      security:
+        - bearerAuth: []
+      summary: 전체 데이터 검색
+      tags:
+        - TmMain
+  /tm-Main/manager:
+    put:
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+        required: true
+      responses:
+        "200":
+          description: 업데이트 완료
+        "500":
+          description: 실패
+      summary: 담당자(user_id) 업데이트
+      tags:
+        - TmMain
+  /tm-Main/simpledb:
+    post:
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                landingCode:
+                  type: string
+                name:
+                  type: string
+                phone:
+                  type: string
+                selectedDate:
+                  type: string
+              required:
+                - selectedDate
+                - name
+                - landingCode
+                - phone
+              type: object
+        required: true
+      responses:
+        "201":
+          description: 등록 완료
+        "500":
+          description: 실패
+      summary: 단순 고객 DB 등록
+      tags:
+        - TmMain
+  /tm-Main/user:
+    get:
+      responses:
+        "200":
+          description: 사용자 리스트
+        "500":
+          description: 서버 오류
+      summary: 활성 사용자 목록 조회
+      tags:
+        - TmMain
+  /tm-notice/list:
+    get:
+      parameters:
+        - in: query
+          name: page
+          schema:
+            type: integer
+        - in: query
+          name: searchQuery
+          schema:
+            type: string
+        - in: query
+          name: searchTypes
+          schema:
+            items:
+              type: string
+            type: array
+        - in: query
+          name: startDate
+          schema:
+            type: string
+        - in: query
+          name: endDate
+          schema:
+            type: string
+      responses:
+        "200":
+          description: 공지 목록 반환
+        "500":
+          description: 에러 발생
+      summary: 공지사항 목록 조회
+      tags:
+        - TmNotice
+  /tm-notice/new:
+    post:
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                author_id:
+                  type: integer
+                content:
+                  type: string
+                title:
+                  type: string
+                type:
+                  type: string
+              required:
+                - title
+                - content
+                - type
+              type: object
+        required: true
+      responses:
+        "201":
+          description: 생성 완료
+        "500":
+          description: 생성 실패
+      summary: 공지사항 생성
+      tags:
+        - TmNotice
+  /tm-notice/{id}:
+    delete:
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 삭제 완료
+        "500":
+          description: 삭제 실패
+      summary: 공지사항 삭제
+      tags:
+        - TmNotice
+    get:
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 공지 데이터 반환
+        "404":
+          description: 공지 없음
+        "500":
+          description: 에러
+      summary: 공지사항 상세 조회
+      tags:
+        - TmNotice
+    put:
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                author_id:
+                  type: integer
+                content:
+                  type: string
+                title:
+                  type: string
+                type:
+                  type: string
+              type: object
+        required: true
+      responses:
+        "200":
+          description: 수정 완료
+        "500":
+          description: 에러 발생
+      summary: 공지사항 수정
+      tags:
+        - TmNotice
+  /tm-workstatus/filter/hospital:
+    get:
+      responses:
+        "200":
+          description: 병원 리스트 반환
+        "500":
+          description: 에러 발생
+      summary: 병원 목록 필터 조회
+      tags:
+        - TmWorkStatus
+  /tm-workstatus/filter/users:
+    get:
+      responses:
+        "200":
+          description: 유저 리스트 반환
+        "500":
+          description: 에러 발생
+      summary: 유저 목록 필터 조회
+      tags:
+        - TmWorkStatus
+  /tm-workstatus/list:
+    get:
+      parameters:
+        - in: query
+          name: page
+          schema:
+            type: integer
+        - in: query
+          name: itemsPerPage
+          schema:
+            type: integer
+        - in: query
+          name: sortOrder
+          schema:
+            type: string
+        - in: query
+          name: hospital_id
+          schema:
+            type: integer
+        - in: query
+          name: manager
+          schema:
+            type: integer
+        - in: query
+          name: date
+          schema:
+            type: string
+        - in: query
+          name: searchField
+          schema:
+            type: string
+        - in: query
+          name: searchKeyword
+          schema:
+            type: string
+      responses:
+        "200":
+          description: TM 데이터 반환
+        "500":
+          description: 에러 발생
+      security:
+        - bearerAuth: []
+      summary: TM 데이터 목록 조회
+      tags:
+        - TmWorkStatus
+  /tm-workstatus/list/excel:
+    get:
+      responses:
+        "200":
+          description: 엑셀 데이터 반환
+        "500":
+          description: 에러 발생
+      security:
+        - bearerAuth: []
+      summary: TM 데이터 엑셀 다운로드
+      tags:
+        - TmWorkStatus
+  /urlcode/delete/{id}:
+    delete:
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 삭제 성공
+        "500":
+          description: 삭제 실패
+      summary: URL 코드 삭제
+      tags:
+        - UrlCode
+  /urlcode/list:
+    get:
+      parameters:
+        - in: query
+          name: page
+          schema:
+            type: integer
+        - in: query
+          name: limit
+          schema:
+            type: integer
+        - in: query
+          name: search_title
+          schema:
+            type: string
+        - in: query
+          name: search_hospital_name_id
+          schema:
+            type: string
+      responses:
+        "200":
+          description: 목록 반환
+        "500":
+          description: 에러 발생
+      summary: URL 코드 목록 조회
+      tags:
+        - UrlCode
+  /urlcode/new:
+    post:
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                ad_number:
+                  type: string
+                ad_title:
+                  type: string
+                advertising_company_id:
+                  type: integer
+                event_name_id:
+                  type: integer
+                hospital_name_id:
+                  type: integer
+                url_code:
+                  type: string
+              required:
+                - ad_title
+                - ad_number
+                - hospital_name_id
+                - url_code
+              type: object
+        required: true
+      responses:
+        "201":
+          description: 생성 성공
+        "500":
+          description: 서버 에러
+      security:
+        - bearerAuth: []
+      summary: URL 코드 생성
+      tags:
+        - UrlCode
+  /urlcode/update/{id}:
+    put:
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        content:
+          application/json:
+            schema:
+              additionalProperties: true
+              type: object
+        required: true
+      responses:
+        "200":
+          description: 수정 성공
+        "500":
+          description: 수정 실패
+      summary: URL 코드 수정
+      tags:
+        - UrlCode
+  /urlcode/{urlCode}:
+    get:
+      parameters:
+        - in: path
+          name: urlCode
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: 클릭 데이터 반환
+        "404":
+          description: 해당 코드 없음
+      summary: 특정 URL 코드 클릭 확인
+      tags:
+        - UrlCode
+    post:
+      parameters:
+        - in: path
+          name: urlCode
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: 클릭 기록 저장됨
+        "500":
+          description: 기록 중 에러 발생
+      summary: 특정 URL 코드 클릭 기록 저장
+      tags:
+        - UrlCode
+  /user/delete:
+    post:
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                user_ids:
+                  items:
+                    type: integer
+                  type: array
+              required:
+                - user_ids
+              type: object
+        required: true
+      responses:
+        "200":
+          description: 유저 삭제 성공
+        "500":
+          description: 삭제 중 에러
+      summary: 유저 삭제 (soft delete)
+      tags:
+        - User
+  /user/list:
+    get:
+      parameters:
+        - in: query
+          name: page
+          schema:
+            type: integer
+        - in: query
+          name: limit
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 유저 리스트 반환
+        "500":
+          description: 조회 중 에러
+      summary: 유저 목록 조회
+      tags:
+        - User
+  /user/login:
+    post:
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                password:
+                  type: string
+                username:
+                  type: string
+              required:
+                - username
+                - password
+              type: object
+        required: true
+      responses:
+        "200":
+          description: 로그인 성공 (JWT 반환)
+        "401":
+          description: 인증 실패
+      summary: 로그인 처리
+      tags:
+        - User
+  /user/register:
+    post:
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                hospital_name_id:
+                  type: integer
+                is_active:
+                  type: boolean
+                name:
+                  type: string
+                password:
+                  type: string
+                role:
+                  type: integer
+                username:
+                  type: string
+              required:
+                - username
+                - password
+                - name
+                - role
+                - hospital_name_id
+              type: object
+        required: true
+      responses:
+        "201":
+          description: 유저 생성 성공
+        "500":
+          description: 유저 생성 실패
+      summary: 유저 등록
+      tags:
+        - User
+  /user/update:
+    put:
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                is_active:
+                  type: boolean
+                name:
+                  type: string
+                role:
+                  type: integer
+                user_id:
+                  type: integer
+                username:
+                  type: string
+              required:
+                - user_id
+              type: object
+        required: true
+      responses:
+        "200":
+          description: 유저 수정 성공
+        "500":
+          description: 서버 에러
+      summary: 유저 정보 수정
+      tags:
+        - User
+servers:
+  - description: 로컬 개발 서버
+    url: http://localhost:3000
+  - description: 운영 서버
+    url: https://api.funnelmance.co.kr
+tags:
+  - description: 성과 리포트 관련 API
+    name: PerformanceReport

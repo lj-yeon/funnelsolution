@@ -1,0 +1,47 @@
+/* DateTimePicker 스타일 */
+.tmWorkStatus_container .workstatus-datetime-picker {
+  position: relative;
+  z-index: 1000;
+}
+
+.tmWorkStatus_container .workstatus-datetime-picker .react-datepicker {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  font-family: inherit;
+}
+
+.tmWorkStatus_container .workstatus-datetime-picker .react-datepicker__header {
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #ddd;
+  border-radius: 8px 8px 0 0;
+}
+
+.tmWorkStatus_container .workstatus-datetime-picker .react-datepicker__current-month {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+}
+
+.tmWorkStatus_container .workstatus-datetime-picker .react-datepicker__day--selected {
+  background-color: #007bff;
+  color: white;
+}
+
+.tmWorkStatus_container .workstatus-datetime-picker .react-datepicker__day--keyboard-selected {
+  background-color: #e6f3ff;
+  color: #007bff;
+}
+
+.tmWorkStatus_container .workstatus-datetime-picker .react-datepicker__time-container {
+  border-left: 1px solid #ddd;
+}
+
+.tmWorkStatus_container .workstatus-datetime-picker .react-datepicker__time-list-item--selected {
+  background-color: #007bff;
+  color: white;
+}
+
+.tmWorkStatus_container .workstatus-datetime-picker .react-datepicker__time-list-item:hover {
+  background-color: #f8f9fa;
+}

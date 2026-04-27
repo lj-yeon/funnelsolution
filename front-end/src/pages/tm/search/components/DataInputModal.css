@@ -1,0 +1,448 @@
+.dataInputModal {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(0, 0, 0, 0.4);
+  z-index: 10;
+}
+
+.dataInputModal .modal-content {
+  width: 50%;
+  min-height: 400px;
+  max-height: 90vh;
+  min-width: 378px;
+  border-radius: 10px;
+  background-color: white;
+  border: 1px solid #efefef;
+  display: flex;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.dataInputModal .calendar-filters {
+  display: flex;
+  flex-direction: column;
+  width: 50%;
+  height: 100%;
+  padding: 5% 5% 2% 5%;
+  /* border: 1px solid red; */
+  background-color: #fff;
+  filter: drop-shadow(0px 4px 20px rgba(0, 0, 0, 0.1));
+}
+
+.dataInputModal .calendar-filters .calendar-title {
+  width: 100%;
+  margin-bottom: 15px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.dataInputModal .calendar-filters .calendar-title h3 {
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.38px;
+}
+
+.dataInputModal .calendar-filters .calendar-title span {
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 500;
+  text-align: right;
+}
+
+.dataInputModal .calendar-filters .calendar {
+  height: 80%;
+}
+
+.dataInputModal .calendar-filters .calendar .calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 50px;
+  line-height: 50px;
+  color: rgba(60, 60, 67, 0.6);
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.dataInputModal .calendar-filters .calendar .calendar-header .calendar-day {
+  width: calc(100% / 7);
+  height: 100%;
+  text-align: center;
+}
+
+.dataInputModal .calendar-filters .calendar .calendar-grid {
+  display: flex;
+  flex-wrap: wrap;
+  height: calc(100% - 50px);
+}
+
+.dataInputModal .calendar-filters .calendar .calendar-cell {
+  width: calc(100% / 7);
+  aspect-ratio: 1/0.8;
+  background: #fff;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: pointer;
+}
+
+.dataInputModal .calendar-filters .calendar .calendar-cell.today {
+  background: #eef7ff;
+}
+
+.dataInputModal .calendar-filters .calendar .calendar-cell.selected {
+  background: #4880ff;
+  color: #000;
+  border-radius: 50% 50%;
+}
+
+.dataInputModal .calendar-filters .calendar .calendar-date {
+  font-family: "Poppins", sans-serif;
+  padding: 5px;
+  font-size: 16px;
+  font-weight: 400;
+  color: #000;
+  letter-spacing: -0.32px;
+}
+
+.dataInputModal .calendar-filters .calendar .calendar-reservation-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dataInputModal .calendar-filters .calendar .calendar-reservation-list .calendar-reservation-item {
+  padding: 5px 12px;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.dataInputModal .calendar-filters .calendar .calendar-reservation-list .calendar-reservation-item.visit_status {
+  background-color: #00b69b;
+}
+
+.dataInputModal .calendar-filters .calendar .calendar-reservation-list .calendar-reservation-item.not_visit_status {
+  background-color: #f77;
+}
+
+.dataInputModal .calendar-filters .year-month-button {
+  margin-top: auto;
+  width: 100%;
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5%;
+}
+
+.dataInputModal .calendar-filters .year-month-button button {
+  background: none;
+  border: none;
+  height: 100%;
+  aspect-ratio: 1/1;
+  line-height: 100%;
+}
+
+.dataInputModal .calendar-filters .year-month-button button svg {
+  font-weight: bold;
+  color: #979797;
+}
+
+.dataInputModal .dataInput {
+  width: 50%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5%;
+  overflow-y: auto;
+}
+
+.dataInputModal .dataInput h3 {
+  color: #343434;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.dataInputModal .dataInput > .input-group {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.dataInputModal .dataInput > .input-group input {
+  height: 50px;
+  border-radius: 10px;
+  border: 1px solid #d9d9d9;
+  background: #e9f5ff;
+  padding: 5%;
+  color: #474747;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.dataInputModal .dataInput > .input-group input[type="text"] {
+  width: 47.6%;
+}
+
+.dataInputModal .dataInput > .input-group input[type="tel"] {
+  width: 100%;
+}
+
+.dataInputModal .dataInput .cancle-save-btns {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.dataInputModal .dataInput .cancle-save-btns button {
+  width: 80px;
+  height: 30px;
+  border-radius: 5px;
+  font-weight: 500;
+}
+
+.dataInputModal .dataInput .cancle-save-btns button.cancleBtn {
+  border: 1px solid #d9d9d9;
+  background-color: #fff;
+  color: #d9d9d9;
+}
+
+.dataInputModal .dataInput .cancle-save-btns button.saveBtn {
+  background: rgba(217, 217, 217, 1);
+  color: #fff;
+  border: 0;
+}
+
+.dataInputModal .dataInput .cancle-save-btns button.saveBtn.active {
+  background: #4880ff;
+  color: #fff;
+  border: 0;
+}
+
+/* 엑셀 업로드 섹션 스타일 */
+.dataInputModal .excel-upload-section {
+  width: 100%;
+  margin-top: 20px;
+  padding: 15px;
+  background: #f8fafc;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+}
+
+.dataInputModal .excel-upload-section h4 {
+  color: #343434;
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.dataInputModal .excel-upload-info {
+  color: #64748b;
+  font-size: 11px;
+  margin-bottom: 5px;
+}
+
+.dataInputModal .excel-upload-group {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.dataInputModal .excel-select-btn {
+  flex: 1;
+  height: 40px;
+  padding: 0 15px;
+  background: white;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  color: #374151;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.dataInputModal .excel-select-btn:hover:not(:disabled) {
+  background: #f9fafb;
+  border-color: #9ca3af;
+}
+
+.dataInputModal .excel-select-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.dataInputModal .excel-select-btn svg {
+  color: #10b981;
+  font-size: 16px;
+}
+
+.dataInputModal .excel-upload-btn {
+  height: 40px;
+  padding: 0 20px;
+  background: #10b981;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.dataInputModal .excel-upload-btn:hover:not(:disabled) {
+  background: #059669;
+}
+
+.dataInputModal .excel-upload-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: #d1d5db;
+}
+
+.dataInputModal .upload-result {
+  margin-top: 12px;
+  padding: 10px;
+  background: #ecfdf5;
+  border-radius: 6px;
+  border: 1px solid #a7f3d0;
+}
+
+.dataInputModal .upload-result p {
+  color: #065f46;
+  font-size: 13px;
+  font-weight: 500;
+  margin: 0;
+}
+
+/* 코드 검색 섹션 */
+.dataInputModal .code-search-section {
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px;
+  background: #f8fafc;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+}
+
+.dataInputModal .code-search-section h4 {
+  color: #343434;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.dataInputModal .code-search-filters {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.dataInputModal .code-search-select {
+  flex: 1;
+  height: 34px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 0 8px;
+  font-size: 13px;
+  background: white;
+  color: #374151;
+  min-width: 0;
+}
+
+.dataInputModal .code-search-input {
+  flex: 1;
+  height: 34px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 0 8px;
+  font-size: 13px;
+  background: white;
+  min-width: 0;
+}
+
+.dataInputModal .code-search-btn {
+  height: 34px;
+  padding: 0 12px;
+  background: #4880ff;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.dataInputModal .code-search-btn:hover:not(:disabled) {
+  background: #3060dd;
+}
+
+.dataInputModal .code-search-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.dataInputModal .code-search-results {
+  margin-top: 8px;
+  max-height: 120px;
+  overflow-y: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  background: white;
+}
+
+.dataInputModal .code-search-result-item {
+  display: flex;
+  gap: 8px;
+  padding: 6px 10px;
+  cursor: pointer;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 12px;
+  align-items: center;
+}
+
+.dataInputModal .code-search-result-item:last-child {
+  border-bottom: none;
+}
+
+.dataInputModal .code-search-result-item:hover {
+  background: #eff6ff;
+}
+
+.dataInputModal .code-result-code {
+  color: #4880ff;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.dataInputModal .code-result-title {
+  color: #64748b;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

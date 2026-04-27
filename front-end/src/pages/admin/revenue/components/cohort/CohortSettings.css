@@ -1,0 +1,253 @@
+/* CohortSettings 컴포넌트 전용 스타일 - revenue-container 네임스페이스 적용 */
+
+.revenue-container .retry-btn {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-top: 0.5rem;
+}
+
+.revenue-container .retry-btn:hover {
+  background-color: #0056b3;
+}
+
+.revenue-container .rev-edited-mode {
+  background-color: #fff3cd;
+  border-color: #ffeaa7;
+}
+
+.revenue-container .cohort-save-btn,
+.revenue-container .list-save-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  background-color: #fff;
+  color: #4880ff;
+  border: 1px solid #4880ff;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 50px;
+  justify-content: center;
+  margin: 6px 2px;
+}
+
+.revenue-container .cohort-save-btn:hover,
+.revenue-container .list-save-btn:hover {
+  background-color: #4880ff;
+  color: white;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(72, 128, 255, 0.3);
+}
+
+.revenue-container .cohort-save-btn:active,
+.revenue-container .list-save-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 2px rgba(72, 128, 255, 0.3);
+}
+
+.revenue-container .cohort-delete-btn,
+.revenue-container .rev-list-delete-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px 8px;
+  height: 27px;
+  font-size: 11px;
+  background-color: #fff;
+  border: 1px solid #dc3545;
+  border-radius: 6px;
+  color: #dc3545;
+  margin: 6px 2px;
+  min-width: 50px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.revenue-container .cohort-delete-btn:hover,
+.revenue-container .rev-list-delete-btn:hover {
+  background-color: #dc3545;
+  color: white;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(220, 53, 69, 0.3);
+}
+
+.revenue-container .cohort-delete-btn:active,
+.revenue-container .rev-list-delete-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 2px rgba(220, 53, 69, 0.3);
+}
+
+.revenue-container .search-btn {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.revenue-container .search-btn:hover {
+  background-color: #0056b3;
+}
+
+.revenue-container .gap-2 {
+  gap: 0.5rem;
+}
+
+.revenue-container .form-control {
+  border: 1px solid #e1e5e9;
+  background: #ffffff;
+  height: 80%;
+  width: 70%;
+  color: #2c3e50;
+  font-size: 12px;
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 0 12px;
+  text-align: center;
+  outline: none;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.revenue-container .form-control:focus {
+  border-color: #3b82f6;
+  background: #f8fafc;
+}
+
+.revenue-container .form-control:hover {
+  border-color: #94a3b8;
+  background: #f8fafc;
+}
+
+.revenue-container .form-control::placeholder {
+  color: #94a3b8;
+}
+
+/* 기수별 설정 테이블 스타일 */
+.revenue-container .cohort-settings-table,
+.revenue-container .data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+}
+
+.revenue-container .cohort-settings-table th,
+.revenue-container .cohort-settings-table td,
+.revenue-container .data-table th,
+.revenue-container .data-table td {
+  border-bottom: 1px solid #e0e0e0;
+  text-align: center;
+  height: 40px;
+}
+
+.revenue-container .cohort-settings-table th:first-child,
+.revenue-container .cohort-settings-table td:first-child,
+.revenue-container .data-table th:first-child,
+.revenue-container .data-table td:first-child {
+  text-align: center;
+}
+
+.revenue-container .cohort-settings-table th,
+.revenue-container .data-table th {
+  background: #3b82f6;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  height: 40px;
+}
+
+.revenue-container .cohort-settings-table td,
+.revenue-container .data-table td {
+  font-size: 12px;
+  color: #646464;
+  letter-spacing: -0.48px;
+  height: 40px;
+  font-weight: 500;
+  word-break: break-word;
+  vertical-align: middle;
+}
+
+.revenue-container .cohort-settings-table td:first-of-type,
+.revenue-container .data-table td:first-of-type {
+  font-weight: 700;
+}
+
+.revenue-container .hospital-filter-temp {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 1rem 0;
+  padding: 0;
+  background-color: transparent;
+  gap: 20px;
+  height: 50px;
+}
+
+.revenue-container .filter-flex-row {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.revenue-container .tab-setting {
+  padding: 1rem;
+}
+
+.revenue-container .container-left {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.revenue-container .date-range-display {
+  display: flex;
+  align-items: center;
+  color: #666;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  margin-left: 0.5rem;
+  font-weight: 500;
+}
+
+.revenue-container .date-range-display.highlight {
+  color: #007bff;
+  font-weight: 600;
+}
+
+/* 기간 설정 행 스타일 - border 제거 */
+.revenue-container .date-row-start td {
+  border-bottom: none;
+}
+
+/* 날짜 input wrapper - position relative 설정 */
+.revenue-container .date-row td {
+  position: relative;
+}
+
+.revenue-container .date-input-wrapper {
+  position: relative;
+}
+
+/* 날짜 input은 다른 input과 동일한 스타일 유지 (width: 70%) */
+.revenue-container .date-row input.date-input[type="date"] {
+  /* form-control의 기본 스타일 그대로 사용 */
+}
+
+/* 날짜범위 표시를 absolute로 띄우기 */
+.revenue-container .date-input-wrapper .date-range-display {
+  position: absolute;
+  right: 30px;
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  pointer-events: none;
+}

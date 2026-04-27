@@ -1,0 +1,336 @@
+/* listsetting 스타일 기반으로 블랙리스트 탭 구조 구현 */
+
+.blacklist-container .container_flex {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+}
+
+.blacklist-container .TabSetting {
+  flex: 1;
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.blacklist-container .blacklist-container .tabs {
+  display: flex;
+  flex-direction: column;
+  height: 204px;
+  margin-left: 20px;
+}
+
+.blacklist-container .tab {
+  background-color: #f0f0f0;
+  border: 1px solid #ccc;
+  padding: 15px 20px;
+  cursor: pointer;
+  border-bottom: none;
+  font-size: 14px;
+  font-weight: 500;
+  color: #666;
+  transition: all 0.3s ease;
+  min-width: 150px;
+}
+
+.blacklist-container .tab:last-child {
+  border-bottom: 1px solid #ccc;
+}
+
+.blacklist-container .tab.active {
+  background-color: #4880ff;
+  color: white;
+  border-color: #4880ff;
+}
+
+.blacklist-container .tab:hover:not(.active) {
+  background-color: #e8e8e8;
+}
+
+.blacklist-container .postForm {
+  margin-bottom: 50px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 15px;
+  width: 60%;
+  justify-content: flex-start;
+}
+
+.blacklist-container .postForm label {
+  font-size: 16px;
+  font-weight: 500;
+  color: #333;
+  display: flex;
+  align-items: center;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.blacklist-container .listInput {
+  flex: 1;
+  height: 50px;
+  font-size: 16px;
+  font-weight: 300;
+  color: #202224;
+  border-radius: 10px;
+  border: 1px solid #d9d9d9;
+  padding: 15px 20px;
+  margin: 0;
+}
+
+.blacklist-container .listInput:focus {
+  border: 1px solid #4880ff;
+  outline: none;
+}
+
+.blacklist-container .listPostBtn {
+  width: 150px;
+  height: 50px;
+  font-size: 16px;
+  font-weight: 500;
+  border-radius: 5px;
+  background: #4880ff;
+  color: white;
+  border: none;
+  cursor: pointer;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.blacklist-container .listPostBtn:hover {
+  background-color: #3672d9;
+}
+
+.blacklist-container .blacklist-container .listTitleHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  width: 100%;
+}
+
+.blacklist-container .listTitle {
+  color: #343434;
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.blacklist-delete-btn,
+.blacklist-container .listDeleteBTN {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px 8px;
+  height: 27px;
+  font-size: 11px;
+  background-color: #fff;
+  border: 1px solid #dc3545;
+  border-radius: 6px;
+  color: #dc3545;
+  margin: 6px 2px;
+  min-width: 50px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.blacklist-delete-btn:hover,
+.blacklist-container .listDeleteBTN:hover {
+  background-color: #dc3545;
+  color: white;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(220, 53, 69, 0.3);
+}
+
+.blacklist-delete-btn:active,
+.blacklist-container .listDeleteBTN:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 2px rgba(220, 53, 69, 0.3);
+}
+
+.blacklist-container .data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+}
+
+.blacklist-container .data-table th {
+  background: #3b82f6;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  height: 40px;
+  text-align: center;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.blacklist-container .data-table td {
+  border-bottom: 1px solid #e0e0e0;
+  height: 40px;
+  text-align: center;
+  font-size: 12px;
+}
+
+.blacklist-container .data-table tr.selected {
+  background: #d0eaff;
+}
+
+.blacklist-container .data-table td input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+}
+
+.blacklist-container .listSaveBTN {
+  height: 32px;
+  background: #d1d5db;
+  color: #374151;
+  border: none;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 0 12px;
+  transition: background-color 0.2s ease;
+  white-space: nowrap;
+  min-width: 70px;
+}
+
+.blacklist-container .listSaveBTN:hover:not(:disabled):not(.disabled) {
+  background: #9ca3af;
+}
+
+.blacklist-container .listSaveBTN:active:not(:disabled):not(.disabled) {
+  background: #6b7280;
+}
+
+.blacklist-container .listSaveBTN:disabled,
+.blacklist-container .listSaveBTN.disabled {
+  background: #d1d5db;
+  color: #9ca3af;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.blacklist-container .listSaveBTN:disabled:hover,
+.blacklist-container .listSaveBTN.disabled:hover {
+  background: #d1d5db;
+}
+
+.blacklist-container .listSaveBTN svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* branchList와 동일한 레이아웃 구조 */
+.blacklist-container .container-flex {
+  display: flex;
+  flex-direction: row;
+  gap: 27px;
+  height: 100%;
+}
+
+.blacklist-container .container-left {
+  width: calc(100% - 400px);
+  padding: 57px 70px;
+  border-radius: 10px;
+  background-color: #fff;
+  border: 1px solid #efefef;
+  height: 100%;
+  overflow: auto;
+}
+
+.blacklist-container .container-left::-webkit-scrollbar {
+  width: 6px;
+}
+
+.blacklist-container .container-left::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.blacklist-container .container-left::-webkit-scrollbar-thumb {
+  background-color: #d9d9d9;
+  border-radius: 10px;
+}
+
+.blacklist-container .container-left::-webkit-scrollbar-thumb:hover {
+  background-color: #b0b0b0;
+}
+
+.blacklist-container .container-right {
+  width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.blacklist-container .container-right-top {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.blacklist-container .container-right-bottom {
+  flex: 1;
+  display: flex;
+  align-items: stretch;
+  flex-direction: column;
+}
+
+/* branchList 스타일 복사 - 탭 버튼 스타일 */
+.blacklist-container .tab-buttons {
+  display: flex;
+  gap: 8px;
+  background: #f1f5f9;
+  padding: 4px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+}
+
+.blacklist-container .tab-buttons button {
+  flex: 1;
+  height: 44px;
+  border: none;
+  background: transparent;
+  color: #64748b;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.blacklist-container .tab-buttons button:hover {
+  background: rgba(255, 255, 255, 0.7);
+  color: #475569;
+  transform: translateY(-1px);
+}
+
+.blacklist-container .tab-buttons button.active {
+  background: #3b82f6;
+  color: white;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+  transform: translateY(-1px);
+}
+
+.blacklist-container .tab-buttons button.active:hover {
+  background: #2563eb;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+}
+
+@media (max-width: 768px) {
+  .blacklist-container .blacklist-container .tabs {
+    flex-direction: column;
+  }
+  .blacklist-container .tab {
+    margin-bottom: 10px;
+  }
+}

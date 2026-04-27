@@ -1,0 +1,378 @@
+.code-list {
+  width: 100%;
+}
+
+.code-list-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.code-list .code-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.code-list .code-table tr.selected {
+  background: #d0eaff;
+}
+
+.code-list .code-table th,
+.code-list .code-table td {
+  text-align: center;
+  height: 40px;
+  max-height: 48px;
+  white-space: nowrap;
+  overflow: visible;
+}
+
+.code-list .code-table th {
+  background: #f3f4f6;
+  color: #374151;
+  font-size: 12px;
+  font-weight: 600;
+  border-top: 1px solid #e5e7eb;
+  border-bottom: 1px solid #e5e7eb;
+  border-left: none;
+  border-right: none;
+  padding: 0 8px;
+}
+
+.code-list .code-table tbody tr:not(.selected):hover {
+  background: #f8fafc;
+}
+
+.code-list .code-table td {
+  border-bottom: 1px solid #e0e0e0;
+  font-size: 12px;
+  color: #646464;
+  padding: 0 4px;
+}
+
+.code-list .code-table td input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+}
+
+/* 테이블 input 스타일 */
+.code-list .code-table td input[type="text"]:not(.dropdown-search):not(.editable-dropdown-edit-input):not(.editable-dropdown-add-input) {
+  border: 1px solid #e1e5e9;
+  background: #ffffff;
+  height: 80%;
+  width: 90%;
+  color: #2c3e50;
+  font-size: 12px;
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 0 8px;
+  text-align: center;
+  outline: none;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+.code-list .code-table td input[type="text"]:not(.dropdown-search):not(.editable-dropdown-edit-input):not(.editable-dropdown-add-input):focus {
+  border-color: #3b82f6;
+  background: #f8fafc;
+}
+
+.code-list .code-table td input[type="text"]:not(.dropdown-search):not(.editable-dropdown-edit-input):not(.editable-dropdown-add-input):disabled {
+  border: 1px solid transparent;
+  background: transparent;
+  color: #6b7280;
+}
+
+/* 이벤트명 셀 div 래퍼 */
+.code-list .code-table td .event-name-cell {
+  width: 80%;
+  height: 80%;
+  margin: 0 auto;
+}
+
+/* 테이블 내 드롭다운 */
+.code-list .code-table td .dropdown,
+.code-list .code-table td .editable-dropdown {
+  width: 90%;
+  height: 80%;
+  margin: 0 auto;
+  display: block;
+}
+
+.code-list .code-table td .dropdown .dropdown-header,
+.code-list .code-table td .editable-dropdown .editable-dropdown-header {
+  border: 1px solid #e1e5e9;
+  background: #ffffff;
+  padding: 0 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  color: #2c3e50;
+  min-height: unset;
+  height: 100%;
+}
+
+.code-list .code-table td .editable-dropdown .editable-dropdown-label {
+  font-size: 12px;
+}
+
+/* 테이블 버튼 */
+.code-list .code-table td button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 2px 6px;
+  height: 22px;
+  font-size: 11px;
+  background-color: #fff;
+  border: 1px solid #4880ff;
+  border-radius: 6px;
+  color: #4880ff;
+  margin: 1px 0;
+  min-width: 40px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.code-list .code-table td button:hover {
+  background-color: #4880ff;
+  color: white;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(72, 128, 255, 0.3);
+}
+
+.code-list .code-table td button:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 2px rgba(72, 128, 255, 0.3);
+}
+
+.code-list .code-table td button.cancel-btn {
+  border-color: #9ca3af;
+  color: #6b7280;
+}
+
+.code-list .code-table td button.cancel-btn:hover {
+  background-color: #9ca3af;
+  color: white;
+  box-shadow: none;
+}
+
+.code-list-edit-btns {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+/* 셀 클릭 복사 버튼 (병원명, 광고제목, 매체, 이벤트명, 시안소스링크) */
+.code-list .code-table td .cell-copy-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 12px;
+  color: #374151;
+  padding: 0;
+  width: 90%;
+  height: 80%;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-radius: 4px;
+  transition: background 0.15s;
+  display: block;
+  margin: 0 auto;
+  min-width: 0;
+  box-shadow: none;
+  min-width: unset;
+}
+
+.code-list .code-table td .cell-copy-btn:hover {
+  background: #f0f9ff;
+  color: #1d4ed8;
+  transform: none;
+  box-shadow: none;
+}
+
+.code-list .code-table td .cell-copy-btn-wide {
+  width: 95%;
+}
+
+/* 복사 버튼 */
+.code-list .code-table td .copy-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #9ca3af;
+  padding: 4px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: unset;
+  height: auto;
+  margin: 0;
+  transition: color 0.2s ease;
+  box-shadow: none;
+}
+
+.code-list .code-table td .copy-btn:hover {
+  color: #4880ff;
+  background: none;
+  transform: none;
+  box-shadow: none;
+}
+
+/* 페이지네이션 */
+.code-list .pagination-modern {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 20px 0;
+  gap: 8px;
+  padding: 16px;
+  background: white;
+}
+
+.code-list .pagination-btn {
+  height: 36px;
+  min-width: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  background: white;
+  border: 1px solid #dee2e6;
+  color: #495057;
+  cursor: pointer;
+}
+
+.code-list .pagination-btn-icon {
+  width: 36px;
+  font-size: 16px;
+}
+
+.code-list .pagination-btn-number {
+  min-width: 36px;
+  padding: 0 8px;
+  font-size: 14px;
+}
+
+.code-list .pagination-btn-active {
+  background: #3b82f6;
+  border: 1px solid #3b82f6;
+  color: white;
+  font-weight: 600;
+}
+
+.code-list .pagination-btn:not(.pagination-btn-active):hover:not(:disabled) {
+  background: #f8f9fa;
+  border-color: #adb5bd;
+}
+
+.code-list .pagination-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: #f8f9fa;
+  border-color: #e9ecef;
+  color: #6c757d;
+}
+
+/* 컬럼 토글 툴바 */
+.code-list-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 8px;
+}
+
+.col-toggle-wrap {
+  position: relative;
+}
+
+.col-toggle-btn {
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #374151;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.col-toggle-btn:hover {
+  background: #f8fafc;
+  border-color: #94a3b8;
+}
+
+.col-toggle-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  z-index: 300;
+  padding: 8px 0;
+  min-width: 160px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.col-toggle-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  font-size: 13px;
+  color: #374151;
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.col-toggle-item:hover {
+  background: #f8fafc;
+}
+
+.col-toggle-item input[type="checkbox"] {
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+  accent-color: #4880ff;
+}
+
+/* 테이블 내 드롭다운 화살표 오버플로 수정 */
+.code-list .code-table td .editable-dropdown .editable-dropdown-arrow {
+  margin: 0 0 0 6px;
+  align-self: center;
+}
+
+.code-list .code-table td .editable-dropdown .editable-dropdown-arrow.open {
+  margin: 0 0 0 6px;
+}
+
+.code-list .code-table td .dropdown .dropdown-arrow {
+  margin: 0 0 0 6px;
+  align-self: center;
+}
+
+.code-list .code-table td .dropdown .dropdown-arrow.open {
+  margin: 0 0 0 6px;
+}
+
+.code-list .code-table td .dropdown .dropdown-header,
+.code-list .code-table td .editable-dropdown .editable-dropdown-header {
+  overflow: hidden;
+}
+
+/* 드롭다운 옵션 목록 너비 일관화 */
+.code-list .code-table td .dropdown .dropdown-options {
+  width: 180px;
+  min-width: unset;
+}

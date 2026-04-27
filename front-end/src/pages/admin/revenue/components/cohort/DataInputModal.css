@@ -1,0 +1,308 @@
+.revenue-container .data-input-modal {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(0, 0, 0, 0.4);
+  z-index: 10;
+}
+
+.revenue-container .data-input-modal .modal-content {
+  width: 50%;
+  aspect-ratio: 1/0.5;
+  min-width: 378px;
+  border-radius: 10px;
+  background-color: white;
+  border: 1px solid #efefef;
+  display: flex;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.revenue-container .data-input-modal .calendar-filters {
+  display: flex;
+  flex-direction: column;
+  width: 50%;
+  height: 100%;
+  padding: 5% 5% 2% 5%;
+  background-color: #fff;
+  filter: drop-shadow(0px 4px 20px rgba(0, 0, 0, 0.1));
+}
+
+.revenue-container .data-input-modal .calendar-title {
+  width: 100%;
+  margin-bottom: 15px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.revenue-container .data-input-modal .calendar-title h3 {
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.38px;
+}
+
+.revenue-container .data-input-modal .calendar-title span {
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 500;
+  text-align: right;
+}
+
+.revenue-container .data-input-modal .calendar {
+  height: 80%;
+}
+
+.revenue-container .data-input-modal .calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 50px;
+  line-height: 50px;
+  color: rgba(60, 60, 67, 0.6);
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.revenue-container .data-input-modal .calendar-day {
+  width: calc(100% / 7);
+  height: 100%;
+  text-align: center;
+}
+
+.revenue-container .data-input-modal .calendar-grid {
+  display: flex;
+  flex-wrap: wrap;
+  height: calc(100% - 50px);
+}
+
+.revenue-container .data-input-modal .calendar-cell {
+  width: calc(100% / 7);
+  aspect-ratio: 1/0.8;
+  background: #fff;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: pointer;
+}
+
+.revenue-container .data-input-modal .calendar-cell.today {
+  background: #eef7ff;
+}
+
+.revenue-container .data-input-modal .calendar-cell.selected {
+  background: #4880ff;
+  color: #000;
+  border-radius: 50% 50%;
+}
+
+.revenue-container .data-input-modal .calendar-cell.in-range {
+  background: rgba(72, 128, 255, 0.2);
+  mix-blend-mode: multiply;
+}
+
+.revenue-container .data-input-modal .calendar-cell.start-date {
+  border-radius: 50% 0 0 50%;
+}
+
+.revenue-container .data-input-modal .calendar-cell.end-date {
+  border-radius: 0 50% 50% 0;
+}
+
+.revenue-container .data-input-modal .calendar-date {
+  font-family: "Poppins", sans-serif;
+  padding: 5px;
+  font-size: 16px;
+  font-weight: 400;
+  color: #000;
+  letter-spacing: -0.32px;
+}
+
+.revenue-container .data-input-modal .calendar-reservation-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.revenue-container .data-input-modal .calendar-reservation-item {
+  padding: 5px 12px;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.revenue-container .data-input-modal .calendar-reservation-item.visit-status {
+  background-color: #00b69b;
+}
+
+.revenue-container .data-input-modal .calendar-reservation-item.not-visit-status {
+  background-color: #f77;
+}
+
+.revenue-container .data-input-modal .year-month-button {
+  margin-top: auto;
+  width: 100%;
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5%;
+}
+
+.revenue-container .data-input-modal .year-month-button button {
+  background: none;
+  border: none;
+  height: 100%;
+  aspect-ratio: 1/1;
+  line-height: 100%;
+}
+
+.revenue-container .data-input-modal .year-month-button button svg {
+  font-weight: bold;
+  color: #979797;
+}
+
+.revenue-container .data-input-modal .data-input {
+  width: 50%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5%;
+}
+
+.revenue-container .data-input-modal .data-input h3 {
+  color: #343434;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.revenue-container .data-input-modal .data-input > .input-group {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.revenue-container .data-input-modal .data-input input {
+  height: 50px;
+  border-radius: 10px;
+  border: 1px solid #d9d9d9;
+  background: #e9f5ff;
+  padding: 5%;
+  color: #474747;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.revenue-container .data-input-modal .data-input input[type="text"] {
+  width: 47.6%;
+}
+
+.revenue-container .data-input-modal .data-input input[type="number"] {
+  width: 100%;
+}
+
+.revenue-container .data-input-modal .cancle-save-btns {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.revenue-container .data-input-modal .cancle-save-btns button {
+  flex: 1;
+  height: 40px;
+  border-radius: 5px;
+  font-weight: 500;
+  padding: 4px 10px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.revenue-container .data-input-modal .cancle-save-btns .cancle-btn {
+  border: 1px solid #d9d9d9;
+  background-color: #f8f9fa;
+  color: #6c757d;
+}
+
+.revenue-container .data-input-modal .cancle-save-btns .cancle-btn:hover {
+  background-color: #e9ecef;
+  color: #495057;
+  border-color: #adb5bd;
+}
+
+.revenue-container .data-input-modal .cancle-save-btns .save-btn {
+  background-color: #4880ff;
+  color: white;
+  border: 1px solid #4880ff;
+}
+
+.revenue-container .data-input-modal .cancle-save-btns .save-btn:hover {
+  background-color: #3b73ff;
+  border-color: #3b73ff;
+}
+
+.revenue-container .data-input-modal .cancle-save-btns .save-btn:disabled {
+  background-color: #6c757d;
+  border-color: #6c757d;
+  color: white;
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.revenue-container .data-input-modal .cancle-save-btns .save-btn.active {
+  background-color: #4880ff;
+  color: white;
+  border: 1px solid #4880ff;
+}
+
+/* 날짜 범위 정보 표시 스타일 */
+.revenue-container .date-range-info {
+  margin-top: 1rem;
+  text-align: center;
+  padding: 0.75rem;
+  background-color: #f8f9fa;
+  border-radius: 6px;
+  border: 1px solid #e9ecef;
+}
+
+.revenue-container .selected-date-range {
+  color: #333;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.revenue-container .date-count {
+  color: #007bff;
+  font-weight: 600;
+  margin-left: 0.5rem;
+}
+
+.revenue-container .date-instruction {
+  color: #666;
+  font-style: italic;
+  font-size: 0.9rem;
+}
+
+/* DataInputModal 전용 병원 필터 스타일 */
+.revenue-container .data-input-modal .hospital-filter-temp {
+  width: 100%;
+  margin-bottom: 15px;
+}
+
+.revenue-container .data-input-modal .hospital-filter {
+  width: 100% !important;
+  margin: 0 !important;
+}

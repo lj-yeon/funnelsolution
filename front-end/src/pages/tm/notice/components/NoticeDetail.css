@@ -1,0 +1,405 @@
+.notice-detail-container {
+  width: 100%;
+  height: 100%;
+  overflow-y: hidden !important;
+  
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+
+.notice-detail-container input[type="text"]:focus,
+.notice-detail-container textarea:focus {
+  outline: none;
+  color: #495057;
+}
+
+.notice-detail-container .detail-head {
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 20px
+}
+
+.notice-detail-container .detail-head .detail-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.notice-detail-container .detail-head .action-buttons {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.notice-detail-container .detail-head .action-buttons button {
+  height: 36px;
+  border-radius: 8px;
+  border: none;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.notice-detail-container .detail-head .action-buttons button.back-to-list {
+  background: white;
+  color: #6c757d;
+  border: 1px solid #dee2e6;
+}
+
+.notice-detail-container .detail-head .action-buttons button.back-to-list:hover {
+  background: #f8f9fa;
+  border-color: #6c757d;
+}
+
+.notice-detail-container .detail-head .action-buttons button.edit {
+  background: #3b82f6;
+  color: #fff;
+  border: none;
+}
+
+.notice-detail-container .detail-head .action-buttons button.edit:hover {
+  background: #2563eb;
+}
+
+.notice-detail-container .detail-head .action-buttons button.delete {
+  background: #ef4444;
+  color: #fff;
+  border: none;
+}
+
+.notice-detail-container .detail-head .action-buttons button.delete:hover {
+  background: #dc2626;
+}
+
+.notice-detail-container .detail-head .action-buttons button.save {
+  background: #3b82f6;
+  color: #fff;
+  border: none;
+}
+
+.notice-detail-container .detail-head .action-buttons button.save:hover {
+  background: #2563eb;
+}
+
+.notice-detail-container .detail-head .action-buttons button.cancel {
+  background: white;
+  color: #6c757d;
+  border: 1px solid #dee2e6;
+}
+
+.notice-detail-container .detail-head .action-buttons button.cancel:hover {
+  background: #f8f9fa;
+  border-color: #6c757d;
+}
+
+/* 반응형 처리 */
+@media (max-width: 768px) {
+  .notice-detail-container .detail-head .detail-header-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .notice-detail-container .detail-head .action-buttons {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .notice-detail-container .detail-head .action-buttons button {
+    font-size: 12px;
+    padding: 6px 12px;
+    height: 32px;
+  }
+}
+
+.notice-detail-container .detail-head .detail-title {
+  font-size: 24px;
+  font-weight: 600;
+  width: 100%;
+  padding: 15px 0px;
+  border: none;
+  transition: all 0.3s ease;
+  outline: none;
+  border-bottom: 2px solid #dee2e6;
+}
+
+.notice-detail-container .detail-head .detail-title:focus {
+  border-bottom: 2px solid #2b2b2b;
+  color: #2b2b2b;
+}
+
+.notice-detail-container .detail-head .detail-title:disabled {
+  color: #6c757d;
+}
+
+.notice-detail-container .detail-head .detail-type {
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.notice-detail-container .detail-head .detail-type label {
+  color: #495057;
+  font-weight: 500;
+  min-width: 60px;
+}
+
+.notice-detail-container .detail-head .detail-type select {
+  padding: 8px 12px;
+  cursor: pointer;
+  border: 1px solid #ced4da;
+  border-radius: 8px;
+  background: #ffffff;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+.notice-detail-container .detail-head .detail-type select:focus {
+  border-color: #4880ff;
+}
+
+.notice-detail-container .detail-head .detail-type select:disabled {
+  background: #f8f9fa;
+  color: #6c757d;
+  cursor: not-allowed;
+}
+
+.notice-detail-container .detail-head .disabled {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: #6c757d;
+  font-size: 13px;
+}
+
+.notice-detail-container .detail-head .disabled input {
+  border: none;
+  background: transparent;
+  color: #6c757d;
+  font-size: 14px;
+  outline: none;
+}
+
+.notice-detail-container .detail-head .disabled div {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.notice-detail-container .detail-head .disabled label {
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.notice-detail-container .detail-content {
+  width: 100%;
+  height: calc(100% - 180px);
+  font-size: 15px;
+  line-height: 20px;
+  color: #495057;
+  overflow-y: auto;
+  overflow-x: hidden;
+  position: relative;
+  background: #ffffff;
+  border-top: 1px solid #e9ecef;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.notice-detail-container .detail-content.editing {
+  border: 1px solid #e9ecef;
+  height: calc(100% - 160px);
+}
+
+/* Tiptap 툴바 스타일 */
+.notice-detail-container .detail-content .tiptap-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 8px 12px;
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #e9ecef;
+  border-radius: 12px 12px 0 0;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.notice-detail-container .detail-content .tiptap-toolbar button {
+  background: #ffffff;
+  border: 1px solid #dee2e6;
+  border-radius: 4px;
+  padding: 6px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: #495057;
+  min-width: 32px;
+}
+
+.notice-detail-container .detail-content .tiptap-toolbar button:hover {
+  background: #e9ecef;
+  border-color: #adb5bd;
+}
+
+.notice-detail-container .detail-content .tiptap-toolbar button.is-active {
+  background: #3b82f6;
+  color: #ffffff;
+  border-color: #3b82f6;
+}
+
+.notice-detail-container .detail-content .tiptap-toolbar .divider {
+  width: 1px;
+  height: 24px;
+  background: #dee2e6;
+  margin: 0 4px;
+  align-self: center;
+}
+
+/* Tiptap 에디터 영역 */
+.notice-detail-container .detail-content .tiptap-editor {
+  padding: 20px;
+  min-height: 200px;
+}
+
+.notice-detail-container .detail-content .tiptap-editor .tiptap {
+  outline: none;
+  min-height: 200px;
+}
+
+.notice-detail-container .detail-content .tiptap-editor .tiptap p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: #adb5bd;
+  pointer-events: none;
+  height: 0;
+}
+
+/* Tiptap 콘텐츠 스타일 */
+.notice-detail-container .detail-content .tiptap-editor .tiptap h1 {
+  font-size: 2em;
+  font-weight: 700;
+  margin: 0.5em 0;
+}
+
+.notice-detail-container .detail-content .tiptap-editor .tiptap h2 {
+  font-size: 1.5em;
+  font-weight: 600;
+  margin: 0.5em 0;
+}
+
+.notice-detail-container .detail-content .tiptap-editor .tiptap h3 {
+  font-size: 1.25em;
+  font-weight: 600;
+  margin: 0.5em 0;
+}
+
+.notice-detail-container .detail-content .tiptap-editor .tiptap p {
+  margin: 0.5em 0;
+}
+
+.notice-detail-container .detail-content .tiptap-editor .tiptap ul,
+.notice-detail-container .detail-content .tiptap-editor .tiptap ol {
+  padding-left: 1.5em;
+  margin: 0.5em 0;
+}
+
+.notice-detail-container .detail-content .tiptap-editor .tiptap blockquote {
+  border-left: 3px solid #dee2e6;
+  padding-left: 1em;
+  margin: 0.5em 0;
+  color: #6c757d;
+}
+
+.notice-detail-container .detail-content .tiptap-editor .tiptap hr {
+  border: none;
+  border-top: 1px solid #dee2e6;
+  margin: 1em 0;
+}
+
+.notice-detail-container .edit-buttons {
+  position: fixed;
+  top: 295px;
+  right: 100px;
+  display: flex;
+  gap: 12px;
+}
+
+.notice-detail-container .edit-buttons button {
+  height: 48px;
+  border-radius: 8px;
+  border: none;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 12px 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.notice-detail-container .edit-buttons button.back-to-list {
+  background: #868e96;
+  color: white;
+  border: 1px solid #6c757d;
+}
+
+.notice-detail-container .edit-buttons button.back-to-list:hover {
+  background: #6c757d;
+}
+
+.notice-detail-container .edit-buttons button.edit,
+.notice-detail-container .edit-buttons button.save {
+  background: #3b82f6;
+  color: #fff;
+  border: none;
+}
+
+.notice-detail-container .edit-buttons button.edit:hover,
+.notice-detail-container .edit-buttons button.save:hover {
+  background: #2563eb;
+}
+
+.notice-detail-container .edit-buttons button.delete {
+  background: #e74c3c;
+  color: white;
+  border: 1px solid #c0392b;
+}
+
+.notice-detail-container .edit-buttons button.delete:hover {
+  background: #c0392b;
+}
+
+.notice-detail-container .edit-buttons button.cancel {
+  background: white;
+  color: #6c757d;
+  border: 1px solid #dee2e6;
+}
+
+.notice-detail-container .edit-buttons button.cancel:hover {
+  background: #f8f9fa;
+  border-color: #6c757d;
+}
+
+.notice-detail-container .edit-buttons button:active {
+  transform: translateY(0);
+}
+
+.notice-detail-container .edit-buttons button:focus {
+  outline: none;
+}
+
+.notice-detail-container .edit-buttons button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.notice-detail-container .edit-buttons button:disabled:hover {
+  transform: none;
+}

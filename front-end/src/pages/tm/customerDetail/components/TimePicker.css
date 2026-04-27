@@ -1,0 +1,76 @@
+.customerDetail-container .timepicker-box {
+  position: relative;
+}
+
+.customerDetail-container .time-picker {
+  min-width: 150px;
+  width: calc(100% + 2px);
+  background-color: #fff;
+  border-radius: 4.5px;
+  box-shadow: 0px 1.92px 9.6px rgba(0, 0, 0, 0.1);
+  padding: 5%;
+  position: absolute;
+  z-index: 10;
+  left: -1px;
+  top: 120%;
+}
+
+.customerDetail-container .time-picker > div {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5%;
+  font-size: 13px;
+}
+
+.customerDetail-container .time-picker > div .time-unit,
+.customerDetail-container .time-picker > div .ampm {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 90%;
+}
+
+.customerDetail-container .time-picker > div .time-unit button,
+.customerDetail-container .time-picker > div .ampm button {
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+  padding: 5px;
+}
+
+.customerDetail-container .time-picker > div .time-unit span,
+.customerDetail-container .time-picker > div .time-unit input[type="number"],
+.customerDetail-container .time-picker > div .ampm span,
+.customerDetail-container .time-picker > div .ampm input[type="number"] {
+  width: 100%;
+  height: 45px;
+  line-height: 45px;
+  flex-shrink: 0;
+  border: 1px solid #d9d9d9;
+  background: #fff;
+  color: #202224;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 300;
+  opacity: 100%;
+}
+
+.customerDetail-container .time-picker > div .time-unit input[type="number"],
+.customerDetail-container .time-picker > div .ampm input[type="number"] {
+  -moz-appearance: textfield;
+  -webkit-appearance: none;
+  appearance: none;
+  border-radius: 8px;
+}
+
+.customerDetail-container .time-picker > div .time-unit input[type="number"]::-webkit-outer-spin-button,
+.customerDetail-container .time-picker > div .time-unit input[type="number"]::-webkit-inner-spin-button,
+.customerDetail-container .time-picker > div .ampm input[type="number"]::-webkit-outer-spin-button,
+.customerDetail-container .time-picker > div .ampm input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}

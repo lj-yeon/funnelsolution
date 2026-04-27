@@ -1,0 +1,345 @@
+/* 필터 컴포넌트 전용 스타일 */
+
+/* 필터 메인 컨테이너 */
+.tmWorkStatus_container .tmWorkStatus_filter {
+  display: flex;
+  gap: 20px;
+}
+
+.tmWorkStatus_container .tmWorkStatus_filter > div {
+  height: 45px;
+}
+
+.tmWorkStatus_container .tmWorkStatus_filter > div:nth-child(1) {
+  width: 30%;
+}
+
+.tmWorkStatus_container .tmWorkStatus_filter > div:nth-child(2) {
+  width: 15%;
+}
+
+
+
+/* 날짜 필터 섹션 */
+.tmWorkStatus_container .tmWorkStatus_filter .date-filter-section {
+  width: auto !important;
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* 날짜 필터 라벨 */
+.tmWorkStatus_container .tmWorkStatus_filter .date-filter-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+  white-space: nowrap;
+}
+
+/* 날짜 필터 컨테이너 */
+.tmWorkStatus_container .tmWorkStatus_filter .date-filter-container {
+  position: relative;
+  flex: 1;
+  height: 45px;
+}
+
+/* 날짜 필터 박스 */
+.tmWorkStatus_container .tmWorkStatus_filter .date-filter-box {
+  height: 100%;
+  border: 1px solid #e5e7eb;
+  display: flex;
+  flex-direction: row;
+  border-radius: 8px;
+  padding: 0 20px;
+  background: #fff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tmWorkStatus_container .tmWorkStatus_filter .date-filter-box:hover {
+  border-color: #3b82f6;
+}
+
+.tmWorkStatus_container .tmWorkStatus_filter .date-filter-box:focus-within {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgb(59 130 246 / 0.1);
+}
+
+/* 날짜 필터 (드롭다운 부분) */
+.tmWorkStatus_container .tmWorkStatus_filter .date-filter {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+}
+
+/* 커스텀 셀렉트 */
+.tmWorkStatus_container .tmWorkStatus_filter .custom-select {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+/* 캘린더 아이콘 */
+.tmWorkStatus_container .tmWorkStatus_filter .calendar-icon {
+  margin-right: 4px;
+  font-size: 16px;
+}
+
+/* 날짜 표시 영역 */
+.tmWorkStatus_container .tmWorkStatus_filter .date-display {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+/* 날짜 텍스트 */
+.tmWorkStatus_container .tmWorkStatus_filter .date-text {
+  font-size: 14px;
+  color: #374151;
+  white-space: nowrap;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.2s ease;
+  margin: 0 10px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+}
+
+.tmWorkStatus_container .tmWorkStatus_filter .date-text:hover {
+  color: #3b82f6;
+}
+
+.tmWorkStatus_container .tmWorkStatus_filter .date-text > div {
+  margin: 0 16px;
+  z-index: 2;
+  position: relative;
+}
+
+/* 세로 구분선 */
+.tmWorkStatus_container .tmWorkStatus_filter .lineSeper {
+  font-size: 18px;
+  color: #6b7280;
+  margin: 0;
+  position: absolute;
+  left: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 20px;
+  display: flex;
+  align-items: center;
+  z-index: 1;
+}
+
+/* 세로 divider */
+.tmWorkStatus_container .tmWorkStatus_filter .divider.large {
+  width: 1px;
+  height: 32px;
+  background: #e5e7eb;
+  margin: 0;
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+}
+
+/* 화살표 그룹 */
+.tmWorkStatus_container .tmWorkStatus_filter .arrow-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 화살표 아이콘 */
+.tmWorkStatus_container .tmWorkStatus_filter .arrow-icon {
+  color: #6b7280;
+  margin: 0;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 12px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.tmWorkStatus_container .tmWorkStatus_filter .arrow-icon:hover {
+  color: #3b82f6;
+  background: #f8fafc;
+}
+
+/* 커스텀 옵션 드롭다운 */
+.tmWorkStatus_container .tmWorkStatus_filter .custom-options {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  z-index: 1000;
+  min-width: 150px;
+}
+
+/* 옵션 아이템 */
+.tmWorkStatus_container .tmWorkStatus_filter .option-item {
+  padding: 10px 12px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #333;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.tmWorkStatus_container .tmWorkStatus_filter .option-item:hover {
+  background-color: #f5f5f5;
+}
+
+.tmWorkStatus_container .tmWorkStatus_filter .option-item:last-child {
+  border-bottom: none;
+}
+
+.tmWorkStatus_container .tmWorkStatus_filter .option-item.selected {
+  background-color: #e6f3ff;
+  color: #4880ff;
+}
+
+/* 드롭다운 컨테이너 - 필터용 */
+.tmWorkStatus_container .tmWorkStatus_filter .dropdown-container {
+  flex: 1;
+  height: 45px;
+}
+
+.tmWorkStatus_container .tmWorkStatus_filter .dropdown-container.date {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  border: none;
+  background: transparent;
+  height: 100%;
+}
+
+.tmWorkStatus_container .tmWorkStatus_filter .dropdown-container.date .selectedDate {
+  width: auto;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-left: 1px solid #e5e7eb;
+  font-size: 14px;
+  color: #374151;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.2s ease;
+  padding: 0 16px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.tmWorkStatus_container .tmWorkStatus_filter .dropdown-container.date .selectedDate:hover {
+  color: #3b82f6;
+}
+
+.tmWorkStatus_container .tmWorkStatus_filter .dropdown-container.date .dropdown-header {
+  padding: 0 16px;
+  border: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #374151;
+  font-weight: 500;
+  height: 100%;
+  width: auto;
+  flex-shrink: 0;
+}
+
+.tmWorkStatus_container .tmWorkStatus_filter .dropdown-container.date .dropdown-list {
+  width: 150px;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+.tmWorkStatus_container .tmWorkStatus_filter .dropdown-container.date .dropdown-arrow {
+  display: none;
+}
+
+/* DateRangePicker 박스 */
+.tmWorkStatus_container .tmWorkStatus_filter .dateRangePicker-box {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 1000;
+}
+
+.tmWorkStatus_container .tmWorkStatus_filter .dateRangePicker-box .react-datepicker {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+/* 날짜 기준 선택 커스텀 셀렉트 */
+.tmWorkStatus_container .tmWorkStatus_filter .date-field-filter {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.tmWorkStatus_container .tmWorkStatus_filter .date-field-select {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+  white-space: nowrap;
+  padding: 10px 14px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: white;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  min-width: 140px;
+}
+
+.tmWorkStatus_container .tmWorkStatus_filter .date-field-select:hover {
+  border-color: #3b82f6;
+}
+
+.tmWorkStatus_container .tmWorkStatus_filter .date-field-select .dropdown-arrow {
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 5px solid #6b7280;
+  transition: transform 0.2s ease;
+}
+
+.tmWorkStatus_container .tmWorkStatus_filter .date-field-select .dropdown-arrow.open {
+  transform: rotate(180deg);
+}
+
+.tmWorkStatus_container .tmWorkStatus_filter .date-field-options {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  list-style: none;
+  margin: 4px 0 0 0;
+  padding: 4px 0;
+  z-index: 1000;
+  min-width: 140px;
+}

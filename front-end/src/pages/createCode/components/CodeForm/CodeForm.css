@@ -1,0 +1,190 @@
+.code-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-bottom: 40px;
+}
+
+/* Card wrapper */
+.code-form-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: fit-content;
+}
+
+/* 광고제목 미리보기 */
+.ad-title-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  background: #f0f7ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 10px;
+}
+
+.ad-title-preview-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #3b82f6;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.ad-title-preview-box {
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+}
+
+.ad-title-preview-text {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1e3a8a;
+  word-break: break-all;
+  line-height: 1.4;
+}
+
+.ad-title-preview-placeholder {
+  font-size: 13px;
+  color: #93c5fd;
+  font-style: italic;
+}
+
+/* 폼 행 */
+.code-form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+@media (max-width: 900px) {
+  .code-form-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 540px) {
+  .code-form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.code-form-row-optional {
+  padding-top: 0;
+}
+
+.code-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.code-form-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #374151;
+  white-space: nowrap;
+}
+
+.required-mark {
+  color: #ef4444;
+  margin-left: 2px;
+}
+
+.code-form-input-wrap {
+  height: 36px;
+  width: 220px;
+}
+
+.code-form-input {
+  width: 100%;
+  height: 100%;
+  padding: 0 12px;
+  font-size: 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  background: #fff;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease;
+}
+
+.code-form-input:focus {
+  border-color: #3b82f6;
+  background: #fff;
+}
+
+.code-form-input::placeholder {
+  color: #9ca3af;
+}
+
+.code-form-actions {
+  display: flex;
+  justify-content: center;
+  padding-top: 4px;
+}
+
+.code-form-card .code-generator-btn,
+.code-form button.code-generator-btn {
+  width: 300px;
+  height: 48px;
+  border-radius: 6px;
+  background: #4880ff;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  color: white;
+  transition: background 0.2s ease;
+}
+
+.code-form-card .code-generator-btn:disabled,
+.code-form button.code-generator-btn:disabled {
+  background-color: #999;
+  cursor: not-allowed;
+}
+
+.code-form-card .code-generator-btn:hover:enabled,
+.code-form button.code-generator-btn:hover:enabled {
+  background-color: #005bb5;
+}
+
+/* 필수/선택 섹션 헤더 */
+.code-form-section-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1.5px solid #e5e7eb;
+  margin-bottom: 4px;
+}
+
+.code-form-section-header-optional {
+  margin-top: 4px;
+  border-top: 1px solid #f3f4f6;
+  padding-top: 16px;
+  border-bottom-color: #f3f4f6;
+}
+
+.code-form-section-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.code-form-section-required-hint {
+  font-size: 11px;
+  color: #9ca3af;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}

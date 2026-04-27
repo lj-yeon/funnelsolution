@@ -1,0 +1,119 @@
+.notice-board-container .notice-table {
+  width: 100%;
+  border-spacing: 0;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
+  color: #525252;
+  overflow: hidden;
+  border-collapse: collapse;
+}
+
+.notice-board-container .notice-table thead {
+  background: #3b82f6;
+  top: 4px;
+  z-index: 3;
+  width: 101%;
+}
+
+.notice-board-container .notice-table tr {
+  width: 100%;
+  cursor: pointer;
+}
+
+.notice-board-container .notice-table tr.notice-tr {
+  background-color: #fffcf3;
+  font-weight: 600;
+}
+
+.notice-board-container .notice-table tr th {
+  cursor: default;
+  height: 40px;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.notice-board-container .notice-table tr th:nth-of-type(1) {
+  width: 10%;
+}
+
+.notice-board-container .notice-table tr th:nth-of-type(2) {
+  width: 50%;
+}
+
+.notice-board-container .notice-table tr th:nth-of-type(3) {
+  width: 10%;
+}
+
+.notice-board-container .notice-table tr th:nth-of-type(4) {
+  width: 15%;
+}
+
+.notice-board-container .notice-table tr th:nth-of-type(4) {
+  width: 15%;
+}
+
+.notice-board-container .notice-table tr td {
+  height: 40px;
+  line-height: 40px;
+  border-bottom: 1px solid #f5f5f5;
+  position: relative;
+}
+
+.notice-board-container .notice-table tr td img {
+  position: absolute;
+  height: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-35%, -55%);
+}
+
+.notice-board-container .notice-table tr td.notice-title {
+  text-align: left;
+}
+
+/* 테이블 바디 */
+.notice-board-container .notice-table tbody tr td {
+  font-size: 12px;
+  color: #646464;
+  letter-spacing: -0.48px;
+  font-weight: 500;
+  word-break: break-word;
+  border: none;
+  border-bottom: 1px solid #e0e0e0;
+  text-align: center;
+}
+
+/* 정렬 헤더 스타일 */
+.notice-board-container .notice-table .sortable-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.2s;
+}
+
+.notice-board-container .notice-table .sortable-header:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.notice-board-container .notice-table .sort-arrows {
+  display: flex;
+  flex-direction: column;
+  font-size: 8px;
+  line-height: 1;
+  gap: 1px;
+}
+
+.notice-board-container .notice-table .sort-arrow {
+  color: rgba(255, 255, 255, 0.5);
+  transition: color 0.2s;
+}
+
+.notice-board-container .notice-table .sort-arrow.active {
+  color: #ffffff;
+  font-weight: bold;
+}

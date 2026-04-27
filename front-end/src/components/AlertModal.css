@@ -1,0 +1,64 @@
+.alert-modal {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(0, 0, 0, 0.4);
+  z-index: 10;
+}
+
+.alert-modal .alert-modal-content {
+  min-width: 378px;
+  padding: 25px 50px;
+  border-radius: 10px;
+  background-color: white;
+  border: 1px solid #efefef;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.alert-modal .alert-modal-content .alert-modal-message {
+  color: #202224;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 500;
+  margin: 25px 0 20px 0;
+  white-space: pre-line;
+  line-height: 22px;
+}
+
+.alert-modal .alert-modal-content .alert-modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.alert-modal .alert-modal-content .alert-modal-actions .alert-modal-button {
+  border: none;
+  outline: none;
+  font-size: 14px;
+  width: 80px !important;
+  height: 30px !important;
+  line-height: 30px !important;
+  border-radius: 5px;
+}
+
+.alert-modal .alert-modal-content .alert-modal-actions .alert-modal-button:hover {
+  opacity: 0.8;
+}
+
+.alert-modal .alert-modal-content .alert-modal-actions .alert-modal-button.confirm {
+  background-color: #4880ff;
+  color: #f1f1f1;
+}
+
+.alert-modal .alert-modal-content .alert-modal-actions .alert-modal-button.cancel {
+  background-color: #f1f1f1;
+  color: #979797;
+}

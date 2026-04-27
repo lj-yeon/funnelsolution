@@ -1,0 +1,1156 @@
+/* DeleteBox.jsx */
+.listContainer .delete-box-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.6); /* 어두운 배경 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999; /* 다른 요소 위에 나타나도록 설정 */
+}
+
+.listContainer .delete-box-overlay .delete-box {
+  background-color: white;
+  width: 420px;
+  min-height: 192px;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.listContainer .delete-box-overlay .delete-box-icon {
+  background-color: #ffe9e9;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 27px auto;
+  color: #ea0234;
+  text-align: center;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+}
+
+.listContainer .delete-box-overlay .delete-box p {
+  color: #202224;
+  text-align: center;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1.5;
+  margin-bottom: 17px;
+  word-break: keep-all;
+  white-space: pre-wrap;
+  max-width: 100%;
+}
+
+.listContainer .delete-box-overlay .delete-box-buttons {
+  display: flex;
+  justify-content: center;
+}
+
+.listContainer .delete-box-overlay .cancel-button,
+.listContainer .delete-box-overlay .confirm-button {
+  width: 80px;
+  height: 30px;
+  border-radius: 5px;
+  border: none;
+  font-size: 14px;
+  cursor: pointer;
+  margin: 0 5px;
+}
+
+.listContainer .delete-box-overlay .cancel-button {
+  background-color: white;
+  border: 1px solid #ccc;
+  color: #979797;
+  text-align: center;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+}
+
+.listContainer .delete-box-overlay .confirm-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-size: 14px;
+  background-color: #4880ff;
+  color: white;
+}
+
+.listContainer .delete-box-overlay .cancel-button:hover {
+  background-color: #f0f0f0;
+}
+
+.listContainer .delete-box-overlay .confirm-button:hover {
+  background-color: #3566cc;
+}
+/* AlertBox.jsx */
+.listContainer .alert-box-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.6); /* 어두운 배경 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999; /* 다른 요소 위에 나타나도록 설정 */
+}
+
+.listContainer .alert-box-overlay .alert-box {
+  background-color: white;
+  width: 378px;
+  height: 192px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.listContainer .alert-box-overlay .alert-box-icon {
+  background-color: #ffe9e9;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 27px auto;
+  color: #ea0234;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+}
+
+.listContainer .alert-box-overlay .alert-box p {
+  color: #202224;
+  text-align: center;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+  margin-bottom: 17px;
+}
+
+.listContainer .alert-box-overlay .alert-box-button {
+  width: 80px;
+  height: 30px;
+  border-radius: 5px;
+  border: none;
+  background-color: #4880ff;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.listContainer .alert-box-overlay .alert-box-button button {
+  border: none;
+  background: none;
+  color: white;
+}
+
+.listContainer .alert-box-overlay .alert-box-button:hover {
+  background-color: #3566cc;
+}
+
+/* TabComponent.jsx */
+.listContainer {
+  background-color: #f5f6fa;
+}
+
+.listContainer .TabSetting {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+}
+
+/* branchList 스타일 복사 - 탭 버튼 스타일 */
+.listContainer .tab-buttons {
+  display: flex;
+  gap: 8px;
+  background: #f1f5f9;
+  padding: 4px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+}
+
+.listContainer .tab-buttons button {
+  flex: 1;
+  height: 44px;
+  border: none;
+  background: transparent;
+  color: #64748b;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.listContainer .tab-buttons button:hover {
+  background: rgba(255, 255, 255, 0.7);
+  color: #475569;
+  transform: translateY(-1px);
+}
+
+.listContainer .tab-buttons button.active {
+  background: #3b82f6;
+  color: white;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+  transform: translateY(-1px);
+}
+
+.listContainer .tab-buttons button.active:hover {
+  background: #2563eb;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+}
+
+/* branchList와 동일한 레이아웃 구조 */
+.listContainer.container-flex {
+  display: flex;
+  flex-direction: row;
+  gap: 27px;
+  height: 100%;
+}
+
+.listContainer .container-left {
+  width: calc(100% - 400px);
+  padding: 57px 70px;
+  border-radius: 10px;
+  background-color: #fff;
+  border: 1px solid #efefef;
+  height: 100%;
+  overflow: auto;
+}
+
+.listContainer .container-left::-webkit-scrollbar {
+  width: 6px;
+}
+
+.listContainer .container-left::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.listContainer .container-left::-webkit-scrollbar-thumb {
+  background-color: #d9d9d9;
+  border-radius: 10px;
+}
+
+.listContainer .container-left::-webkit-scrollbar-thumb:hover {
+  background-color: #b0b0b0;
+}
+
+.listContainer .container-right {
+  width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.listContainer .container-right-top {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.listContainer .container-right-bottom {
+  flex: 1;
+  display: flex;
+  align-items: stretch;
+  flex-direction: column;
+}
+
+.listContainer .listPostBtn {
+    width: 240px;
+    height: 50px;
+    display: block;
+    background-color: #4880ff;
+    color: white;
+    text-align: center;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 50px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    margin-top: 25px;
+  }
+
+  .listContainer .listPostBtn:hover {
+    background-color: #3672d9;
+  }
+
+  /* 이벤트/매체 등록용 인라인 버튼 */
+  .listContainer .listPostBtn-inline {
+    height: 50px;
+    padding: 0 30px;
+    background-color: #4880ff;
+    color: white;
+    text-align: center;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 500;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .listContainer .listPostBtn-inline:hover {
+    background-color: #3672d9;
+  }
+
+  .listTitleHeader {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 25px;
+    margin-top: 50px;
+  }
+  /* 리스트 설정 전용 삭제 버튼 */
+  .listContainer .list-setting-delete-btn {
+    height: 40px;
+    background: #d1d5db;
+    color: #374151;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 0 16px;
+    transition: background-color 0.2s ease;
+    white-space: nowrap;
+  }
+
+  .listContainer .list-setting-delete-btn:hover {
+    background: #9ca3af;
+  }
+
+  .listContainer .list-setting-delete-btn:active {
+    background: #6b7280;
+  }
+
+  .listContainer .list-setting-delete-btn svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  /* 레거시 클래스 지원 (하위 호환성) */
+  .listContainer .listDeleteBTN {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 4px 8px;
+    height: 27px;
+    font-size: 11px;
+    background-color: #fff;
+    border: 1px solid #dc3545;
+    border-radius: 6px;
+    color: #dc3545;
+    margin: 6px 2px;
+    min-width: 50px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-sizing: border-box;
+  }
+
+  .listContainer .listDeleteBTN:hover {
+    background-color: #dc3545;
+    color: white;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(220, 53, 69, 0.3);
+  }
+
+  .listContainer .listDeleteBTN:active {
+    transform: translateY(0);
+    box-shadow: 0 1px 2px rgba(220, 53, 69, 0.3);
+  }
+.listContainer .postForm {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 0;
+  gap: 20px;
+}
+
+/* 병원 등록 탭일 때 */
+.listContainer .postForm-hospitals {
+  width: 100%;
+}
+
+/* 이벤트/매체 등록 탭일 때 */
+.listContainer .postForm-event-media {
+  width: 60%;
+}
+
+/* 병원 등록용 2x2 레이아웃 */
+.listContainer .postForm-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  width: 100%;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.listContainer .postForm-row label {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+}
+
+/* 이벤트/매체 등록용 단일 행 레이아웃 */
+.listContainer .postForm > label {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  width: 100%;
+  justify-content: flex-start;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+/* 이벤트/매체 등록용 입력 필드 */
+.listContainer .postForm > label .listInput {
+  width: 100%;
+  max-width: none;
+  min-width: 300px;
+  flex: 1;
+}
+
+.listContainer .postForm label {
+  color: #343434;
+  font-size: 16px;
+  font-weight: 500;
+  height: 50px;
+  line-height: 50px;
+}
+
+/* 병원 등록 input - 계정관리 탭과 동일한 스타일 */
+.listContainer .listInput {
+  width: 380px;
+  height: 50px;
+  font-size: 16px;
+  font-weight: 300;
+  color: #202224;
+  border-radius: 10px;
+  border: 1px solid #d9d9d9;
+  padding: 15px 20px;
+  background: #fff;
+}
+
+.listContainer .listInput:focus {
+  border: 1px solid #4880ff;
+  outline: none;
+}
+
+/* 병원 등록용 입력 필드 - 2x2 레이아웃 */
+.listContainer .postForm-row .listInput {
+  width: 380px;
+}
+.listContainer .longInput {
+  width: 100%;
+  max-width: none;
+  min-width: 500px;
+}
+.listContainer .longInput2 {
+  width: 100%;
+  max-width: none;
+  min-width: 500px;
+}
+
+/* 리스트 설정 테이블 스타일 - branchList와 동일하게 적용 */
+.listContainer .list-setting-table,
+.listContainer .data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+  .list-setting-table th,
+  .list-setting-table td,
+  .listContainer .data-table th,
+  .listContainer .data-table td {
+    border:none;
+    border-bottom: 1px solid #e0e0e0;
+    text-align: center;
+    height: 40px;
+    /* 패딩 제거 - branchList와 동일하게 */
+  }
+
+  .list-setting-table th,
+  .listContainer .data-table th {
+    background: #3b82f6;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    /* 패딩 제거 - branchList와 동일하게 */
+  }
+
+  .list-setting-table td,
+  .listContainer .data-table td {
+    font-size: 12px;
+    color: #646464;
+    letter-spacing: -0.48px;
+    font-weight: 500;
+    word-break: break-word;
+    /* 패딩 제거 - branchList와 동일하게 */
+  }
+
+  .list-setting-table td:first-of-type,
+  .listContainer .data-table td:first-of-type {
+    font-weight: 700;
+  }
+
+  .list-setting-table tbody tr.totalRow,
+  .listContainer .data-table tbody tr.totalRow {
+    background-color: #d0eaff;
+  }
+
+  .list-setting-table tbody tr.totalRow td,
+  .listContainer .data-table tbody tr.totalRow td {
+    font-weight: bold;
+  }
+
+  .listContainer .data-table input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+  }
+  .listContainer .data-table input[type="text"] {
+    border: 1px solid #e1e5e9;
+    background: #ffffff;
+    height: 80%;
+    width: 50%;
+    color: #2c3e50;
+    font-size: 12px;
+    padding: 0 12px;
+    text-align: center;
+    border-radius: 6px;
+    outline: none;
+    transition: all 0.2s ease;
+    margin: 0;
+  }
+
+  .listContainer .data-table input[type="text"]:focus {
+    border-color: #3b82f6;
+    background: #f8fafc;
+  }
+
+  .listContainer .data-table input[type="text"]:hover {
+    border-color: #94a3b8;
+    background: #f8fafc;
+  }
+
+  .listContainer .data-table input[type="text"]::placeholder {
+    color: #94a3b8;
+  }
+
+  .listContainer .data-table input[type="text"]:disabled {
+    border: 1px solid transparent;
+    background: transparent;
+    color: #6b7280;
+  }
+
+  /* 테이블 내부 드롭다운 스타일 */
+  .listContainer .data-table td .dropdown {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  .listContainer .data-table td .dropdown .dropdown-header {
+    height: 100%;
+    min-height: 36px;
+    padding: 0 12px;
+    font-size: 12px;
+  }
+
+  .listContainer .data-table td .dropdown .dropdown-arrow {
+    padding: 2.5px;
+    border-width: 0 1.2px 1.2px 0;
+  }
+
+  .listContainer .data-table td .dropdown .dropdown-options {
+    min-width: 85px;
+  }
+
+  .listContainer .data-table td .dropdown .dropdown-option {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+
+  .listContainer .editInputColor input,
+  .listContainer .editInputColor button {
+    background-color: #f8f4f4;
+    color: #6b7280;
+    border: 1px solid transparent;
+  }
+  /* 리스트 설정 전용 저장/수정 버튼 */
+  .listContainer .list-setting-edit-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 4px 10px;
+    height: 27px;
+    font-size: 11px;
+    background-color: #fff;
+    border: 1px solid #4880ff;
+    border-radius: 6px;
+    color: #4880ff;
+    margin: 6px 2px;
+    min-width: 50px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-sizing: border-box;
+  }
+
+  .listContainer .list-setting-edit-btn:hover {
+    background-color: #4880ff;
+    color: white;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(72, 128, 255, 0.3);
+  }
+
+  .listContainer .list-setting-edit-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 1px 2px rgba(72, 128, 255, 0.3);
+  }
+
+  .listContainer .list-setting-edit-btn:focus {
+    outline: none;
+    border-color: #4880ff;
+    box-shadow: 0 0 0 2px rgba(72, 128, 255, 0.2);
+  }
+
+  .listContainer .list-setting-edit-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  /* 비활성 상태(종료된 항목)의 버튼 스타일 */
+  .listContainer .list-setting-edit-btn.disabled-item {
+    background-color: #f8f4f4;
+    border-color: #d0d0d0;
+    color: #999;
+  }
+
+  .listContainer .list-setting-edit-btn.disabled-item:hover {
+    background-color: #f0f0f0;
+    border-color: #c0c0c0;
+    color: #777;
+    transform: none;
+    box-shadow: none;
+  }
+
+  /* 레거시 클래스 지원 (하위 호환성) */
+  .listContainer .listSaveBTN {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 4px 10px;
+    height: 27px;
+    font-size: 11px;
+    background-color: #fff;
+    border: 1px solid #4880ff;
+    border-radius: 6px;
+    color: #4880ff;
+    margin: 6px 2px;
+    min-width: 50px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-sizing: border-box;
+  }
+
+  .listContainer .listSaveBTN:hover {
+    background-color: #4880ff;
+    color: white;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(72, 128, 255, 0.3);
+  }
+
+  .listContainer .listSaveBTN:active {
+    transform: translateY(0);
+    box-shadow: 0 1px 2px rgba(72, 128, 255, 0.3);
+  }
+  .listContainer .editInputColor {
+    color: #cfcfcf;
+  }
+
+  /* 종료된 항목의 입력 필드 스타일 */
+  .listContainer .editInputColor input,
+  .listContainer .editInputColor button {
+    background-color: transparent;
+    color: #6b7280;
+    border: 1px solid transparent;
+  }
+
+  /* 진행/종료 상태 텍스트 스타일 */
+  .listContainer .status-text {
+    display: inline-block;
+    text-align: center;
+    font-size: 12px;
+  }
+
+  /* 드롭다운 래퍼 스타일 */
+  .listContainer .status-dropdown-wrapper {
+    width: 55%;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    margin: 0 auto;
+  }
+
+  /* 이벤트/매체 탭에서 드롭다운 길이 축소 */
+  .listContainer .status-dropdown-wrapper.compact {
+    width: 30%;
+  }
+
+  /* 드롭다운 스타일 - 계정관리와 동일 */
+  .listContainer .status-dropdown-wrapper .dropdown {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  .listContainer .status-dropdown-wrapper .dropdown .dropdown-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+    padding: 0 12px;
+    border: 1px solid #e1e5e9;
+    background: #ffffff;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+    outline: none;
+    font-size: 12px;
+    color: #2c3e50;
+    box-sizing: border-box;
+    text-align: center;
+  }
+
+  .listContainer .status-dropdown-wrapper .dropdown .dropdown-header:hover {
+    border-color: #94a3b8;
+    background: #f8fafc;
+  }
+
+  .listContainer .status-dropdown-wrapper .dropdown .dropdown-header:focus {
+    border-color: #3b82f6;
+    background: #f8fafc;
+  }
+
+  .listContainer .status-dropdown-wrapper .dropdown .dropdown-options {
+    max-height: 348px;
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    width: 100%;
+    background-color: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    z-index: 100;
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  }
+
+  .listContainer .status-dropdown-wrapper .dropdown .dropdown-option {
+    padding: 12px 16px;
+    cursor: pointer;
+    text-align: center;
+    color: #374151;
+    font-size: 12px;
+    background: transparent;
+    transition: background 0.2s ease;
+  }
+
+  .listContainer .status-dropdown-wrapper .dropdown .dropdown-option:hover {
+    background: #f8fafc;
+  }
+
+  .listContainer .status-dropdown-wrapper .dropdown .dropdown-arrow {
+    border: solid #9ca3af;
+    border-width: 0 1.5px 1.5px 0;
+    display: inline-block;
+    padding: 3px;
+    transform: rotate(45deg);
+    margin: 0px 0px 0px 8px;
+    transition: transform 0.2s ease;
+  }
+
+  .listContainer .status-dropdown-wrapper .dropdown .dropdown-arrow.open {
+    transform: rotate(-135deg);
+    margin: 0px 0px 3px 8px;
+  }
+  .listContainer .selected {
+    background-color: #d0eaff;
+  }
+  @media (max-width: 768px) {
+    .listContainer .tabs {
+      flex-direction: column;
+    }
+    .listContainer .tab {
+      margin-bottom: 10px;
+    }
+    .listContainer .postForm {
+      width: 100%;
+      padding: 0 20px;
+    }
+  }
+
+.listContainer .pagination-modern {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 20px 0;
+  gap: 8px;
+  padding: 16px;
+  background: white
+}
+
+.listContainer .pagination-btn {
+  height: 36px;
+  min-width: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  background: white;
+  border: 1px solid #dee2e6;
+  color: #495057;
+  cursor: pointer;
+}
+
+.listContainer .pagination-btn-icon {
+  width: 36px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.listContainer .pagination-btn-number {
+  min-width: 36px;
+  padding: 0 8px;
+  font-size: 14px;
+}
+
+.listContainer .pagination-btn-active {
+  background: #3b82f6;
+  border: 1px solid #3b82f6;
+  color: white;
+  font-weight: 600;
+}
+
+.listContainer .pagination-btn:not(.pagination-btn-active):hover:not(:disabled) {
+  background: #f8f9fa;
+  border-color: #adb5bd;
+}
+
+.listContainer .pagination-btn:not(.pagination-btn-active):active:not(:disabled) {
+  background: #e9ecef;
+}
+
+.listContainer .pagination-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: #f8f9fa;
+  border-color: #e9ecef;
+  color: #6c757d;
+}
+
+.listContainer .pagination-btn:disabled:hover {
+  background: #f8f9fa;
+  border-color: #e9ecef;
+}
+
+
+@media (max-width: 768px) {
+  .listContainer .pagination-modern {
+    padding: 12px;
+    gap: 4px;
+  }
+
+  .listContainer .pagination-btn {
+    height: 32px;
+    min-width: 32px;
+    font-size: 13px;
+  }
+
+  .listContainer .pagination-btn-icon {
+    width: 32px;
+    font-size: 14px;
+  }
+
+  .listContainer .pagination-btn-number {
+    min-width: 32px;
+    font-size: 13px;
+  }
+}
+
+  /* 정렬 가능한 헤더 스타일 */
+  .list-setting-sortable-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.2s;
+  }
+
+  .list-setting-sortable-header:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .list-setting-sort-arrows {
+    display: flex;
+    flex-direction: column;
+    font-size: 8px;
+    line-height: 1;
+    gap: 1px;
+  }
+
+  .list-setting-sort-arrow {
+    color: rgba(255, 255, 255, 0.5);
+    transition: color 0.2s;
+  }
+
+  .list-setting-sort-arrow.active {
+    color: #ffffff;
+    font-weight: bold;
+  }
+
+  /* 에러 메시지 스타일 */
+  .list-setting-error-message {
+    padding: 20px;
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+    border-radius: 8px;
+    margin: 20px 0;
+    text-align: center;
+  }
+
+  /* 로딩 스타일 */
+  .list-setting-loading-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    text-align: center;
+  }
+
+  .list-setting-loading-spinner {
+    width: 24px;
+    height: 24px;
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid #003181;
+    border-radius: 50%;
+    animation: list-setting-spin 1s linear infinite;
+    margin-right: 10px;
+  }
+
+@keyframes list-setting-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* CustomDropdown.jsx */
+.listContainer.dropdown {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  font-family: Arial, sans-serif;
+}
+
+.listContainer.dropdown .dropdown-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+  line-height: 100%;
+  padding: 0 16px;
+  border: 1px solid var(--sidebar-border, #e5e7eb);
+  background-color: white;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.listContainer.dropdown .dropdown-header:hover {
+  border-color: var(--sidebar-primary, #3b82f6);
+  box-shadow: 0 0 0 1px var(--sidebar-primary, #3b82f6);
+}
+
+.listContainer .dropdown .dropdown-arrow {
+  border: solid #9ca3af;
+  border-width: 0 1.5px 1.5px 0;
+  display: inline-block;
+  padding: 3px;
+  transform: rotate(45deg);
+  margin: 0px 0px 3px 8px;
+  transition: transform 0.2s ease;
+}
+
+.listContainer .dropdown .dropdown-arrow.open {
+  transform: rotate(-135deg);
+  margin: 3px 0px 0px 8px;
+}
+
+.listContainer .dropdown .dropdown-options {
+  max-height: 348px;
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  width: 100%;
+  background-color: white;
+  border: 1px solid var(--sidebar-border, #e5e7eb);
+  border-radius: 8px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  z-index: 100;
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+.listContainer .dropdown .dropdown-options::-webkit-scrollbar {
+  width: 6px;
+}
+
+.listContainer .dropdown .dropdown-options::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.listContainer .dropdown .dropdown-options::-webkit-scrollbar-thumb {
+  background-color: #d9d9d9;
+  border-radius: 10px;
+}
+
+.listContainer .dropdown .dropdown-options::-webkit-scrollbar-thumb:hover {
+  background-color: #b0b0b0;
+}
+
+.listContainer .dropdown .dropdownCheckBox {
+  margin: 0 10px;
+}
+
+.listContainer .dropdown .ellipsis {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 90%;
+  text-align: left;
+}
+
+.listContainer .dropdown .dropdown-search {
+  width: calc(100% - 32px);
+  margin: 8px 16px;
+  padding: 8px 12px;
+  border: 1px solid var(--sidebar-border, #e5e7eb);
+  border-radius: 6px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.listContainer .dropdown .dropdown-search:focus {
+  border-color: var(--sidebar-primary, #3b82f6);
+}
+
+.listContainer .dropdown .dropdown-option {
+  padding: 12px 16px;
+  cursor: pointer;
+  text-align: center;
+  color: var(--sidebar-foreground, #374151);
+  font-size: 14px;
+  background: transparent;
+  transition: background 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.listContainer .dropdown .dropdown-option:hover {
+  background: var(--sidebar-accent, #f8fafc);
+}
+
+.listContainer .dropdown .dropdown-option.selected {
+  background: var(--sidebar-accent, #eff6ff);
+  color: var(--sidebar-primary, #3b82f6);
+  font-weight: 500;
+}
+
+.listContainer .dropdown .dropdown-option-set {
+  padding: 16px;
+  text-align: start;
+  cursor: pointer;
+  color: var(--sidebar-foreground, #374151);
+  font-size: 16px;
+  margin: 4px 8px;
+  border-radius: 6px;
+  background: transparent;
+  transition: background 0.2s ease, color 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.listContainer .dropdown .dropdown-option-set:hover {
+  background: var(--sidebar-accent, #f8fafc);
+  color: var(--sidebar-primary, #3b82f6);
+}
+
+.listContainer .dropdown.big-dropdown .dropdown-header {
+  border-radius: 8px;
+}
+
+.listContainer .dropdown.big-dropdown .dropdown-search {
+  font-size: 16px;
+  height: auto;
+  line-height: 1.5;
+}

@@ -1,0 +1,107 @@
+/* Period Selector - Hospital Filter와 동일한 스타일 */
+.period-filter {
+  position: relative;
+  width: 120px;
+  height: 50px;
+  border-radius: 10px;
+  border: 1px solid #d9d9d9;
+  background: #fff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.period-filter:hover {
+  border-color: #007bff;
+  box-shadow: 0 2px 8px rgba(0, 123, 255, 0.1);
+}
+
+.period-filter:focus-within {
+  border-color: #007bff;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+.period-custom-select {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 15px;
+  font-size: 16px;
+  font-weight: 500;
+  color: #333;
+  user-select: none;
+}
+
+.period-custom-select .dropdown-icon {
+  color: #666;
+  font-size: 12px;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.period-filter:hover .dropdown-icon {
+  color: #007bff;
+}
+
+.period-filter.open .dropdown-icon {
+  transform: rotate(180deg);
+}
+
+/* 드롭다운 옵션 */
+.period-options {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: white;
+  border: 1px solid #d9d9d9;
+  border-top: none;
+  border-radius: 10px;
+  z-index: 1000;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.period-option-item {
+  padding: 12px 15px;
+  font-size: 14px;
+  color: #333;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.period-option-item:last-child {
+  border-bottom: none;
+}
+
+.period-option-item:hover {
+  background-color: #f8f9fa;
+}
+
+.period-option-item.selected {
+  background-color: #e3f2fd;
+  color: #1976d2;
+  font-weight: 500;
+}
+
+/* 모바일 반응형 */
+@media (max-width: 768px) {
+  .period-filter {
+    width: 100px;
+    height: 44px;
+  }
+
+  .period-custom-select {
+    font-size: 14px;
+    padding: 0 12px;
+  }
+
+  .period-option-item {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+}
